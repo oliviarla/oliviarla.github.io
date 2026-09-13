@@ -1,0 +1,8 @@
+---
+category: System Design
+updated: 2024-10-01
+---
+
+# 행동(Behavioral) 패턴
+
+* 클래스와 객체들이 상호작용하는 방법과 역할을 분담하는 방법을 다루는 패턴이다.
