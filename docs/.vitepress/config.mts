@@ -8,7 +8,6 @@ export default defineConfig({
   description: '백엔드 개발과 관련된 지식을 기록하는 공간',
   lastUpdated: true,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
     ['meta', { name: 'theme-color', content: '#438bffff' }],
     ['meta', { property: 'og:locale', content: 'ko_KR' }]
   ],
@@ -16,8 +15,7 @@ export default defineConfig({
     lineNumbers: true
   },
   themeConfig: {
-    logo: { src: '/logo.svg', alt: 'Footprint' },
-    siteTitle: 'Footprint',
+    siteTitle: '🐾 Footprint',
     sidebar: createSidebars(),
     outline: {
       level: [2, 3],

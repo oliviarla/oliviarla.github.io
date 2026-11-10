@@ -66,7 +66,7 @@ public abstract class Shape {
 }
 ```
 
-* 복사 생성자를 사용해 clone 기능을 구현한다. 자바에서는 Cloneable 인터페이스를 제공하기도 하지만, 복사 생성자나 복사 팩토리 형태를 권장한다. [item-13-clone.md](../../../../language/java/effective-java/3/item-13-clone.md "mention")
+* 복사 생성자를 사용해 clone 기능을 구현한다. 자바에서는 Cloneable 인터페이스를 제공하기도 하지만, 복사 생성자나 복사 팩토리 형태를 권장한다. [item-13-clone.md](../../../language/java/effective-java/3/item-13-clone.md "mention")
 
 ```java
 public class Circle extends Shape {

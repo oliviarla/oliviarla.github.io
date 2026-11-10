@@ -60,9 +60,100 @@ body {
   letter-spacing: -0.03em;
 }
 
-.VPNavBarTitle .logo {
-  width: 28px;
-  height: 28px;
+@media (min-width: 768px) {
+  .VPNavBarSearch #local-search,
+  .VPNavBarSearch #docsearch {
+    width: clamp(260px, 32vw, 440px);
+  }
+}
+
+.sidebar-fold-button {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .VPSidebar,
+  .VPContent.has-sidebar {
+    transition: opacity 220ms ease, padding-left 240ms ease, transform 240ms ease,
+      visibility 240ms ease;
+  }
+
+  .sidebar-fold-button {
+    position: fixed;
+    top: calc(var(--vp-nav-height) + 14px);
+    left: calc(var(--vp-sidebar-width) - 15px);
+    z-index: calc(var(--vp-z-index-sidebar) + 1);
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 50%;
+    background: var(--vp-c-bg-elv);
+    color: var(--vp-c-text-2);
+    box-shadow: 0 5px 16px rgba(29, 41, 37, 0.12);
+    cursor: pointer;
+    transition: left 240ms ease, border-color 160ms ease, color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .sidebar-fold-button:hover {
+    border-color: var(--vp-c-brand-1);
+    color: var(--vp-c-brand-1);
+    box-shadow: 0 7px 20px rgba(29, 41, 37, 0.16);
+  }
+
+  .sidebar-fold-button:focus-visible {
+    outline: 3px solid var(--vp-c-brand-soft);
+    outline-offset: 3px;
+  }
+
+  .sidebar-fold-button svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+    transition: transform 240ms ease;
+  }
+
+  html.sidebar-folded .VPSidebar {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-100%);
+  }
+
+  html.sidebar-folded .VPContent.has-sidebar {
+    padding-left: 0;
+  }
+
+  html.sidebar-folded .sidebar-fold-button {
+    left: 16px;
+  }
+
+  html.sidebar-folded .sidebar-fold-button svg {
+    transform: rotate(180deg);
+  }
+}
+
+@media (min-width: 1440px) {
+  .sidebar-fold-button {
+    left: calc(
+      (100vw - (var(--vp-layout-max-width) - 64px)) / 2 +
+        var(--vp-sidebar-width) - 47px
+    );
+  }
+
+  html.sidebar-folded .VPContent.has-sidebar {
+    padding-left: calc((100vw - var(--vp-layout-max-width)) / 2);
+  }
+
+  html.sidebar-folded .sidebar-fold-button {
+    left: max(16px, calc((100vw - var(--vp-layout-max-width)) / 2 + 16px));
+  }
 }
 
 .VPNavBarMenuLink,
