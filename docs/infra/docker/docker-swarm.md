@@ -84,7 +84,7 @@ qgdiyu46ugz6u58hghjryokkb     ncp-2c4-003   Ready     Active                    
 
 ## K8S와 비교
 
-<figure><img src="/assets/스크린샷 2024-01-04 오후 2.40.41.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="/assets/docker-swarm-2.png" alt=""><figcaption></figcaption></figure>
 
 * Scalibility
   * Docker Swarm은 사용자 요청에 의한 수동 확장만 가능하다.
