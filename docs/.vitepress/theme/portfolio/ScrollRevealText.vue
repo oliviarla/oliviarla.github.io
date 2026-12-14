@@ -26,13 +26,15 @@ const style = (o: number) => (ready.value && !reduced.value ? { opacity: o.toFix
   <p ref="el" class="pf-srt">
     <span class="sr">{{ text }}</span>
     <span aria-hidden="true"
-      ><span v-for="(w, i) in words" :key="i" class="pf-srt__w"
-        ><span v-for="(c, j) in w" :key="j" class="pf-srt__c" :style="style(c.o)">{{ c.ch }}</span></span
+      ><template v-for="(w, i) in words" :key="i"
+        ><span class="pf-srt__w"
+          ><span v-for="(c, j) in w" :key="j" class="pf-srt__c" :style="style(c.o)">{{ c.ch }}</span></span
+        >{{ i < words.length - 1 ? ' ' : '' }}</template
       ></span>
   </p>
 </template>
 
 <style scoped>
-.pf-srt__w { display: inline-block; white-space: nowrap; margin-right: 0.26em }
+.pf-srt__w { display: inline-block; white-space: nowrap }
 .pf-srt__c { transition: opacity 0.25s linear }
 </style>

@@ -14,8 +14,12 @@ const hidden = computed(() => ready.value && !seen.value)
 
 <template>
   <component :is="tag" ref="el" class="pf-rt" :class="{ 'is-hidden': hidden }" :aria-label="text">
-    <span v-for="(w, i) in words" :key="i" class="pf-rt__w" aria-hidden="true"
-      ><span v-for="(c, j) in w.chars" :key="j" class="pf-rt__c" :style="{ '--d': c.delay }">{{ c.ch }}</span></span>
+    <!-- A real space between word masks keeps the DOM text "Server Engineer" for copy, find and indexing. -->
+    <template v-for="(w, i) in words" :key="i"
+      ><span class="pf-rt__w" aria-hidden="true"
+        ><span v-for="(c, j) in w.chars" :key="j" class="pf-rt__c" :style="{ '--d': c.delay }">{{ c.ch }}</span></span
+      >{{ i < words.length - 1 ? ' ' : '' }}</template
+    >
   </component>
 </template>
 
@@ -26,10 +30,8 @@ const hidden = computed(() => ready.value && !seen.value)
   vertical-align: top;
   overflow: hidden;
   white-space: nowrap;
-  margin-right: 0.22em;
   padding-bottom: 0.08em;
 }
-.pf-rt__w:last-child { margin-right: 0 }
 .pf-rt__c {
   display: inline-block;
   transform: translateY(0);

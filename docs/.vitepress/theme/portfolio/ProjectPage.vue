@@ -54,7 +54,7 @@ const meta = computed(() => {
 .pf-cs__head .pf-label { margin: 0 }
 .pf-cs__title {
   margin: 0;
-  font-family: var(--pf-serif), var(--pf-serif-kr);
+  font-family: var(--pf-serif-mixed);
   font-weight: 400;
   font-size: clamp(40px, 5.2vw, 80px);
   line-height: 1.15;
@@ -83,10 +83,34 @@ const meta = computed(() => {
 .pf-case :deep(> div > :not(h2)) { grid-column: 2; margin: 0; padding-bottom: 16px; font-size: 15px; line-height: 1.85; color: var(--pf-body) }
 .pf-case :deep(h2 + *) { padding-top: 32px; border-top: 1px solid rgba(26, 26, 26, 0.14) }
 .pf-case :deep(.header-anchor) { display: none }
+/* Ordinary markdown inside a section: lists, links, code, images, tables, quotes. */
+.pf-case :deep(ul), .pf-case :deep(ol) { padding-left: 1.25em }
+.pf-case :deep(ul) { list-style: disc }
+.pf-case :deep(ol) { list-style: decimal }
+.pf-case :deep(li + li) { margin-top: 4px }
+.pf-case :deep(a) { color: var(--pf-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+.pf-case :deep(strong) { color: var(--pf-ink); font-weight: 600 }
+.pf-case :deep(code) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.12em 0.38em;
+  border-radius: 3px;
+  background: var(--pf-sand);
+}
+.pf-case :deep(div[class*='language-']) { position: relative; background: var(--pf-sand); border-radius: 4px }
+/* Space below a code block goes outside its background. */
+.pf-case :deep(> div > div[class*='language-']) { padding-bottom: 0; margin-bottom: 16px }
+.pf-case :deep(pre) { margin: 0; padding: 18px 22px; overflow-x: auto; font-size: 13px; line-height: 1.7 }
+.pf-case :deep(pre code) { padding: 0; background: none; font-size: inherit }
+.pf-case :deep(.line-numbers-wrapper), .pf-case :deep(.lang), .pf-case :deep(button.copy) { display: none }
+.pf-case :deep(img) { display: block; max-width: 100%; height: auto }
+.pf-case :deep(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse }
+.pf-case :deep(th), .pf-case :deep(td) { padding: 8px 16px 8px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14); text-align: left }
+.pf-case :deep(blockquote) { border-left: 1px solid var(--pf-ink); padding-left: 18px; color: var(--pf-muted) }
 .pf-cs__back { display: flex; flex-wrap: wrap; gap: 8px 32px }
 .pf-cs__back a { padding: 15px 0; color: var(--pf-ink) }
 @media (max-width: 860px) {
-  .pf-cs__grid, .pf-case { grid-template-columns: 1fr }
+  .pf-cs__grid, .pf-case { grid-template-columns: minmax(0, 1fr) }
   .pf-case :deep(> div > :not(h2)) { grid-column: 1 }
   .pf-case :deep(h2) { padding-bottom: 8px }
   .pf-case :deep(h2 + *) { padding-top: 0; border-top: 0 }

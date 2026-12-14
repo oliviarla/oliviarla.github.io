@@ -26,7 +26,12 @@ order: 3
 
 ## 03 Approach
 
-[검토한 대안들과 최종 선택의 이유. 아키텍처 다이어그램이 들어갈 자리입니다.]
+[검토한 대안들과 최종 선택의 이유. 아키텍처 다이어그램이 들어갈 자리입니다.] 예: `EventLoopGroup` 스레드 수 조정.
+
+```java
+// [핵심 코드 스니펫이 들어갈 자리]
+bootstrap.option(ChannelOption.CONNECT_TIMEOUT_MILLIS, 3_000).option(ChannelOption.SO_KEEPALIVE, true);
+```
 
 ## 04 Outcome
 

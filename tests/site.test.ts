@@ -39,6 +39,21 @@ function walk(dir: string, ext: string, out: string[] = []): string[] {
   return out
 }
 
+/** All built CSS, minified. */
+function builtCss(): string {
+  return walk(join(DIST, 'assets'), '.css').map((f) => readFileSync(f, 'utf8')).join('\n')
+}
+
+/** Declarations of the first scoped `.pf-case[data-v-…] <el>` rule (grouped selectors allowed). */
+function caseRule(el: string): string {
+  return builtCss().match(new RegExp(`\\.pf-case\\[data-v-\\w+\\] ${el}(?:[,:\\s][^{]*)?\\{([^}]*)\\}`))?.[1] ?? ''
+}
+
+/** Text of the first <h1> as the DOM holds it: tags dropped without adding spaces. */
+function h1Text(html: string): string {
+  return html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)![1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+}
+
 describe('docs home moved to /docs/', () => {
   it('serves the old docs home at /docs/', () => {
     const t = visibleText(readPage('/docs/'))
@@ -144,9 +159,38 @@ describe('projects', () => {
     expect(linkTo(h, '/projects/cache-cluster.html', 'Read case study')).toBe(true)
   })
   it('keeps a lone filtered card one column wide (grid keeps empty tracks)', () => {
-    const css = walk(join(DIST, 'assets'), '.css').map((f) => readFileSync(f, 'utf8')).join('\n')
-    const rule = css.match(/\.pf-pl__grid\[[^{]*\{([^}]*)\}/)
+    const rule = builtCss().match(/\.pf-pl__grid\[[^{]*\{([^}]*)\}/)
     expect(rule?.[1]).toContain('repeat(auto-fill,')
+  })
+  it('keeps real spaces between the words of split titles', () => {
+    expect(h1Text(readPage('/'))).toBe('Server Engineer')
+    expect(h1Text(readPage('/projects/order-pipeline'))).toBe('이벤트 기반 주문 파이프라인 전환')
+  })
+  it('falls back to Noto Serif KR, not a generic serif, in mixed Latin/Korean headings', () => {
+    const css = builtCss()
+    const token = (n: string) => css.match(new RegExp(`--${n}:([^;}]*)`))?.[1] ?? ''
+    const stacks = (css.match(/font-family:[^;}]*var\(--pf-[^;}]*/g) ?? [])
+      .map((d) => d.slice('font-family:'.length).replace(/var\(--(pf-[\w-]+)\)/g, (_, n) => token(n)))
+    const korean = stacks.filter((s) => s.includes('Noto Serif KR'))
+    expect(korean.length).toBeGreaterThan(0)
+    for (const s of korean) {
+      const fams = s.split(',').map((f) => f.trim().replace(/['"]/g, ''))
+      expect(fams.indexOf('serif'), s).toBeGreaterThan(fams.indexOf('Noto Serif KR'))
+    }
+  })
+  it('styles lists, links and code in case studies, and keeps code inside the page', () => {
+    const op = readPage('/projects/order-pipeline'), nc = readPage('/projects/netty-connection')
+    expect(op).toMatch(/<ul>\s*<li>/)
+    expect(linkTo(op, '/docs/', 'Footprint')).toBe(true)
+    expect(nc).toContain('language-java')
+    expect(caseRule('ul')).toContain('padding-left')
+    expect(caseRule('a')).toContain('underline')
+    expect(caseRule('pre')).toContain('overflow-x:auto')
+    expect(caseRule('\\.line-numbers-wrapper')).toContain('display:none')
+    expect(builtCss()).toMatch(/\.dark \.pf \.vp-code span\{color:var\(--shiki-light/)
+  })
+  it('lets route changes jump to the top instead of animating the scroll', () => {
+    expect(builtCss()).not.toMatch(/html:has\(\.pf\)\{[^}]*scroll-behavior:smooth/)
   })
   it('renders a case study with meta and the five headings', () => {
     const t = visibleText(readPage('/projects/order-pipeline'))

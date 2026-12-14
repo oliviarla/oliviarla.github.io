@@ -1,8 +1,9 @@
 /* Portfolio pages only. Everything is scoped under .pf and never reads --vp-* variables,
    so docs dark mode and docs styles stay out. */
-html:has(.pf) { color-scheme: light; scroll-behavior: smooth }
+html:has(.pf) { color-scheme: light }
 html:has(.pf) body { background: #f6f4f0; background-image: none; color-scheme: light; letter-spacing: normal }
-@media (prefers-reduced-motion: reduce) { html:has(.pf) { scroll-behavior: auto } }
+/* Portfolio pages stay light even when the docs are in dark mode: keep Shiki's light token colours. */
+html.dark .pf .vp-code span { color: var(--shiki-light, inherit) }
 
 .pf {
   --pf-bg: #f6f4f0;
@@ -17,6 +18,8 @@ html:has(.pf) body { background: #f6f4f0; background-image: none; color-scheme: 
   --pf-serif: 'Bodoni Moda', serif;
   --pf-sans: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
   --pf-serif-kr: 'Noto Serif KR', serif;
+  /* Latin in Bodoni, Hangul in Noto Serif KR: no generic family before the Korean face. */
+  --pf-serif-mixed: 'Bodoni Moda', 'Noto Serif KR', serif;
   --pf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   min-height: 100vh;
   background: var(--pf-bg);
