@@ -118,6 +118,12 @@ describe('home page', () => {
     expect(linkTo(h(), '/docs/', 'Visit site')).toBe(true)
     expect(linkTo(h(), '/projects/', 'View all projects')).toBe(true)
   })
+  it('shows the four interests, each with one hidden point-cloud canvas', () => {
+    for (const s of ['Distributed Systems', 'JVM & Concurrency', 'Event Streaming', 'Software Architecture']) expect(t()).toContain(s)
+    const canvases = h().match(/<canvas\b[^>]*>/g) ?? []
+    expect(canvases).toHaveLength(4)
+    for (const c of canvases) expect(c).toContain('aria-hidden="true"')
+  })
   it('hides the résumé link until a PDF is set, and never says Backend', () => {
     expect(t()).not.toContain('Download Résumé')
     expect(t()).not.toMatch(/backend/i)

@@ -1,0 +1,74 @@
+// Point-cloud shapes for the interest tiles, ported from the prototype's _shape and _draw.
+import type { ShapeKind } from './content'
+
+export type { ShapeKind }
+export const POINT_COUNTS: Record<ShapeKind, number> = { sphere: 1100, torus: 1100, wave: 1156, lattice: 729 }
+
+const TAU = Math.PI * 2
+const GOLDEN = Math.PI * (3 - Math.sqrt(5))
+const CAM = 3.4
+const SPIN = 0.27 // rad/s (the prototype's 0.0045 rad per frame at 60fps)
+
+/** Deterministic pseudo-random in [0,1), the prototype's _rnd. */
+function rnd(i: number, s: number): number {
+  const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453
+  return v - Math.floor(v)
+}
+
+/** xyz triples for a shape, centered on the origin within a unit-ish radius. Same input, same output. */
+export function makeShape(kind: ShapeKind): Float32Array {
+  const n = POINT_COUNTS[kind]
+  const a = new Float32Array(n * 3)
+  for (let i = 0; i < n; i++) {
+    let x = 0, y = 0, z = 0
+    if (kind === 'sphere') {
+      y = 1 - (2 * (i + 0.5)) / n
+      const r = Math.sqrt(1 - y * y)
+      x = Math.cos(i * GOLDEN) * r * 0.92; z = Math.sin(i * GOLDEN) * r * 0.92; y *= 0.92
+    } else if (kind === 'torus') {
+      const u = (TAU * i) / n, v = i * GOLDEN, R = 0.68, r = 0.3
+      x = (R + r * Math.cos(v)) * Math.cos(u)
+      z = (R + r * Math.cos(v)) * Math.sin(u)
+      y = r * Math.sin(v)
+    } else if (kind === 'wave') {
+      const k = Math.ceil(Math.sqrt(n))
+      x = (-1 + (2 * (i % k)) / (k - 1)) * 0.95
+      z = (-1 + (2 * Math.floor(i / k)) / (k - 1)) * 0.95
+    } else {
+      const k = Math.max(2, Math.round(Math.cbrt(n)))
+      const idx = i % (k * k * k)
+      x = (-1 + (2 * (idx % k)) / (k - 1)) * 0.62
+      y = (-1 + (2 * (Math.floor(idx / k) % k)) / (k - 1)) * 0.62
+      z = (-1 + (2 * Math.floor(idx / (k * k))) / (k - 1)) * 0.62
+    }
+    a[i * 3] = x; a[i * 3 + 1] = y; a[i * 3 + 2] = z
+  }
+  return a
+}
+
+/**
+ * Rotates the shape to time t (seconds), applies the wave and a small drift, and projects it.
+ * out gets [x, y, depth] per point: x, y in about [-1.6, 1.6], depth in [0, 1) with 1 nearest.
+ */
+export function projectPoints(base: Float32Array, kind: ShapeKind, t: number, out: Float32Array): void {
+  const n = base.length / 3
+  const ry = rnd(n, 7) * 6 + t * SPIN
+  const rx = kind === 'wave' ? 0.62 : 0.32
+  const cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx)
+  for (let i = 0; i < n; i++) {
+    const j = i * 3
+    let x = base[j], y = base[j + 1], z = base[j + 2]
+    if (kind === 'wave') y += 0.2 * Math.sin(x * 3.1 + t * 1.3) * Math.cos(z * 2.7 + t * 0.9)
+    const ph = i * 1.618
+    x += Math.sin(t * 0.8 + ph) * 0.01
+    y += Math.cos(t * 0.7 + ph * 1.7) * 0.01
+    const X = x * cY - z * sY
+    let Z = x * sY + z * cY
+    const Y = y * cX - Z * sX
+    Z = y * sX + Z * cX
+    const p = CAM / (CAM + Z)
+    out[j] = X * p
+    out[j + 1] = Y * p
+    out[j + 2] = Math.max(0, Math.min(0.999, (1.1 - Z) / 2.2))
+  }
+}

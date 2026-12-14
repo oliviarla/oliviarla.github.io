@@ -6,6 +6,7 @@ import { data as projects } from './projects.data'
 import AboutSection from './sections/AboutSection.vue'
 import CareerSection from './sections/CareerSection.vue'
 import HeroSection from './sections/HeroSection.vue'
+import InterestsSection from './sections/InterestsSection.vue'
 import ManifestoSection from './sections/ManifestoSection.vue'
 import WorkSection from './sections/WorkSection.vue'
 
@@ -19,6 +20,7 @@ const work = computed(() => pickProjects(projects, home.value.work.slugs))
   <HeroSection :hero="home.hero" />
   <ManifestoSection :manifesto="home.manifesto" />
   <AboutSection :about="home.about" />
+  <InterestsSection :interests="home.interests" />
   <CareerSection :career="home.career" />
   <WorkSection :work="home.work" :projects="work" />
 </template>
