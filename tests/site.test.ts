@@ -124,6 +124,11 @@ describe('home page', () => {
     expect(canvases).toHaveLength(4)
     for (const c of canvases) expect(c).toContain('aria-hidden="true"')
   })
+  it('renders an empty, hidden paw-trail layer in the hero', () => {
+    const m = h().match(/<div[^>]*class="pf-paws"[^>]*>([\s\S]*?)<\/div>/)
+    expect(m).toBeTruthy(); expect(m![0]).toContain('aria-hidden="true"')
+    expect(m![1].replace(/<!--[\s\S]*?-->/g, '').trim()).toBe('') // Vue leaves <!--[--><!--]--> for an empty v-for
+  })
   it('hides the résumé link until a PDF is set, and never says Backend', () => {
     expect(t()).not.toContain('Download Résumé')
     expect(t()).not.toMatch(/backend/i)

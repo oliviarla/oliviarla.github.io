@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useData } from 'vitepress'
 import { normalizeHome, pickProjects } from './content'
+import PawTrail from './PawTrail.vue'
 import { data as projects } from './projects.data'
 import AboutSection from './sections/AboutSection.vue'
 import CareerSection from './sections/CareerSection.vue'
@@ -17,7 +18,9 @@ const work = computed(() => pickProjects(projects, home.value.work.slugs))
 </script>
 
 <template>
-  <HeroSection :hero="home.hero" />
+  <HeroSection :hero="home.hero">
+    <template #art><PawTrail /></template>
+  </HeroSection>
   <ManifestoSection :manifesto="home.manifesto" />
   <AboutSection :about="home.about" />
   <InterestsSection :interests="home.interests" />
