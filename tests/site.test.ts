@@ -95,3 +95,31 @@ describe('project pages', () => {
     expect(existsSync('docs/.vitepress/dist/projects/_footprint.html')).toBe(false)
   })
 })
+
+describe('home page', () => {
+  const h = () => readPage('/'); const t = () => visibleText(h())
+  it('renders every section from frontmatter', () => {
+    for (const s of ['( Portfolio — 2026 )', '( 01 ) Manifesto', '( 02 ) About', '( 04 ) Career', '( 05 ) Projects', '[회사명 A]', '[학교명]', '© 2026 Olivia Kim'])
+      expect(t()).toContain(s)
+    expect(h()).toContain('aria-label="Server Engineer"')
+  })
+  it('keeps the manifesto readable without JS and exposes it once to screen readers', () => {
+    // Plan ruling (Task 3): the sentence is exposed through one visually hidden span, not aria-label on <p>.
+    const sentence = '보이지 않는 곳에서 오래 버티는 시스템을 만드는 일을 좋아합니다.'
+    expect(h().split(sentence).length - 1).toBe(1)
+    expect(h()).not.toMatch(/style="[^"]*opacity:\s*0\.16/)
+    expect(h()).not.toMatch(/translateY\(112%\)/)
+  })
+  it('links contacts, projects and docs correctly', () => {
+    expect(linkTo(h(), 'https://github.com/oliviarla', 'GitHub')).toBe(true)
+    expect(linkTo(h(), 'https://www.linkedin.com/in/imoliviarla/', 'LinkedIn')).toBe(true)
+    expect(linkTo(h(), 'mailto:imoliviarla@gmail.com', 'Email')).toBe(true)
+    expect(linkTo(h(), '/projects/order-pipeline.html', '이벤트 기반 주문 파이프라인 전환')).toBe(true)
+    expect(linkTo(h(), '/docs/', 'Visit site')).toBe(true)
+    expect(linkTo(h(), '/projects/', 'View all projects')).toBe(true)
+  })
+  it('hides the résumé link until a PDF is set, and never says Backend', () => {
+    expect(t()).not.toContain('Download Résumé')
+    expect(t()).not.toMatch(/backend/i)
+  })
+})
