@@ -69,7 +69,7 @@ const numeral = (slug: string) => toRoman(projects.findIndex((p) => p.slug === s
 .pf-pl__list { padding-bottom: 140px }
 .pf-pl__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
   gap: 72px 24px;
   border-top: 1px solid var(--pf-ink);
   padding-top: 40px;

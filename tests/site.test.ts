@@ -143,6 +143,11 @@ describe('projects', () => {
     expect(linkTo(h, '/docs/', 'Visit site')).toBe(true)
     expect(linkTo(h, '/projects/cache-cluster.html', 'Read case study')).toBe(true)
   })
+  it('keeps a lone filtered card one column wide (grid keeps empty tracks)', () => {
+    const css = walk(join(DIST, 'assets'), '.css').map((f) => readFileSync(f, 'utf8')).join('\n')
+    const rule = css.match(/\.pf-pl__grid\[[^{]*\{([^}]*)\}/)
+    expect(rule?.[1]).toContain('repeat(auto-fill,')
+  })
   it('renders a case study with meta and the five headings', () => {
     const t = visibleText(readPage('/projects/order-pipeline'))
     for (const s of ['Period', 'Role', 'Team', 'Stack', '01 Context', '02 Problem', '03 Approach', '04 Outcome', '05 Learnings', '← All projects']) expect(t).toContain(s)
