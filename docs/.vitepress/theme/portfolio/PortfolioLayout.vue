@@ -4,6 +4,8 @@ import { useData } from 'vitepress'
 import HomePage from './HomePage.vue'
 import PortfolioFooter from './PortfolioFooter.vue'
 import PortfolioHeader from './PortfolioHeader.vue'
+import ProjectPage from './ProjectPage.vue'
+import ProjectsPage from './ProjectsPage.vue'
 import './portfolio.css'
 
 type PortfolioPage = 'home' | 'projects' | 'project'
@@ -18,6 +20,8 @@ const footer = computed(() => (page.value === 'home' ? 'home' : 'sub'))
     <PortfolioHeader />
     <main>
       <HomePage v-if="page === 'home'" />
+      <ProjectsPage v-else-if="page === 'projects'" />
+      <ProjectPage v-else-if="page === 'project'" />
     </main>
     <PortfolioFooter :variant="footer" />
   </div>

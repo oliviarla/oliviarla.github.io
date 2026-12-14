@@ -129,3 +129,26 @@ describe('home page', () => {
     expect(t()).not.toMatch(/backend/i)
   })
 })
+
+describe('projects', () => {
+  it('lists every project with filters', () => {
+    const h = readPage('/projects/'), t = visibleText(h)
+    for (const s of ['이벤트 기반 주문 파이프라인 전환', '캐시 클러스터 무중단 확장', 'Netty 기반 커넥션 관리 개선', 'Footprint — 기술 문서 공간']) expect(t).toContain(s)
+    expect(h.match(/aria-pressed="/g)).toHaveLength(4)
+    expect(linkTo(h, '/docs/', 'Visit site')).toBe(true)
+    expect(linkTo(h, '/projects/cache-cluster.html', 'Read case study')).toBe(true)
+  })
+  it('renders a case study with meta and the five headings', () => {
+    const t = visibleText(readPage('/projects/order-pipeline'))
+    for (const s of ['Period', 'Role', 'Team', 'Stack', '01 Context', '02 Problem', '03 Approach', '04 Outcome', '05 Learnings', '← All projects']) expect(t).toContain(s)
+  })
+  it('keeps portfolio pages out of docs search', () => {
+    const chunks = readdirSync(join(DIST, 'assets/chunks')).filter((f) => f.startsWith('@localSearchIndex'))
+    expect(chunks.length).toBeGreaterThan(0)
+    for (const f of chunks) {
+      const js = readFileSync(join(DIST, 'assets/chunks', f), 'utf8')
+      expect(js).not.toContain('이벤트 기반 주문 파이프라인')
+      expect(js).not.toContain('01 Context')
+    }
+  })
+})
