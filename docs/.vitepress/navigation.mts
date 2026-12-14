@@ -102,7 +102,7 @@ export function createSidebars(): DefaultTheme.SidebarItem[] {
   return [
     {
       text: 'Footprint',
-      items: [{ text: '문서 홈', link: '/' }]
+      items: [{ text: '문서 홈', link: '/docs/' }]
     },
     ...categories
       .filter((category) => fs.existsSync(path.join(docsRoot, category.key)))

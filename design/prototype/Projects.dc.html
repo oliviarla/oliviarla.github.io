@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Olivia Kim — Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;family=Inter:wght@300;400;500&amp;family=Noto+Sans+KR:wght@300;400;500&amp;family=Noto+Serif+KR:wght@300;400&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f4f0;color:#1a1a1a;font-family:'Inter','Noto Sans KR',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1a1a1a;text-decoration:none}
+a:hover{color:#5f5a52}
+.u{background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-repeat:no-repeat;background-position:0 85%;transition:background-size .5s cubic-bezier(.2,.7,.2,1)}
+.u:hover{background-size:100% 1px}
+.hdr{grid-template-columns:1fr auto 1fr}
+.navr{justify-content:flex-end}
+.case{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.blk{grid-template-columns:200px minmax(0,1fr)}
+@media (max-width:860px){.hdr{grid-template-columns:1fr;justify-items:center}.logo{order:-1}.navr,.navl{justify-content:center}.case,.blk{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</helmet>
+<div style="background: #f6f4f0; color: #1a1a1a">
+
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(246, 244, 240, 0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(26, 26, 26, 0.08)">
+<div class="hdr" style="max-width: 1440px; margin: 0 auto; padding: 8px 40px; box-sizing: border-box; display: grid; align-items: center; gap: 8px 24px">
+<nav aria-label="섹션" class="navl" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase">
+<sc-for list="{{ navLeft }}" as="n" hint-placeholder-count="3"><a class="u" href="{{ n.href }}" style="padding: 15px 0">{{ n.label }}</a></sc-for>
+</nav>
+<a class="logo" href="Main.dc.html" aria-label="Olivia Kim 홈" style="font-family: 'Bodoni Moda', serif; font-size: 30px; font-weight: 400; letter-spacing: 0.34em; padding: 10px 0 10px 0.34em; line-height: 1; white-space: nowrap">OLIVIA KIM</a>
+<nav aria-label="페이지" class="navr" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase">
+<sc-for list="{{ navRight }}" as="n" hint-placeholder-count="3"><a class="u" href="{{ n.href }}" aria-current="{{ n.current }}" style="padding: 15px 0; border-bottom: {{ n.border }}">{{ n.label }}</a></sc-for>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section style="max-width: 1440px; margin: 0 auto; padding: 140px 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<p style="margin: 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">( Index ) Projects — 4</p>
+<h1 ref="{{ rTTop }}" aria-label="Selected Projects" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(56px, 8vw, 128px); line-height: 1; letter-spacing: -0.02em">
+<sc-for list="{{ tTop }}" as="w" hint-placeholder-count="2"><span aria-hidden="true" style="display: inline-block; vertical-align: top; overflow: hidden; white-space: nowrap; margin-right: 0.22em; padding-bottom: 0.08em"><sc-for list="{{ w.chars }}" as="c" hint-placeholder-count="8"><span style="display: inline-block; transform: translateY({{ c.y }}); transition: transform 1.2s cubic-bezier(.16,.84,.24,1) {{ c.d }}">{{ c.ch }}</span></sc-for></span></sc-for>
+</h1>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px">
+<p style="margin: 0; max-width: 520px; font-size: 16px; line-height: 1.9; color: #3c3832">실무와 개인 작업에서 맡았던 프로젝트를 배경 · 문제 · 접근 · 결과 순서로 정리합니다. 카드를 누르면 상세 정리로 이어집니다.</p>
+<div role="group" aria-label="프로젝트 분류" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="4"><button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="min-height: 44px; padding: 0 22px; border: 1px solid #1a1a1a; border-radius: 999px; background: {{ f.bg }}; color: {{ f.fg }}; font-family: inherit; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer">{{ f.label }}</button></sc-for>
+</div>
+</div>
+</section>
+
+<section aria-label="프로젝트 목록" style="max-width: 1440px; margin: 0 auto; padding: 0 40px 140px; box-sizing: border-box">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 72px 24px; border-top: 1px solid #1a1a1a; padding-top: 40px">
+
+<sc-if value="{{ show.backend }}" hint-placeholder-val="{{ true }}">
+<article style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; aspect-ratio: 16 / 10; background: #ebe6de; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 132px; color: rgba(26, 26, 26, 0.14)">I</span>
+<span style="position: absolute; left: 18px; bottom: 16px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5f5a52">Project image / diagram</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52"><span>Server · 20XX — 20XX</span><span>[회사명 A]</span></div>
+<h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: 28px; line-height: 1.4">이벤트 기반 주문 파이프라인 전환</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3c3832">동기 호출로 강하게 묶여 있던 주문 흐름을 이벤트로 분리해, 한 서비스의 장애가 전체로 번지지 않도록 바꾼 프로젝트입니다.</p>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: 13px">
+<div style="display: flex; gap: 10px"><dt style="color: #5f5a52">Role</dt><dd style="margin: 0">설계 · 구현 리드</dd></div>
+<div style="display: flex; gap: 10px"><dt style="color: #5f5a52">Stack</dt><dd style="margin: 0">Java, Spring Boot, Kafka</dd></div>
+</dl>
+<a class="u" href="#case" style="align-self: flex-start; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; padding: 14px 0">Read case study →</a>
+</article>
+</sc-if>
+
+<sc-if value="{{ show.infra }}" hint-placeholder-val="{{ true }}">
+<article style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; aspect-ratio: 16 / 10; background: #e4ded4; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 132px; color: rgba(26, 26, 26, 0.14)">II</span>
+<span style="position: absolute; left: 18px; bottom: 16px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5f5a52">Project image / diagram</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52"><span>Infra · 20XX — 20XX</span><span>[회사명 B]</span></div>
+<h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: 28px; line-height: 1.4">캐시 클러스터 무중단 확장</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3c3832">서비스를 멈추지 않고 노드를 늘리고 줄일 수 있도록, 데이터 이동과 클라이언트 라우팅을 함께 설계한 프로젝트입니다.</p>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: 13px">
+<div style="display: flex; gap: 10px"><dt style="color: #5f5a52">Role</dt><dd style="margin: 0">서버 개발</dd></div>
+<div style="display: flex; gap: 10px"><dt style="color: #5f5a52">Stack</dt><dd style="margin: 0">Java, Netty, Kubernetes</dd></div>
+</dl>
+<a class="u" href="#case" style="align-self: flex-start; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; padding: 14px 0">Read case study →</a>
+</article>
+</sc-if>
+
+<sc-if value="{{ show.backend }}" hint-placeholder-val="{{ true }}">
+<article style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; aspect-ratio: 16 / 10; background: #e4ded4; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 132px; color: rgba(26, 26, 26, 0.14)">III</span>
+<span style="position: absolute; left: 18px; bottom: 16px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5f5a52">Project image / diagram</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52"><span>Server · 20XX</span><span>[회사명 B]</span></div>
+<h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: 28px; line-height: 1.4">Netty 기반 커넥션 관리 개선</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3c3832">이벤트 루프와 커넥션 풀의 동작을 분석해, 트래픽이 몰릴 때 생기던 지연 원인을 찾아 고친 프로젝트입니다.</p>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: 13px">
+<div style="display: flex; gap: 10px"><dt style="color: #5f5a52">Role</dt><dd style="margin: 0">분석 · 개선</dd></div>
+<div style="display: flex; gap: 10px"><dt style="color: #5f5a52">Stack</dt><dd style="margin: 0">Java, Netty</dd></div>
+</dl>
+<a class="u" href="#case" style="align-self: flex-start; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; padding: 14px 0">Read case study →</a>
+</article>
+</sc-if>
+
+<sc-if value="{{ show.side }}" hint-placeholder-val="{{ true }}">
+<article style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; aspect-ratio: 16 / 10; background: #ebe6de; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 132px; color: rgba(26, 26, 26, 0.14)">IV</span>
+<span style="position: absolute; left: 18px; bottom: 16px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5f5a52">Project image / diagram</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52"><span>Side project · 2026</span><span>Personal</span></div>
+<h2 style="margin: 0; font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: 28px; line-height: 1.4">Footprint — 기술 문서 공간</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3c3832">VitePress와 GitHub Pages로 직접 만들고 운영하는 개인 기술 문서 사이트입니다. 문서 구조에 맞춰 사이드바를 자동으로 만들어 줍니다.</p>
+<dl style="margin: 0; display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: 13px">
+<div style="display: flex; gap: 10px"><dt style="color: #5f5a52">Role</dt><dd style="margin: 0">기획 · 개발 · 운영</dd></div>
+<div style="display: flex; gap: 10px"><dt style="color: #5f5a52">Stack</dt><dd style="margin: 0">VitePress, Vue, GitHub Actions</dd></div>
+</dl>
+<a class="u" href="https://oliviarla.github.io/" style="align-self: flex-start; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; padding: 14px 0">Visit site ↗</a>
+</article>
+</sc-if>
+
+</div>
+</section>
+
+<section id="case" style="background: #ebe6de">
+<div style="max-width: 1440px; margin: 0 auto; padding: 140px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">( Case study ) 상세 정리 구성 예시</p>
+<h2 ref="{{ rTCase }}" aria-label="Order Pipeline" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(44px, 5.2vw, 80px); line-height: 1.02; letter-spacing: -0.01em">
+<sc-for list="{{ tCase }}" as="w" hint-placeholder-count="2"><span aria-hidden="true" style="display: inline-block; vertical-align: top; overflow: hidden; white-space: nowrap; margin-right: 0.22em; padding-bottom: 0.08em"><sc-for list="{{ w.chars }}" as="c" hint-placeholder-count="7"><span style="display: inline-block; transform: translateY({{ c.y }}); transition: transform 1.1s cubic-bezier(.16,.84,.24,1) {{ c.d }}">{{ c.ch }}</span></sc-for></span></sc-for>
+</h2>
+</div>
+<div class="case" style="display: grid; gap: 48px 64px; align-items: start">
+<dl style="margin: 0; display: flex; flex-direction: column; border-top: 1px solid #1a1a1a">
+<div style="padding: 18px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14)"><dt style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">Period</dt><dd style="margin: 6px 0 0; font-size: 15px">20XX.XX — 20XX.XX</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14)"><dt style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">Role</dt><dd style="margin: 6px 0 0; font-size: 15px">[맡은 역할]</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14)"><dt style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">Team</dt><dd style="margin: 6px 0 0; font-size: 15px">[팀 구성]</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14)"><dt style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">Stack</dt><dd style="margin: 6px 0 0; font-size: 15px">Java · Spring Boot · Kafka</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14)"><dt style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">Links</dt><dd style="margin: 6px 0 0; font-size: 15px">[관련 문서 · 발표 · 저장소]</dd></div>
+</dl>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #1a1a1a">
+<li class="blk" style="display: grid; gap: 12px 40px; padding: 32px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14)">
+<h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 26px; line-height: 1.2">01 Context</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3c3832">[이 프로젝트를 시작하게 된 배경. 서비스 상황과 당시 시스템 구조를 짧게 설명합니다.]</p>
+</li>
+<li class="blk" style="display: grid; gap: 12px 40px; padding: 32px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14)">
+<h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 26px; line-height: 1.2">02 Problem</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3c3832">[무엇이 문제였는지. 장애 사례나 병목 지점을 구체적으로 적습니다.]</p>
+</li>
+<li class="blk" style="display: grid; gap: 12px 40px; padding: 32px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14)">
+<h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 26px; line-height: 1.2">03 Approach</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3c3832">[검토한 대안들과 최종 선택의 이유. 아키텍처 다이어그램이 들어갈 자리입니다.]</p>
+</li>
+<li class="blk" style="display: grid; gap: 12px 40px; padding: 32px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14)">
+<h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 26px; line-height: 1.2">04 Outcome</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3c3832">[결과와 변화. 측정한 수치가 있다면 전후를 비교해 적습니다.]</p>
+</li>
+<li class="blk" style="display: grid; gap: 12px 40px; padding: 32px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14)">
+<h3 style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: 26px; line-height: 1.2">05 Learnings</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.85; color: #3c3832">[다시 한다면 다르게 할 점, 그리고 관련해서 정리한 문서 링크.]</p>
+</li>
+</ol>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer style="background: #f6f4f0; border-top: 1px solid rgba(26, 26, 26, 0.12)">
+<div style="max-width: 1440px; margin: 0 auto; padding: 96px 40px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase">
+<a class="u" href="Main.dc.html" style="padding: 15px 0">← Back to home</a>
+<a class="u" href="https://oliviarla.github.io/" style="padding: 15px 0">Docs ↗</a>
+</div>
+<p aria-hidden="true" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(46px, 12.4vw, 180px); line-height: 0.9; letter-spacing: 0.04em; text-align: center; white-space: nowrap">OLIVIA KIM</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid rgba(26, 26, 26, 0.12); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">
+<span>© 2026 Olivia Kim</span>
+<span>Designed &amp; built by Olivia Kim</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"navLang":{"editor":"enum","options":["en","ko"],"default":"en","section":"Navigation"},"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const loop = () => {
+      this._raf = requestAnimationFrame(loop);
+      try { this._frame(); } catch (err) { if (!this._warned) { this._warned = true; console.error(err); } }
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
+
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+
+  _ref(key) {
+    if (!this._refs) this._refs = {};
+    if (!this._els) this._els = {};
+    if (!this._refs[key]) {
+      const els = this._els;
+      this._refs[key] = (el) => { els[key] = el; };
+    }
+    return this._refs[key];
+  }
+
+  _title(text, on) {
+    let ci = 0;
+    return text.split(' ').map((w) => ({
+      chars: Array.from(w).map((ch) => {
+        const d = (ci++ * 0.032).toFixed(3) + 's';
+        return { ch, y: on ? '0%' : '112%', d };
+      })
+    }));
+  }
+
+  _frame() {
+    const els = this._els || {};
+    const vh = window.innerHeight || 800;
+    const s = this.state || {};
+    const seen = s.seen || {};
+    let next = null;
+    for (const k of ['top', 'case']) {
+      if (seen[k]) continue;
+      const el = els['t_' + k];
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (this._reduce || (r.top < vh * 0.9 && r.bottom > 0)) {
+        next = next || Object.assign({}, seen);
+        next[k] = true;
+      }
+    }
+    if (next) this.setState({ seen: next });
+    if (next && next.top && next.case && this._raf) {
+      cancelAnimationFrame(this._raf);
+      this._raf = null;
+    }
+  }
+
+  renderVals() {
+    const s = this.state || {};
+    const seen = s.seen || {};
+    const ko = (this.props.navLang ?? 'en') === 'ko';
+    const filter = s.filter || 'all';
+    const defs = [
+      { id: 'all', label: 'All' },
+      { id: 'backend', label: 'Server' },
+      { id: 'infra', label: 'Infra' },
+      { id: 'side', label: 'Side' }
+    ];
+    const filters = defs.map((f) => ({
+      label: f.label,
+      pressed: filter === f.id ? 'true' : 'false',
+      bg: filter === f.id ? '#1a1a1a' : 'transparent',
+      fg: filter === f.id ? '#f6f4f0' : '#1a1a1a',
+      pick: () => this.setState({ filter: f.id })
+    }));
+    const show = {
+      backend: filter === 'all' || filter === 'backend',
+      infra: filter === 'all' || filter === 'infra',
+      side: filter === 'all' || filter === 'side'
+    };
+    const navLeft = ko
+      ? [{ label: '소개', href: 'Main.dc.html' }, { label: '관심사', href: 'Main.dc.html' }, { label: '이력', href: 'Main.dc.html' }]
+      : [{ label: 'About', href: 'Main.dc.html' }, { label: 'Interests', href: 'Main.dc.html' }, { label: 'Career', href: 'Main.dc.html' }];
+    const navRight = [
+      { label: ko ? '상세 프로젝트 정리' : 'Projects', href: '#top', current: 'page', border: '1px solid #1a1a1a' },
+      { label: ko ? '문서' : 'Docs', href: 'https://oliviarla.github.io/', current: 'false', border: '1px solid transparent' },
+      { label: ko ? '연락처' : 'Contact', href: 'mailto:imoliviarla@gmail.com', current: 'false', border: '1px solid transparent' }
+    ];
+    return {
+      navLeft,
+      navRight,
+      filters,
+      show,
+      rTTop: this._ref('t_top'),
+      rTCase: this._ref('t_case'),
+      tTop: this._title('Selected Projects', seen.top),
+      tCase: this._title('Order Pipeline', seen.case)
+    };
+  }
+}
+</script>
+</body>
+</html>

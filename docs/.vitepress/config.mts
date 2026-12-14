@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitepress'
 import { createSidebars } from './navigation.mjs'
+import { withPortfolioHead } from './portfolioHead.mjs'
 
 export default defineConfig({
   lang: 'ko-KR',
@@ -8,14 +9,17 @@ export default defineConfig({
   description: '백엔드 개발과 관련된 지식을 기록하는 공간',
   lastUpdated: true,
   head: [
-    ['meta', { name: 'theme-color', content: '#438bffff' }],
     ['meta', { property: 'og:locale', content: 'ko_KR' }]
   ],
+  // theme-color differs per page (light on portfolio pages), so it lives in portfolioHead.mts
+  transformPageData: withPortfolioHead,
   markdown: {
     lineNumbers: true
   },
   themeConfig: {
     siteTitle: '🐾 Footprint',
+    logoLink: '/docs/',
+    nav: [{ text: 'Olivia Kim', link: '/' }],
     sidebar: createSidebars(),
     outline: {
       level: [2, 3],

@@ -1,0 +1,89 @@
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { join, relative } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const DIST = 'docs/.vitepress/dist'
+
+/** Built HTML for a route: '/' → index.html, '/x/' → x/index.html, '/x' → x.html. */
+export function readPage(route: string): string {
+  if (!existsSync(DIST)) throw new Error('Run npm run docs:build first')
+  const file = route === '/' ? 'index.html' : route.endsWith('/') ? `${route.slice(1)}index.html` : `${route.slice(1)}.html`
+  return readFileSync(join(DIST, file), 'utf8')
+}
+
+/** Text a reader sees: no scripts or styles, no tags, &amp; decoded, whitespace collapsed. */
+export function visibleText(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/g, ' ')
+    .replace(/<style[\s\S]*?<\/style>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+/** True when some <a href="href"> contains text before its </a>. */
+export function linkTo(html: string, href: string, text: string): boolean {
+  const esc = href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const re = new RegExp(`<a\\b[^>]*\\bhref="${esc}"[^>]*>([\\s\\S]*?)</a>`, 'g')
+  for (const m of html.matchAll(re)) if (visibleText(m[1]).includes(text)) return true
+  return false
+}
+
+function walk(dir: string, ext: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name)
+    if (statSync(p).isDirectory()) walk(p, ext, out)
+    else if (name.endsWith(ext)) out.push(p)
+  }
+  return out
+}
+
+describe('docs home moved to /docs/', () => {
+  it('serves the old docs home at /docs/', () => {
+    const t = visibleText(readPage('/docs/'))
+    expect(t).toContain('기록의 방향')
+    expect(t).toContain('imoliviarla@gmail.com')
+  })
+  it('points the sidebar "문서 홈" and the site title at /docs/', () => {
+    const h = readPage('/backend/')
+    expect(linkTo(h, '/docs/', '문서 홈')).toBe(true)
+    expect(linkTo(h, '/docs/', 'Footprint')).toBe(true)
+  })
+  it('adds an "Olivia Kim" link back to the portfolio', () => {
+    expect(linkTo(readPage('/backend/'), '/', 'Olivia Kim')).toBe(true)
+  })
+  it('keeps every existing doc URL', () => {
+    const missing = walk('docs', '.md')
+      .map((f) => relative('docs', f))
+      .filter((f) => !f.startsWith('.vitepress') && f !== 'index.md' && !f.startsWith('docs/') && !f.startsWith('projects/'))
+      .map((f) => f.replace(/\.md$/, '.html'))
+      .filter((f) => !existsSync(join(DIST, f)))
+    expect(missing).toEqual([])
+  })
+})
+
+describe('portfolio shell at /', () => {
+  const h = () => readPage('/')
+  it('has its own title and a single light theme-color', () => {
+    expect(h()).toContain('<title>Olivia Kim — Server Engineer</title>')
+    expect(h().match(/name="theme-color"/g)).toHaveLength(1)
+    expect(h()).toContain('content="#f6f4f0"')
+  })
+  it('renders the portfolio header, not the docs chrome', () => {
+    expect(h()).toContain('class="pf"')
+    expect(linkTo(h(), '/docs/', 'DOCS')).toBe(true)
+    expect(linkTo(h(), '/', 'OLIVIA KIM')).toBe(true)
+    expect(h()).not.toContain('rag-chat')
+    expect(h()).not.toContain('VPNav')
+  })
+  it('never leaks the company account', () => {
+    // No page may carry the company mail account; portfolio pages may not mention the company at all.
+    // (Two existing docs cite a jam2in package name and public repo URL; the spec leaves docs content alone.)
+    const html = walk(DIST, '.html')
+    expect(html.filter((f) => readFileSync(f, 'utf8').includes('jam2in@'))).toEqual([])
+    const portfolio = html.filter((f) => /dist\/(index|projects\/.*)\.html$/.test(f))
+    expect(portfolio.length).toBeGreaterThan(0)
+    expect(portfolio.filter((f) => readFileSync(f, 'utf8').includes('jam2in'))).toEqual([])
+  })
+})

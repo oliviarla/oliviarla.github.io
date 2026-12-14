@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Olivia Kim — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&amp;family=Inter:wght@300;400;500&amp;family=Noto+Sans+KR:wght@300;400;500&amp;family=Noto+Serif+KR:wght@300;400&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f4f0;color:#1a1a1a;font-family:'Inter','Noto Sans KR',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1a1a1a;text-decoration:none}
+a:hover{color:#5f5a52}
+.u{background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-repeat:no-repeat;background-position:0 85%;transition:background-size .5s cubic-bezier(.2,.7,.2,1)}
+.u:hover{background-size:100% 1px}
+.arr svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.arr:hover svg{transform:translateX(4px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hdr{grid-template-columns:1fr auto 1fr}
+.navr{justify-content:flex-end}
+.about{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.crow{grid-template-columns:180px minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,0.9fr)}
+.docs{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.drop{animation:drop 2.4s cubic-bezier(.6,0,.3,1) infinite}
+@media (max-width:860px){.hdr{grid-template-columns:1fr;justify-items:center}.logo{order:-1}.navr,.navl{justify-content:center}.about,.docs{grid-template-columns:1fr}.crow{grid-template-columns:1fr}.crow .stack{text-align:left}}
+@media (prefers-reduced-motion:reduce){.drop{animation:none}html{scroll-behavior:auto}}
+</style>
+</helmet>
+<div style="background: #f6f4f0; color: #1a1a1a">
+
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(246, 244, 240, 0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(26, 26, 26, 0.08)">
+<div class="hdr" style="max-width: 1440px; margin: 0 auto; padding: 8px 40px; box-sizing: border-box; display: grid; align-items: center; gap: 8px 24px">
+<span class="navl" aria-hidden="true"></span>
+<a class="logo" href="#top" aria-label="Olivia Kim 홈" style="font-family: 'Bodoni Moda', serif; font-size: 30px; font-weight: 400; letter-spacing: 0.34em; padding: 10px 0 10px 0.34em; line-height: 1; white-space: nowrap">OLIVIA KIM</a>
+<nav aria-label="사이트" class="navr" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase">
+<a class="u arr" href="https://oliviarla.github.io/" style="padding: 15px 0; display: inline-flex; align-items: center; gap: 10px">{{ docsLabel }}<svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 5h14M10 1l4 4-4 4"></path></svg></a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section id="top" ref="{{ rHero }}" style="position: relative; height: 615px; background: #ebe6de; overflow: hidden">
+<canvas ref="{{ cHero }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<canvas ref="{{ cWhisk }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none"></canvas>
+<div style="position: relative; height: 100%; max-width: 1440px; margin: 0 auto; padding: 36px 40px 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">
+<span>( Portfolio — 2026 )</span>
+<span>Server · Distributed Systems</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+<div style="max-width: 600px">
+<h1 ref="{{ rTHero }}" aria-label="Server Engineer" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-style: italic; font-size: clamp(52px, 7.6vw, 112px); line-height: 1.02; letter-spacing: -0.02em">
+<sc-for list="{{ tHero }}" as="w" hint-placeholder-count="2"><span aria-hidden="true" style="display: inline-block; vertical-align: top; overflow: hidden; white-space: nowrap; margin-right: 0.22em; padding-bottom: 0.08em"><sc-for list="{{ w.chars }}" as="c" hint-placeholder-count="7"><span style="display: inline-block; transform: translateY({{ c.y }}); transition: transform 1.2s cubic-bezier(.16,.84,.24,1) {{ c.d }}">{{ c.ch }}</span></sc-for></span></sc-for>
+</h1>
+<p style="margin: 20px 0 0; font-size: 15px; line-height: 1.75; color: #3c3832; max-width: 460px">동작 원리를 끝까지 파고들어, 오래 버티는 시스템을 만드는 서버 개발자입니다.</p>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #5f5a52">
+<span>Scroll</span>
+<span style="display: block; width: 1px; height: 64px; background: rgba(26, 26, 26, 0.15); position: relative; overflow: hidden"><span class="drop" style="position: absolute; inset: 0; background: #1a1a1a"></span></span>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="manifesto-label" style="max-width: 1440px; margin: 0 auto; padding: 180px 40px 200px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 40px">
+<p id="manifesto-label" style="margin: 0; flex: 0 0 200px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52; padding-top: 14px">( 01 ) Manifesto</p>
+<p ref="{{ rStatement }}" style="margin: 0; flex: 1 1 640px; min-width: 0; max-width: 1080px; font-family: 'Noto Serif KR', serif; font-weight: 300; font-size: clamp(28px, 3.3vw, 48px); line-height: 1.6; letter-spacing: -0.02em">
+<span class="sr">{{ statement }}</span>
+<span aria-hidden="true"><sc-for list="{{ stWords }}" as="w" hint-placeholder-count="20"><span style="display: inline-block; white-space: nowrap; margin-right: 0.26em"><sc-for list="{{ w.chars }}" as="c" hint-placeholder-count="3"><span style="opacity: {{ c.o }}; transition: opacity 0.25s linear">{{ c.ch }}</span></sc-for></span></sc-for></span>
+</p>
+</div>
+</section>
+
+<section id="about" style="border-top: 1px solid rgba(26, 26, 26, 0.12)">
+<div class="about" style="max-width: 1440px; margin: 0 auto; padding: 140px 40px; box-sizing: border-box; display: grid; gap: 64px; align-items: start">
+<div style="aspect-ratio: 4 / 5; background: #e4ded4; display: flex; align-items: flex-end; justify-content: space-between; padding: 20px; box-sizing: border-box; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5f5a52">
+<span>Portrait</span>
+<span>4 : 5</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 36px; padding-top: 4px">
+<p style="margin: 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">( 02 ) About</p>
+<h2 ref="{{ rTAbout }}" aria-label="About" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(48px, 5.6vw, 84px); line-height: 1.02; letter-spacing: -0.01em">
+<sc-for list="{{ tAbout }}" as="w" hint-placeholder-count="1"><span aria-hidden="true" style="display: inline-block; vertical-align: top; overflow: hidden; white-space: nowrap; margin-right: 0.22em; padding-bottom: 0.08em"><sc-for list="{{ w.chars }}" as="c" hint-placeholder-count="5"><span style="display: inline-block; transform: translateY({{ c.y }}); transition: transform 1.1s cubic-bezier(.16,.84,.24,1) {{ c.d }}">{{ c.ch }}</span></sc-for></span></sc-for>
+</h2>
+<div style="display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 1.9; color: #3c3832; max-width: 620px">
+<p style="margin: 0">안녕하세요, 서버 개발자 Olivia Kim입니다. 트래픽이 몰리는 서비스의 서버와 데이터 흐름을 설계하고 운영해 왔습니다.</p>
+<p style="margin: 0">문제를 만나면 프레임워크 아래의 동작 원리까지 내려가 이해하는 것을 좋아합니다. 그렇게 배운 것들은 Footprint라는 기술 문서 공간에 정리해 두고, 필요할 때 다시 꺼내 씁니다.</p>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; max-width: 620px; border-top: 1px solid rgba(26, 26, 26, 0.12)">
+<div style="padding: 18px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.12)"><dt style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">Role</dt><dd style="margin: 6px 0 0; font-size: 15px">Server Engineer</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.12)"><dt style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">Based in</dt><dd style="margin: 6px 0 0; font-size: 15px">Korea</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.12)"><dt style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">Main stack</dt><dd style="margin: 6px 0 0; font-size: 15px">Java · Kotlin · Spring</dd></div>
+<div style="padding: 18px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.12)"><dt style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">Also</dt><dd style="margin: 6px 0 0; font-size: 15px">Kafka · Kubernetes · AWS</dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 0 32px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase">
+<a class="u" href="https://github.com/oliviarla" style="padding: 15px 0">GitHub ↗</a>
+<a class="u" href="https://www.linkedin.com/in/imoliviarla/" style="padding: 15px 0">LinkedIn ↗</a>
+<a class="u" href="mailto:imoliviarla@gmail.com" style="padding: 15px 0">Email ↗</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="interests" style="border-top: 1px solid rgba(26, 26, 26, 0.12)">
+<div style="max-width: 1440px; margin: 0 auto; padding: 140px 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 64px">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">( 03 ) Interests</p>
+<h2 ref="{{ rTInterests }}" aria-label="Fields of Curiosity" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(44px, 5.2vw, 80px); line-height: 1.02; letter-spacing: -0.01em">
+<sc-for list="{{ tInterests }}" as="w" hint-placeholder-count="3"><span aria-hidden="true" style="display: inline-block; vertical-align: top; overflow: hidden; white-space: nowrap; margin-right: 0.22em; padding-bottom: 0.08em"><sc-for list="{{ w.chars }}" as="c" hint-placeholder-count="6"><span style="display: inline-block; transform: translateY({{ c.y }}); transition: transform 1.1s cubic-bezier(.16,.84,.24,1) {{ c.d }}">{{ c.ch }}</span></sc-for></span></sc-for>
+</h2>
+</div>
+<p style="margin: 0; max-width: 380px; font-size: 15px; line-height: 1.8; color: #3c3832">요즘 가장 오래 붙잡고 있는 주제들입니다. 각 주제의 학습 기록은 문서에서 이어서 볼 수 있어요.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px 16px">
+<article style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; aspect-ratio: 3 / 4; background: #ebe6de; overflow: hidden">
+<canvas ref="{{ cI0 }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<span style="position: absolute; top: 16px; left: 18px; font-family: 'Bodoni Moda', serif; font-size: 22px">01</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Distributed Systems</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5f5a52">복제, 합의, 장애 격리처럼 오래 버티는 시스템의 구조</p>
+</div>
+</article>
+<article style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; aspect-ratio: 3 / 4; background: #ebe6de; overflow: hidden">
+<canvas ref="{{ cI1 }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<span style="position: absolute; top: 16px; left: 18px; font-family: 'Bodoni Moda', serif; font-size: 22px">02</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">JVM &amp; Concurrency</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5f5a52">스레드와 메모리 모델, Netty 이벤트 루프의 동작 원리</p>
+</div>
+</article>
+<article style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; aspect-ratio: 3 / 4; background: #ebe6de; overflow: hidden">
+<canvas ref="{{ cI2 }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<span style="position: absolute; top: 16px; left: 18px; font-family: 'Bodoni Moda', serif; font-size: 22px">03</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Event Streaming</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5f5a52">Kafka 위로 흐르는 데이터, 그리고 순서와 정합성</p>
+</div>
+</article>
+<article style="display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; aspect-ratio: 3 / 4; background: #ebe6de; overflow: hidden">
+<canvas ref="{{ cI3 }}" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<span style="position: absolute; top: 16px; left: 18px; font-family: 'Bodoni Moda', serif; font-size: 22px">04</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">Software Architecture</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #5f5a52">DDD와 클린 아키텍처, 변경에 강한 설계</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="career" style="border-top: 1px solid rgba(26, 26, 26, 0.12)">
+<div style="max-width: 1440px; margin: 0 auto; padding: 140px 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">( 04 ) Career</p>
+<h2 ref="{{ rTCareer }}" aria-label="Experience" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(44px, 5.2vw, 80px); line-height: 1.02; letter-spacing: -0.01em">
+<sc-for list="{{ tCareer }}" as="w" hint-placeholder-count="1"><span aria-hidden="true" style="display: inline-block; vertical-align: top; overflow: hidden; white-space: nowrap; margin-right: 0.22em; padding-bottom: 0.08em"><sc-for list="{{ w.chars }}" as="c" hint-placeholder-count="10"><span style="display: inline-block; transform: translateY({{ c.y }}); transition: transform 1.1s cubic-bezier(.16,.84,.24,1) {{ c.d }}">{{ c.ch }}</span></sc-for></span></sc-for>
+</h2>
+</div>
+<a class="u" href="#career" style="font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; padding: 15px 0">Download Résumé (PDF) ↓</a>
+</div>
+<ol style="list-style: none; margin: 64px 0 0; padding: 0; border-top: 1px solid #1a1a1a">
+<li class="crow" style="display: grid; gap: 12px 32px; padding: 34px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.12); align-items: baseline">
+<span style="font-size: 13px; letter-spacing: 0.06em; color: #5f5a52">20XX — Present</span>
+<div>
+<h3 style="margin: 0; font-family: 'Bodoni Moda', 'Noto Serif KR', serif; font-weight: 400; font-size: 28px; line-height: 1.2">[회사명 A]</h3>
+<p style="margin: 8px 0 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">Server Engineer</p>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3c3832">서비스 핵심 API와 이벤트 파이프라인의 설계·운영을 맡고 있습니다. 장애 대응 절차와 모니터링 체계를 정비했습니다.</p>
+<p class="stack" style="margin: 0; font-size: 12px; letter-spacing: 0.08em; color: #5f5a52; text-align: right">Java · Spring Boot · Kafka</p>
+</li>
+<li class="crow" style="display: grid; gap: 12px 32px; padding: 34px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.12); align-items: baseline">
+<span style="font-size: 13px; letter-spacing: 0.06em; color: #5f5a52">20XX — 20XX</span>
+<div>
+<h3 style="margin: 0; font-family: 'Bodoni Moda', 'Noto Serif KR', serif; font-weight: 400; font-size: 28px; line-height: 1.2">[회사명 B]</h3>
+<p style="margin: 8px 0 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">Software Engineer</p>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3c3832">캐시 클러스터와 서버 인프라를 개발했습니다. 무중단 확장과 운영 자동화에 집중했습니다.</p>
+<p class="stack" style="margin: 0; font-size: 12px; letter-spacing: 0.08em; color: #5f5a52; text-align: right">Java · Netty · Kubernetes</p>
+</li>
+<li class="crow" style="display: grid; gap: 12px 32px; padding: 34px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.12); align-items: baseline">
+<span style="font-size: 13px; letter-spacing: 0.06em; color: #5f5a52">20XX — 20XX</span>
+<div>
+<h3 style="margin: 0; font-family: 'Bodoni Moda', 'Noto Serif KR', serif; font-weight: 400; font-size: 28px; line-height: 1.2">[학교명]</h3>
+<p style="margin: 8px 0 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">B.S. Computer Science</p>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.8; color: #3c3832">자료구조, 운영체제, 네트워크 등 컴퓨터 과학의 기초를 공부했습니다.</p>
+<p class="stack" style="margin: 0; font-size: 12px; letter-spacing: 0.08em; color: #5f5a52; text-align: right">C · Linux</p>
+</li>
+</ol>
+</div>
+</section>
+
+<section id="work" style="background: #ebe6de">
+<div style="max-width: 1440px; margin: 0 auto; padding: 140px 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 64px">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">( 05 ) Projects</p>
+<h2 ref="{{ rTWork }}" aria-label="Selected Work" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(44px, 5.2vw, 80px); line-height: 1.02; letter-spacing: -0.01em">
+<sc-for list="{{ tWork }}" as="w" hint-placeholder-count="2"><span aria-hidden="true" style="display: inline-block; vertical-align: top; overflow: hidden; white-space: nowrap; margin-right: 0.22em; padding-bottom: 0.08em"><sc-for list="{{ w.chars }}" as="c" hint-placeholder-count="6"><span style="display: inline-block; transform: translateY({{ c.y }}); transition: transform 1.1s cubic-bezier(.16,.84,.24,1) {{ c.d }}">{{ c.ch }}</span></sc-for></span></sc-for>
+</h2>
+</div>
+<a class="u" href="Projects.dc.html" style="font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; padding: 15px 0">View all projects →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px 24px">
+<a href="Projects.dc.html" style="display: flex; flex-direction: column; gap: 16px; color: #1a1a1a">
+<div style="position: relative; aspect-ratio: 4 / 3; background: #dfd8cc; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 104px; color: rgba(26, 26, 26, 0.16)">I</span>
+<span style="position: absolute; left: 16px; bottom: 14px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5f5a52">Project image</span>
+</div>
+<span style="display: flex; justify-content: space-between; gap: 16px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52"><span>Server</span><span>20XX</span></span>
+<span style="font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: 22px; line-height: 1.45">이벤트 기반 주문 파이프라인 전환</span>
+<span style="font-size: 14px; line-height: 1.75; color: #3c3832">동기 호출로 묶여 있던 주문 흐름을 Kafka 이벤트로 분리한 프로젝트</span>
+</a>
+<a href="Projects.dc.html" style="display: flex; flex-direction: column; gap: 16px; color: #1a1a1a">
+<div style="position: relative; aspect-ratio: 4 / 3; background: #dfd8cc; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 104px; color: rgba(26, 26, 26, 0.16)">II</span>
+<span style="position: absolute; left: 16px; bottom: 14px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5f5a52">Project image</span>
+</div>
+<span style="display: flex; justify-content: space-between; gap: 16px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52"><span>Infra</span><span>20XX</span></span>
+<span style="font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: 22px; line-height: 1.45">캐시 클러스터 무중단 확장</span>
+<span style="font-size: 14px; line-height: 1.75; color: #3c3832">서비스를 멈추지 않고 노드를 늘리고 줄이는 운영 구조를 만든 프로젝트</span>
+</a>
+<a href="Projects.dc.html" style="display: flex; flex-direction: column; gap: 16px; color: #1a1a1a">
+<div style="position: relative; aspect-ratio: 4 / 3; background: #dfd8cc; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="font-family: 'Bodoni Moda', serif; font-style: italic; font-size: 104px; color: rgba(26, 26, 26, 0.16)">III</span>
+<span style="position: absolute; left: 16px; bottom: 14px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5f5a52">Project image</span>
+</div>
+<span style="display: flex; justify-content: space-between; gap: 16px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52"><span>Side project</span><span>2026</span></span>
+<span style="font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: 22px; line-height: 1.45">Footprint — 기술 문서 공간</span>
+<span style="font-size: 14px; line-height: 1.75; color: #3c3832">VitePress와 GitHub Pages로 직접 만들고 운영하는 개인 기술 문서 사이트</span>
+</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer style="background: #ebe6de">
+<div style="max-width: 1440px; margin: 0 auto; padding: 96px 40px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 72px">
+<p aria-hidden="true" style="margin: 0; font-family: 'Bodoni Moda', serif; font-weight: 400; font-size: clamp(46px, 12.4vw, 180px); line-height: 0.9; letter-spacing: 0.04em; text-align: center; white-space: nowrap">OLIVIA KIM</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 20px; border-top: 1px solid rgba(26, 26, 26, 0.12); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #5f5a52">
+<span>© 2026 Olivia Kim</span>
+<span>Designed &amp; built by Olivia Kim</span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ink":{"editor":"color","options":["#24211d","#7a5a44","#2f4a44"],"default":"#24211d","section":"Interests 3D"},"motion":{"editor":"boolean","default":true,"section":"Motion"},"revealUnit":{"editor":"enum","options":["char","word"],"default":"char","section":"Motion"},"navLang":{"editor":"enum","options":["en","ko"],"default":"en","section":"Navigation"},"$preview":{"width":1440,"height":5700}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this._t0 = performance.now();
+    this._mouse = { x: 0, y: 0, tx: 0, ty: 0, px: 0, py: 0, inside: false };
+    this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const loop = (now) => {
+      this._raf = requestAnimationFrame(loop);
+      try { this._frame(now); } catch (err) { if (!this._warned) { this._warned = true; console.error(err); } }
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
+
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+
+  _ref(key) {
+    if (!this._refs) this._refs = {};
+    if (!this._els) this._els = {};
+    if (!this._refs[key]) {
+      const els = this._els;
+      this._refs[key] = (el) => { els[key] = el; };
+    }
+    return this._refs[key];
+  }
+
+  _rnd(i, s) {
+    const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453;
+    return v - Math.floor(v);
+  }
+
+  _shape(kind, n) {
+    const a = new Float32Array(n * 3);
+    const G = Math.PI * (3 - Math.sqrt(5));
+    const TAU = Math.PI * 2;
+    for (let i = 0; i < n; i++) {
+      let x = 0, y = 0, z = 0;
+      if (kind === 'sphere') {
+        y = 1 - 2 * (i + 0.5) / n;
+        const r = Math.sqrt(1 - y * y);
+        x = Math.cos(i * G) * r; z = Math.sin(i * G) * r;
+        x *= 0.92; y *= 0.92; z *= 0.92;
+      } else if (kind === 'torus') {
+        const u = TAU * i / n, v = i * G, R = 0.68, r = 0.3;
+        x = (R + r * Math.cos(v)) * Math.cos(u);
+        z = (R + r * Math.cos(v)) * Math.sin(u);
+        y = r * Math.sin(v);
+      } else if (kind === 'knot') {
+        const t = TAU * i / n;
+        const rr = 2 + Math.cos(3 * t);
+        const cx = rr * Math.cos(2 * t), cy = rr * Math.sin(2 * t), cz = Math.sin(3 * t) * 1.1;
+        const th = this._rnd(i, 4) * TAU, ph = Math.acos(2 * this._rnd(i, 5) - 1);
+        const rad = 0.42 * (0.72 + 0.28 * this._rnd(i, 6));
+        x = (cx + Math.sin(ph) * Math.cos(th) * rad) * 0.31;
+        y = (cy + Math.cos(ph) * rad) * 0.31;
+        z = (cz + Math.sin(ph) * Math.sin(th) * rad) * 0.31;
+      } else if (kind === 'helix') {
+        const t = i / n, turns = 2.6, rr = 0.36;
+        const m = i % 9;
+        if (m < 4) {
+          const ang = t * TAU * turns;
+          x = Math.cos(ang) * rr; z = Math.sin(ang) * rr; y = -1 + 2 * t;
+        } else if (m < 8) {
+          const ang = t * TAU * turns + Math.PI;
+          x = Math.cos(ang) * rr; z = Math.sin(ang) * rr; y = -1 + 2 * t;
+        } else {
+          const tq = Math.round(t * 30) / 30;
+          const ang = tq * TAU * turns;
+          const f = this._rnd(i, 8) * 2 - 1;
+          x = Math.cos(ang) * rr * f; z = Math.sin(ang) * rr * f; y = -1 + 2 * tq;
+        }
+        x += (this._rnd(i, 9) - 0.5) * 0.04; z += (this._rnd(i, 10) - 0.5) * 0.04;
+      } else if (kind === 'wave') {
+        const k = Math.ceil(Math.sqrt(n));
+        const gx = i % k, gz = Math.floor(i / k);
+        x = (-1 + 2 * gx / (k - 1)) * 0.95; z = (-1 + 2 * gz / (k - 1)) * 0.95; y = 0;
+      } else {
+        const k = Math.max(2, Math.round(Math.cbrt(n)));
+        const idx = i % (k * k * k);
+        const gx = idx % k, gy = Math.floor(idx / k) % k, gz = Math.floor(idx / (k * k));
+        x = (-1 + 2 * gx / (k - 1)) * 0.62; y = (-1 + 2 * gy / (k - 1)) * 0.62; z = (-1 + 2 * gz / (k - 1)) * 0.62;
+      }
+      a[i * 3] = x; a[i * 3 + 1] = y; a[i * 3 + 2] = z;
+    }
+    return a;
+  }
+
+  _title(text, on) {
+    let ci = 0;
+    return text.split(' ').map((w) => ({
+      chars: Array.from(w).map((ch) => {
+        const d = (ci++ * 0.032).toFixed(3) + 's';
+        return { ch, y: on ? '0%' : '112%', d };
+      })
+    }));
+  }
+
+  _frame(now) {
+    const els = this._els || {};
+    const vh = window.innerHeight || 800;
+    const s = this.state || {};
+    const seen = s.seen || {};
+    let patch = null;
+    const keys = ['hero', 'about', 'interests', 'career', 'work'];
+    let next = null;
+    for (const k of keys) {
+      if (seen[k]) continue;
+      const el = els['t_' + k];
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (this._reduce || (r.top < vh * 0.9 && r.bottom > 0)) {
+        next = next || Object.assign({}, seen);
+        next[k] = true;
+      }
+    }
+    if (next) patch = { seen: next };
+    const st = els.statement;
+    if (st) {
+      const r = st.getBoundingClientRect();
+      let p = (vh * 0.82 - r.top) / (r.height + vh * 0.25);
+      p = Math.max(0, Math.min(1, p));
+      if (this._reduce) p = 1;
+      const prev = s.sp == null ? -1 : s.sp;
+      if (Math.abs(p - prev) > 0.004 || (p === 1 && prev !== 1)) {
+        patch = patch || {};
+        patch.sp = p;
+      }
+    }
+    if (patch) this.setState(patch);
+    this._drawCat(now, vh);
+    this._draw(now, vh);
+  }
+
+  _draw(now, vh) {
+    const els = this._els || {};
+    const t = (now - (this._t0 || now)) / 1000;
+    const motion = (this.props.motion ?? true) && !this._reduce;
+    const tt = motion ? t : 0;
+    const ink = this.props.ink ?? '#24211d';
+    const m = this._mouse;
+    m.x += (m.tx - m.x) * 0.05; m.y += (m.ty - m.y) * 0.05;
+    if (!this._scenes) this._scenes = {};
+    const list = [['i0', 'sphere', 1100], ['i1', 'torus', 1100], ['i2', 'wave', 1156], ['i3', 'lattice', 729]];
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    for (const item of list) {
+      const key = item[0], kind = item[1], n = item[2];
+      const cv = els['c_' + key];
+      if (!cv) continue;
+      const rect = cv.getBoundingClientRect();
+      if (rect.width < 2 || rect.bottom < -40 || rect.top > vh + 40) continue;
+      let sc = this._scenes[key];
+      if (!sc || sc.kind !== kind) {
+        const target = this._shape(kind, n);
+        let pos;
+        if (sc && sc.pos.length === target.length) {
+          pos = sc.pos;
+        } else {
+          pos = new Float32Array(n * 3);
+          for (let i = 0; i < n; i++) {
+            const a = this._rnd(i, 1) * Math.PI * 2, b = Math.acos(2 * this._rnd(i, 2) - 1), r = 2.2 + this._rnd(i, 3) * 1.2;
+            pos[i * 3] = Math.sin(b) * Math.cos(a) * r; pos[i * 3 + 1] = Math.cos(b) * r; pos[i * 3 + 2] = Math.sin(b) * Math.sin(a) * r;
+          }
+        }
+        sc = this._scenes[key] = { kind, target, pos, n, ry: sc ? sc.ry : this._rnd(n, 7) * 6, buckets: [[], [], [], [], [], []] };
+      }
+      const w = rect.width, h = rect.height;
+      const W = Math.round(w * dpr), H = Math.round(h * dpr);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      const ctx = cv.getContext('2d');
+      if (!ctx) continue;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const hero = key === 'hero';
+      let spread = 1, fade = 1, tilt = 0;
+      if (hero && els.hero) {
+        const hr = els.hero.getBoundingClientRect();
+        const sp = Math.max(0, Math.min(1, -hr.top / Math.max(1, hr.height)));
+        spread = 1 + sp * 0.55; fade = 1 - sp * 0.7; tilt = sp * 0.9;
+      }
+      if (motion) sc.ry += hero ? 0.0032 : 0.0045;
+      const ry = sc.ry + (hero ? m.x * 0.9 : 0);
+      const rx = (kind === 'wave' ? 0.62 : 0.32) + (hero ? m.y * 0.5 + tilt : 0);
+      const cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
+      const scale = Math.min(w, h) * (hero ? 0.33 : 0.34);
+      const ox = hero ? (w > 900 ? w * 0.64 : w * 0.5) : w / 2;
+      const oy = hero ? h * 0.47 : h / 2;
+      const cam = 3.4;
+      const pos = sc.pos, tg = sc.target, B = sc.buckets;
+      for (let b = 0; b < 6; b++) B[b].length = 0;
+      for (let i = 0; i < sc.n; i++) {
+        const j = i * 3;
+        pos[j] += (tg[j] - pos[j]) * 0.045;
+        pos[j + 1] += (tg[j + 1] - pos[j + 1]) * 0.045;
+        pos[j + 2] += (tg[j + 2] - pos[j + 2]) * 0.045;
+        let x = pos[j], y = pos[j + 1], z = pos[j + 2];
+        if (kind === 'wave') y += 0.2 * Math.sin(x * 3.1 + tt * 1.3) * Math.cos(z * 2.7 + tt * 0.9);
+        if (motion) { const ph = i * 1.618; x += Math.sin(tt * 0.8 + ph) * 0.01; y += Math.cos(tt * 0.7 + ph * 1.7) * 0.01; }
+        x *= spread; y *= spread; z *= spread;
+        const X = x * cY - z * sY;
+        let Z = x * sY + z * cY;
+        const Y = y * cX - Z * sX;
+        Z = y * sX + Z * cX;
+        const p = cam / (cam + Z);
+        const d = Math.max(0, Math.min(0.999, (1.1 - Z) / 2.2));
+        B[(d * 6) | 0].push(ox + X * scale * p, oy + Y * scale * p, (0.45 + d * 1.5) * (hero ? 1.05 : 0.85));
+      }
+      ctx.fillStyle = ink;
+      for (let b = 0; b < 6; b++) {
+        const arr = B[b];
+        if (!arr.length) continue;
+        ctx.globalAlpha = (0.12 + (b + 0.5) / 6 * 0.8) * fade;
+        ctx.beginPath();
+        for (let q = 0; q < arr.length; q += 3) {
+          ctx.moveTo(arr[q] + arr[q + 2], arr[q + 1]);
+          ctx.arc(arr[q], arr[q + 1], arr[q + 2], 0, 6.2832);
+        }
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  _catInit(cv) {
+    let gl = null;
+    try { gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); } catch (err) { gl = null; }
+    if (!gl) return null;
+    const fsrc = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec3 uView;
+uniform vec3 uHead;
+uniform mat3 uRinv;
+uniform vec4 uMisc;
+uniform vec4 uPupil;
+uniform vec3 uPawA;
+uniform vec3 uPawB;
+uniform vec3 uFootA;
+uniform vec3 uFootB;
+uniform vec3 uTailM;
+uniform vec3 uTailT;
+uniform vec3 uBall;
+const float F = 6.0;
+const vec3 TC = vec3(0.35, -0.5, 0.0);
+const vec3 EYE = vec3(0.24, 0.03, 0.43);
+
+float sdEll(vec3 p, vec3 r) { float k0 = length(p / r); float k1 = length(p / (r * r)); return k0 * (k0 - 1.0) / k1; }
+float smin(float a, float b, float k) { float h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h * h * k * 0.25; }
+float sdCap(vec3 p, vec3 a, vec3 b, float r) { vec3 pa = p - a; vec3 ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0); return length(pa - ba * h) - r; }
+float sdRoundCone(vec3 p, vec3 a, vec3 b, float r1, float r2) {
+  vec3 ba = b - a; float l2 = dot(ba, ba); float rr = r1 - r2; float a2 = l2 - rr * rr; float il2 = 1.0 / l2;
+  vec3 pa = p - a; float y = dot(pa, ba); float z = y - l2;
+  vec3 xv = pa * l2 - ba * y; float x2 = dot(xv, xv); float y2 = y * y * l2; float z2 = z * z * l2;
+  float k = sign(rr) * rr * rr * x2;
+  if (sign(z) * a2 * z2 > k) return sqrt(x2 + z2) * il2 - r2;
+  if (sign(y) * a2 * y2 < k) return sqrt(x2 + y2) * il2 - r1;
+  return (sqrt(x2 * a2 * il2) + y * rr) * il2 - r1;
+}
+vec3 toLocal(vec3 p) { return uRinv * (p - uHead); }
+vec3 bodyW(vec3 v) { return TC + vec3(v.x, uMisc.x * v.y - uMisc.y * v.z, uMisc.y * v.y + uMisc.x * v.z); }
+float earD(vec3 m, out float inner) {
+  vec3 s = vec3(1.0, 1.0, 1.8);
+  vec3 eb = vec3(0.3, 0.3, 0.0);
+  vec3 et = vec3(0.5, 0.8, -0.06);
+  float e = sdRoundCone(m * s, eb * s, et * s, 0.25, 0.04) * 0.55;
+  inner = sdRoundCone(m * s - vec3(0.0, 0.02, 0.16), eb * s, et * s, 0.17, 0.015) * 0.55;
+  return max(e, -inner);
+}
+float headD(vec3 q) {
+  vec3 m = vec3(abs(q.x), q.y, q.z);
+  float d = sdEll(q, vec3(0.66, 0.57, 0.6));
+  d = smin(d, sdEll(m - vec3(0.27, -0.18, 0.25), vec3(0.36, 0.3, 0.32)), 0.18);
+  d = smin(d, sdEll(q - vec3(0.0, -0.2, 0.47), vec3(0.2, 0.13, 0.13)), 0.1);
+  float inner;
+  d = smin(d, earD(m, inner), 0.08);
+  d = max(d, -(length(m - EYE) - 0.215));
+  d = min(d, length(m - EYE) - 0.19);
+  d = smin(d, sdEll(q - vec3(0.0, -0.12, 0.6), vec3(0.06, 0.04, 0.035)), 0.03);
+  return d;
+}
+float bodyD(vec3 p) {
+  vec3 pb = p - TC;
+  pb = vec3(pb.x, uMisc.x * pb.y + uMisc.y * pb.z, -uMisc.y * pb.y + uMisc.x * pb.z);
+  float d = sdEll(pb, vec3(1.0, 0.48 * uMisc.z, 0.52));
+  d = smin(d, sdRoundCone(p, bodyW(vec3(-0.45, 0.12, 0.3)), uPawA, 0.17, 0.11), 0.12);
+  d = smin(d, sdRoundCone(p, bodyW(vec3(-0.4, 0.12, -0.22)), uPawB, 0.17, 0.11), 0.12);
+  d = smin(d, length(p - uPawA) - 0.13, 0.05);
+  d = smin(d, length(p - uPawB) - 0.13, 0.05);
+  d = smin(d, sdRoundCone(p, bodyW(vec3(0.9, 0.1, 0.3)), uFootA, 0.22, 0.12), 0.15);
+  d = smin(d, sdRoundCone(p, bodyW(vec3(0.95, 0.1, -0.22)), uFootB, 0.22, 0.12), 0.15);
+  d = smin(d, length(p - uFootA) - 0.14, 0.05);
+  d = smin(d, length(p - uFootB) - 0.14, 0.05);
+  vec3 tb = bodyW(vec3(0.95, -0.15, 0.0));
+  d = smin(d, sdCap(p, tb, uTailM, 0.085), 0.1);
+  d = smin(d, sdCap(p, uTailM, uTailT, 0.075), 0.05);
+  return d;
+}
+float map(vec3 p) {
+  float d = smin(headD(toLocal(p)), bodyD(p), 0.22);
+  return min(d, length(p - uBall) - 0.22);
+}
+float matAt(vec3 p) {
+  if (length(p - uBall) - 0.22 < 0.01) return 5.0;
+  vec3 q = toLocal(p);
+  vec3 m = vec3(abs(q.x), q.y, q.z);
+  if (length(m - EYE) - 0.19 < 0.006) return 4.0;
+  if (sdEll(q - vec3(0.0, -0.12, 0.6), vec3(0.06, 0.04, 0.035)) < 0.01) return 3.0;
+  float inner;
+  float e = earD(m, inner);
+  if (q.y > 0.3 && inner < 0.015 && e < 0.02) return 2.0;
+  return 1.0;
+}
+float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float noise(vec3 x) {
+  vec3 i = floor(x); vec3 f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash(i), hash(i + vec3(1.0, 0.0, 0.0)), f.x), mix(hash(i + vec3(0.0, 1.0, 0.0)), hash(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+             mix(mix(hash(i + vec3(0.0, 0.0, 1.0)), hash(i + vec3(1.0, 0.0, 1.0)), f.x), mix(hash(i + vec3(0.0, 1.0, 1.0)), hash(i + vec3(1.0, 1.0, 1.0)), f.x), f.y), f.z);
+}
+vec3 nor(vec3 p) {
+  vec2 k = vec2(1.0, -1.0); float e = 0.0015;
+  return normalize(k.xyy * map(p + k.xyy * e) + k.yyx * map(p + k.yyx * e) + k.yxy * map(p + k.yxy * e) + k.xxx * map(p + k.xxx * e));
+}
+float ao(vec3 p, vec3 n) {
+  float o = 0.0; float sc = 1.0;
+  for (int i = 0; i < 5; i++) { float h = 0.02 + 0.13 * float(i) / 4.0; o += (h - map(p + h * n)) * sc; sc *= 0.85; }
+  return clamp(1.0 - 2.2 * o, 0.0, 1.0);
+}
+void main() {
+  vec2 q = (gl_FragCoord.xy - uView.xy) / uView.z;
+  vec3 ro = vec3(0.0, 0.0, F);
+  vec3 rd = normalize(vec3(q, -F));
+  vec3 oc = ro - vec3(0.4, 0.2, 0.1);
+  float bb = dot(oc, rd); float disc = bb * bb - (dot(oc, oc) - 5.76);
+  if (disc < 0.0) { gl_FragColor = vec4(0.0); return; }
+  float sq = sqrt(disc);
+  float t = max(-bb - sq, 0.01); float tmax = -bb + sq;
+  float dm = 100000.0; bool hit = false;
+  for (int i = 0; i < 120; i++) {
+    float d = map(ro + rd * t);
+    dm = min(dm, d / t);
+    if (d < 0.0007 * t) { hit = true; break; }
+    t += d * 0.85;
+    if (t > tmax) break;
+  }
+  if (!hit) {
+    float a = 1.0 - smoothstep(0.0, 1.5 / (uView.z * F), dm);
+    gl_FragColor = vec4(vec3(0.5, 0.46, 0.41) * a * 0.6, a * 0.6);
+    return;
+  }
+  vec3 p = ro + rd * t;
+  vec3 n = nor(p);
+  float mat = matAt(p);
+  vec3 L = normalize(vec3(-0.55, 0.75, 0.6));
+  float dif = clamp(dot(n, L), 0.0, 1.0);
+  float occ = ao(p, n);
+  float fre = pow(clamp(1.0 + dot(n, rd), 0.0, 1.0), 2.2);
+  float spe = pow(clamp(dot(reflect(rd, n), L), 0.0, 1.0), 16.0);
+  float fur = noise(p * 42.0) * 0.6 + noise(p * 90.0) * 0.4;
+  vec3 rimC = vec3(0.93, 0.87, 0.78);
+  vec3 col = vec3(0.05, 0.046, 0.043) * (0.45 + 2.4 * dif) * occ;
+  col += rimC * fre * (0.28 + 0.4 * fur) * occ;
+  col += vec3(0.32, 0.3, 0.27) * spe * (0.25 + 0.3 * fur) * occ;
+  if (mat > 4.5) {
+    vec3 b = p - uBall;
+    float cs = cos(uPupil.w); float sn = sin(uPupil.w);
+    vec3 bs = vec3(cs * b.x - sn * b.y, sn * b.x + cs * b.y, b.z);
+    float y1 = abs(sin((bs.x * 0.7 + bs.z * 0.7) * 48.0));
+    float y2 = abs(sin((bs.y * 0.8 - bs.z * 0.6) * 48.0));
+    float yarn = smoothstep(0.0, 0.4, min(y1, y2));
+    col = vec3(0.92, 0.72, 0.24) * (0.4 + 0.8 * dif) * occ * (0.72 + 0.28 * yarn) + rimC * fre * 0.25 + vec3(1.0) * spe * 0.15;
+  } else if (mat > 3.5) {
+    vec3 lq = toLocal(p);
+    float side = lq.x > 0.0 ? 1.0 : -1.0;
+    vec3 e = lq - vec3(side * EYE.x, EYE.y, EYE.z);
+    float top = 0.16 - uPupil.z * 0.34;
+    float inside = smoothstep(0.0, 0.01, 0.172 - length(e.xy)) * smoothstep(0.0, 0.01, top - e.y);
+    float r = length(e.xy) / 0.172;
+    vec3 iris = mix(vec3(0.99, 0.84, 0.3), vec3(0.78, 0.53, 0.1), smoothstep(0.3, 1.0, r));
+    float pupil = 1.0 - smoothstep(0.118, 0.126, length(e.xy - uPupil.xy * 0.035));
+    vec3 ecol = mix(iris * (0.75 + 0.6 * dif), vec3(0.012), pupil);
+    float g1 = 1.0 - smoothstep(0.034, 0.042, length(e.xy - vec2(-0.05, 0.06)));
+    float g2 = 1.0 - smoothstep(0.014, 0.021, length(e.xy - vec2(0.055, -0.045)));
+    ecol = mix(ecol, vec3(1.0), max(g1, g2 * 0.9));
+    col = mix(col, ecol, inside);
+  } else if (mat > 2.5) {
+    col = vec3(0.06, 0.05, 0.05) * (0.6 + 1.5 * dif) + vec3(0.5) * pow(clamp(dot(reflect(rd, n), L), 0.0, 1.0), 30.0) * 0.4;
+  } else if (mat > 1.5) {
+    col = vec3(0.12, 0.095, 0.09) * (0.5 + 1.6 * dif) * occ + rimC * fre * 0.15;
+  }
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+    const mk = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(sh)); return null; }
+      return sh;
+    };
+    const vs = mk(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}');
+    const fs = mk(gl.FRAGMENT_SHADER, fsrc);
+    if (!vs || !fs) return null;
+    const pr = gl.createProgram();
+    gl.attachShader(pr, vs);
+    gl.attachShader(pr, fs);
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(pr)); return null; }
+    gl.useProgram(pr);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const u = {};
+    ['uView', 'uHead', 'uRinv', 'uMisc', 'uPupil', 'uPawA', 'uPawB', 'uFootA', 'uFootB', 'uTailM', 'uTailT', 'uBall'].forEach((k) => { u[k] = gl.getUniformLocation(pr, k); });
+    return { gl, pr, u };
+  }
+
+  _drawCat(now, vh) {
+    const els = this._els || {};
+    const cv = els.c_hero, sec = els.hero;
+    if (!cv || !sec) return;
+    const rect = sec.getBoundingClientRect();
+    if (rect.width < 2 || rect.bottom < -40 || rect.top > vh + 40) return;
+    if (this._catCv !== cv) { this._catCv = cv; this._cat = this._catInit(cv); this._catKey = ''; }
+    const cat = this._cat;
+    if (!cat) return;
+    const t = (now - (this._t0 || now)) / 1000;
+    const motion = (this.props.motion ?? true) && !this._reduce;
+    const T = motion ? t % 5 : 0.6;
+    const TAU = Math.PI * 2;
+    const w = rect.width, h = rect.height, wide = w > 900;
+    const S = wide ? Math.min(h * 0.245, w * 0.105) : w * 0.17;
+    const cx = wide ? w * 0.5 + 1.5 * S + 24 : w * 0.42;
+    const cy = wide ? h - 2 - S : h * 0.5 - S;
+    const bp = 1.25;
+    const ph = T % bp;
+    const k = Math.floor(T / bp);
+    const ball = [-0.25 + 0.12 * Math.sin(TAU * T / 2.5), 0.55 + 0.8 * Math.sin(Math.PI * ph / bp), 0.25];
+    const near = Math.min(ph, bp - ph);
+    const hit = Math.exp(-(near / 0.12) * (near / 0.12));
+    const who = (ph < bp / 2 ? k : k + 1) % 2;
+    const roll = motion ? 0.35 * Math.sin(TAU * T / 5) : 0.1;
+    const pawA = [ball[0] - 0.1, 0.08 + (who === 0 ? 0.1 * hit : 0) + 0.04 * Math.sin(TAU * T / bp + 1.0), 0.42];
+    const pawB = [ball[0] + 0.12, (who === 1 ? 0.12 * hit : 0) + 0.04 * Math.sin(TAU * T / bp + 2.4), 0.02];
+    const footA = [1.45 + 0.08 * Math.sin(TAU * T / 2.5), 0.14 * Math.sin(TAU * T / bp + 1.2), 0.38];
+    const footB = [1.4 + 0.08 * Math.sin(TAU * T / 2.5 + 1.5), -0.12 + 0.12 * Math.sin(TAU * T / bp + 2.6), -0.18];
+    const tailM = [1.75, -0.78 + 0.08 * Math.sin(TAU * T / 2.5), 0.15 + 0.22 * Math.sin(TAU * T / 2.5 + 0.5)];
+    const tailT = [2.25, -0.62 + 0.18 * Math.sin(TAU * T / bp + 0.6), 0.2 + 0.3 * Math.sin(TAU * T / 2.5 + 1.1)];
+    const head = [-0.82, -0.22 + 0.03 * Math.sin(TAU * T / 2.5), 0.28];
+    const yaw = 0.32 + 0.1 * Math.sin(TAU * T / 5);
+    const pitch = -Math.atan2(ball[1] - head[1], 2.2) * 0.55;
+    const rollH = 0.22 + roll * 0.6;
+    const blink = T > 3 && T < 3.2 ? Math.sin(Math.PI * (T - 3) / 0.2) : 0;
+    const breath = 1 + 0.015 * Math.sin(TAU * T / 2.5);
+    const spin = TAU * T / 2.5;
+    const key = motion ? String(t) : 'still:' + w + 'x' + h;
+    if (key === this._catKey) return;
+    this._catKey = key;
+    const rY = (v, a) => { const c = Math.cos(a), s = Math.sin(a); return [c * v[0] + s * v[2], v[1], -s * v[0] + c * v[2]]; };
+    const rX = (v, a) => { const c = Math.cos(a), s = Math.sin(a); return [v[0], c * v[1] - s * v[2], s * v[1] + c * v[2]]; };
+    const rZ = (v, a) => { const c = Math.cos(a), s = Math.sin(a); return [c * v[0] - s * v[1], s * v[0] + c * v[1], v[2]]; };
+    const inv = (v) => rZ(rX(rY(v, -yaw), -pitch), -rollH);
+    const bl = inv([ball[0] - head[0], ball[1] - head[1], ball[2] - head[2]]);
+    const bn = Math.max(0.001, Math.hypot(bl[0], bl[1]));
+    const c0 = inv([1, 0, 0]), c1 = inv([0, 1, 0]), c2 = inv([0, 0, 1]);
+    const gl = cat.gl;
+    const U = cat.u;
+    const rs = Math.min(window.devicePixelRatio || 1, 1.5) * 0.75;
+    const W = Math.max(1, Math.round(w * rs)), H = Math.max(1, Math.round(h * rs));
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    gl.viewport(0, 0, W, H);
+    gl.useProgram(cat.pr);
+    gl.uniform3f(U.uView, cx * W / w, (h - cy) * H / h, S * W / w);
+    gl.uniform3f(U.uHead, head[0], head[1], head[2]);
+    gl.uniformMatrix3fv(U.uRinv, false, new Float32Array([c0[0], c0[1], c0[2], c1[0], c1[1], c1[2], c2[0], c2[1], c2[2]]));
+    gl.uniform4f(U.uMisc, Math.cos(roll), Math.sin(roll), breath, 0);
+    gl.uniform4f(U.uPupil, bl[0] / bn, bl[1] / bn, blink, spin);
+    gl.uniform3f(U.uPawA, pawA[0], pawA[1], pawA[2]);
+    gl.uniform3f(U.uPawB, pawB[0], pawB[1], pawB[2]);
+    gl.uniform3f(U.uFootA, footA[0], footA[1], footA[2]);
+    gl.uniform3f(U.uFootB, footB[0], footB[1], footB[2]);
+    gl.uniform3f(U.uTailM, tailM[0], tailM[1], tailM[2]);
+    gl.uniform3f(U.uTailT, tailT[0], tailT[1], tailT[2]);
+    gl.uniform3f(U.uBall, ball[0], ball[1], ball[2]);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const wc = els.c_whisk;
+    if (!wc) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const WW = Math.round(w * dpr), HH = Math.round(h * dpr);
+    if (wc.width !== WW || wc.height !== HH) { wc.width = WW; wc.height = HH; }
+    const ctx = wc.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const F = 6;
+    const toW = (v) => { const r = rY(rX(rZ(v, rollH), pitch), yaw); return [r[0] + head[0], r[1] + head[1], r[2] + head[2]]; };
+    const pj = (v) => { const kk = F / (F - v[2]); return [cx + v[0] * kk * S, cy - v[1] * kk * S]; };
+    const roots = [[0.13, -0.19, 0.58], [0.14, -0.23, 0.56], [0.13, -0.27, 0.54]];
+    const tips = [[0.86, -0.07, 0.76], [0.92, -0.23, 0.76], [0.84, -0.4, 0.71]];
+    ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(0.8, S * 0.008);
+    for (const side of [1, -1]) {
+      const a = Math.max(0.25, Math.min(1, 1 - Math.max(0, side * yaw) * 1.4));
+      ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.88 * a).toFixed(3) + ')';
+      ctx.beginPath();
+      for (let i = 0; i < 3; i++) {
+        const wob = motion ? Math.sin(TAU * T / bp + i * 1.3 + side) * 0.02 : 0;
+        const r0 = [roots[i][0] * side, roots[i][1], roots[i][2]];
+        const r2 = [tips[i][0] * side, tips[i][1] + wob, tips[i][2]];
+        const r1 = [(r0[0] + r2[0]) / 2, (r0[1] + r2[1]) / 2 + 0.07, (r0[2] + r2[2]) / 2 + 0.05];
+        const p0 = pj(toW(r0)), p1 = pj(toW(r1)), p2 = pj(toW(r2));
+        ctx.moveTo(p0[0], p0[1]);
+        ctx.quadraticCurveTo(p1[0], p1[1], p2[0], p2[1]);
+      }
+      ctx.stroke();
+    }
+  }
+
+  renderVals() {
+    const s = this.state || {};
+    const seen = s.seen || {};
+    const ko = (this.props.navLang ?? 'en') === 'ko';
+    const unit = this.props.revealUnit ?? 'char';
+    const statement = '보이지 않는 곳에서 오래 버티는 시스템을 만드는 일을 좋아합니다. 프레임워크 아래의 동작 원리까지 따라 내려가 이해하고, 그 과정을 누구나 다시 꺼내 볼 수 있는 기록으로 남깁니다.';
+    const words = statement.split(' ');
+    const total = unit === 'word' ? words.length : statement.replace(/ /g, '').length;
+    const soft = unit === 'word' ? 2 : 6;
+    const reveal = (s.sp ?? 0) * (total + soft);
+    let ci = 0;
+    const stWords = words.map((w, wi) => ({
+      chars: Array.from(w).map((ch) => {
+        const idx = unit === 'word' ? wi : ci;
+        ci++;
+        const o = Math.max(0.16, Math.min(1, (reveal - idx) / soft));
+        return { ch, o: o.toFixed(3) };
+      })
+    }));
+    const docsLabel = ko ? '문서' : 'Docs';
+    return {
+      docsLabel,
+      statement,
+      stWords,
+      rHero: this._ref('hero'),
+      rStatement: this._ref('statement'),
+      cHero: this._ref('c_hero'),
+      cWhisk: this._ref('c_whisk'),
+      cI0: this._ref('c_i0'),
+      cI1: this._ref('c_i1'),
+      cI2: this._ref('c_i2'),
+      cI3: this._ref('c_i3'),
+      rTHero: this._ref('t_hero'),
+      rTAbout: this._ref('t_about'),
+      rTInterests: this._ref('t_interests'),
+      rTCareer: this._ref('t_career'),
+      rTWork: this._ref('t_work'),
+      tHero: this._title('Server Engineer', seen.hero),
+      tAbout: this._title('About', seen.about),
+      tInterests: this._title('Fields of Curiosity', seen.interests),
+      tCareer: this._title('Experience', seen.career),
+      tWork: this._title('Selected Work', seen.work)
+    };
+  }
+}
+</script>
+</body>
+</html>

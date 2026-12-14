@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paw Trail Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400&display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f4f0;color:#1a1a1a;font-family:'Inter','Noto Sans KR',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#1a1a1a;text-decoration:none}
+a:hover{color:#5f5a52}
+.u{background-image:linear-gradient(currentColor,currentColor);background-size:0% 1px;background-repeat:no-repeat;background-position:0 85%;transition:background-size .5s cubic-bezier(.2,.7,.2,1)}
+.u:hover{background-size:100% 1px}
+.arr svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.arr:hover svg{transform:translateX(4px)}
+.label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#5f5a52}
+header{position:sticky;top:0;z-index:30;background:rgba(246,244,240,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(26,26,26,.08)}
+.hdr{max-width:1440px;margin:0 auto;padding:8px 40px;box-sizing:border-box;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 24px}
+.logo{font-family:'Bodoni Moda',serif;font-size:30px;font-weight:400;letter-spacing:.34em;padding:10px 0 10px .34em;line-height:1;white-space:nowrap}
+.navr{display:flex;justify-content:flex-end;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.navr a{padding:15px 0;display:inline-flex;align-items:center;gap:10px}
+
+/* preview-only controls */
+.controls{max-width:1440px;margin:0 auto;padding:20px 40px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;border-bottom:1px solid rgba(26,26,26,.12)}
+.controls fieldset{border:0;margin:0;padding:0;display:flex;gap:6px;align-items:center}
+.controls legend{float:left;margin-right:10px}
+.controls button{font:inherit;font-size:12px;letter-spacing:.06em;padding:7px 12px;border:1px solid rgba(26,26,26,.25);background:transparent;color:#1a1a1a;cursor:pointer;border-radius:0}
+.controls button[aria-pressed="true"]{background:#1a1a1a;color:#f6f4f0;border-color:#1a1a1a}
+
+.hero{position:relative;height:615px;background:#ebe6de;overflow:hidden}
+.hero .inner{position:relative;height:100%;max-width:1440px;margin:0 auto;padding:36px 40px 48px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.hero .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+.hero .bottom{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px}
+.hero h1{margin:0;font-family:'Bodoni Moda',serif;font-weight:400;font-style:italic;font-size:clamp(52px,7.6vw,112px);line-height:1.02;letter-spacing:-.02em}
+.hero .lead{margin:20px 0 0;font-size:15px;line-height:1.75;color:#3c3832;max-width:460px}
+.scroll{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5f5a52}
+.scroll i{display:block;width:1px;height:64px;background:rgba(26,26,26,.15);position:relative;overflow:hidden}
+.scroll i::after{content:"";position:absolute;inset:0;background:#1a1a1a;animation:drop 2.4s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* paw trail */
+.paws{position:absolute;inset:0;pointer-events:none}
+.paw{position:absolute;width:var(--size);height:var(--size);margin:calc(var(--size) / -2) 0 0 calc(var(--size) / -2);color:var(--ink);opacity:0;
+  transform:rotate(var(--rot)) scale(1);
+  animation:stamp var(--period) linear infinite;animation-delay:calc(var(--i) * var(--step))}
+.paw svg{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion: reduce){
+  .paw{animation:none;opacity:var(--still-opacity)}
+  .scroll i::after{animation:none}
+}
+
+.manifesto{max-width:1440px;margin:0 auto;padding:140px 40px 160px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:32px 40px}
+.manifesto .label{flex:0 0 200px;padding-top:14px;margin:0}
+.manifesto .text{margin:0;flex:1 1 640px;min-width:0;max-width:1080px;font-family:'Noto Serif KR',serif;font-weight:300;font-size:clamp(28px,3.3vw,48px);line-height:1.6;letter-spacing:-.02em}
+footer{border-top:1px solid rgba(26,26,26,.12);padding:28px 40px 40px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5f5a52;text-align:center}
+@media (max-width:640px){.hdr,.controls,.hero .inner,.manifesto{padding-left:20px;padding-right:20px}.logo{font-size:22px}.hero{height:680px}}
+</style>
+<style id="stamp-keyframes"></style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <span aria-hidden="true"></span>
+    <a class="logo" href="#top" aria-label="Olivia Kim 홈">OLIVIA KIM</a>
+    <nav class="navr" aria-label="사이트"><a class="u arr" href="#">Docs<svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 5h14M10 1l4 4-4 4"></path></svg></a></nav>
+  </div>
+</header>
+
+<div class="controls" aria-label="미리보기 조절">
+  <fieldset data-key="ink"><legend class="label">색</legend>
+    <button type="button" data-value="#1a1a1a" aria-pressed="true">먹색</button>
+    <button type="button" data-value="#5f5a52">회갈색</button>
+  </fieldset>
+  <fieldset data-key="size"><legend class="label">크기</legend>
+    <button type="button" data-value="0.8">작게</button>
+    <button type="button" data-value="1" aria-pressed="true">보통</button>
+    <button type="button" data-value="1.3">크게</button>
+  </fieldset>
+  <fieldset data-key="step"><legend class="label">속도</legend>
+    <button type="button" data-value="0.46">느리게</button>
+    <button type="button" data-value="0.34" aria-pressed="true">보통</button>
+    <button type="button" data-value="0.24">빠르게</button>
+  </fieldset>
+</div>
+
+<main id="top">
+<section class="hero">
+  <div class="paws" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="top label"><span>( Portfolio — 2026 )</span><span>Server · Distributed Systems</span></div>
+    <div class="bottom">
+      <div style="max-width:600px">
+        <h1>Server Engineer</h1>
+        <p class="lead">동작 원리를 끝까지 파고들어, 오래 버티는 시스템을 만드는 서버 개발자입니다.</p>
+      </div>
+      <div class="scroll"><span>Scroll</span><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto" aria-labelledby="manifesto-label">
+  <p id="manifesto-label" class="label">( 01 ) Manifesto</p>
+  <p class="text">보이지 않는 곳에서 오래 버티는 시스템을 만드는 일을 좋아합니다. 프레임워크 아래의 동작 원리까지 따라 내려가 이해하고, 그 과정을 누구나 다시 꺼내 볼 수 있는 기록으로 남깁니다.</p>
+</section>
+</main>
+
+<footer>시험용 미리보기 · 실제 사이트에는 반영되지 않았어요</footer>
+
+<template id="paw-svg">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <path fill="currentColor" d="M50 93c-15 0-27-7-27-19 0-11 11-22 27-22s27 11 27 22c0 12-12 19-27 19z"/>
+    <ellipse fill="currentColor" cx="19" cy="47" rx="9.5" ry="12" transform="rotate(-24 19 47)"/>
+    <ellipse fill="currentColor" cx="38" cy="27" rx="10" ry="13" transform="rotate(-8 38 27)"/>
+    <ellipse fill="currentColor" cx="62" cy="27" rx="10" ry="13" transform="rotate(8 62 27)"/>
+    <ellipse fill="currentColor" cx="81" cy="47" rx="9.5" ry="12" transform="rotate(24 81 47)"/>
+  </svg>
+</template>
+
+<script>
+// Preview-only builder. The site ports these numbers to pawTrail.ts + PawTrail.vue (Plan 1, Task 7).
+const state = { ink: '#1a1a1a', size: 1, step: 0.34 };
+const HOLD = 7;          // prints stay for 7 steps, then fade
+const PRESS = 0.16;      // seconds of the "press" squash
+
+// Trail geometry. The first print is near and big; each next print is smaller and closer
+// to the previous one, so the trail recedes toward the upper right.
+const MODES = {
+  //            first size, prints, shrink, start [x,y], end [x,y]  (fractions of the content box / hero height)
+  wide:   { s0: 108, n: 8, r: 0.80, p0: [0.60, 0.80], p1: [0.92, 0.17] },   // beside the title, rising from the bottom
+  mid:    { s0: 88,  n: 8, r: 0.80, p0: [0.30, 0.46], p1: [0.90, 0.17] },   // above the title
+  narrow: { s0: 64,  n: 7, r: 0.78, p0: [0.20, 0.40], p1: [0.90, 0.16] },   // above the title, phone
+};
+
+function layout(w, h, size) {
+  const cw = Math.min(w, 1440), cx = (w - cw) / 2;               // content box, same as the 1440 max width
+  const mode = w <= 640 ? 'narrow' : cw < 1200 ? 'mid' : 'wide';
+  const m = MODES[mode];
+  const sizes = Array.from({ length: m.n }, (_, i) => m.s0 * size * m.r ** i);
+  const x0 = cx + m.p0[0] * cw, y0 = m.p0[1] * h, x1 = cx + m.p1[0] * cw, y1 = m.p1[1] * h;
+  const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L;
+  const gaps = sizes.slice(1).map((s, i) => (s + sizes[i]) / 2);    // spacing follows print size
+  const k = L / gaps.reduce((a, b) => a + b, 0);
+  const heading = Math.atan2(uy, ux) * 180 / Math.PI + 90;           // toes point along the path
+  let d = 0;
+  return { mode, prints: sizes.map((s, i) => {
+    if (i > 0) d += gaps[i - 1] * k;
+    const side = i % 2 === 0 ? 1 : -1;                                // left foot, right foot
+    const off = side * s * 0.5;                                       // sideways step, scaled with distance
+    return { x: x0 + ux * d + uy * off, y: y0 + uy * d - ux * off, size: s,
+             rot: heading + [3, -4, 2, -2, 4, -3][i % 6],
+             still: 0.9 };
+  }) };
+}
+
+function build() {
+  const hero = document.querySelector('.hero');
+  const box = hero.querySelector('.paws');
+  const { prints } = layout(hero.clientWidth, hero.clientHeight, state.size);
+  const n = prints.length;
+  const period = n * state.step + HOLD * state.step * 0.5 + 1.0; // walk, let the tail fade, short pause
+  const pct = (s) => (s / period * 100).toFixed(3) + '%';
+  document.getElementById('stamp-keyframes').textContent = `
+@keyframes stamp{
+  0%{opacity:0;transform:rotate(var(--rot)) scale(1.35)}
+  ${pct(PRESS * 0.6)}{opacity:.92;transform:rotate(var(--rot)) scale(.86)}
+  ${pct(PRESS)}{opacity:.9;transform:rotate(var(--rot)) scale(1)}
+  ${pct(HOLD * state.step)}{opacity:.9}
+  ${pct((HOLD + 2) * state.step)}{opacity:0;transform:rotate(var(--rot)) scale(1)}
+  100%{opacity:0}
+}`;
+  hero.style.setProperty('--ink', state.ink);
+  hero.style.setProperty('--step', state.step + 's');
+  hero.style.setProperty('--period', period + 's');
+  const svg = document.getElementById('paw-svg').innerHTML;
+  box.innerHTML = '';
+  prints.forEach((q, i) => {
+    const el = document.createElement('span');
+    el.className = 'paw';
+    el.style.cssText = `left:${q.x}px;top:${q.y}px;--size:${q.size}px;--i:${i};--rot:${q.rot}deg;--still-opacity:${q.still}`;
+    el.innerHTML = svg;
+    box.appendChild(el);
+  });
+}
+
+document.querySelectorAll('.controls fieldset').forEach((fs) => {
+  fs.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    fs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const k = fs.dataset.key; state[k] = k === 'ink' ? b.dataset.value : Number(b.dataset.value);
+    build();
+  });
+});
+let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 150); });
+build();
+</script>
+</body>
+</html>

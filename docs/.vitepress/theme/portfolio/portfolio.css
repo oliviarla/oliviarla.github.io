@@ -1,0 +1,53 @@
+/* Portfolio pages only. Everything is scoped under .pf and never reads --vp-* variables,
+   so docs dark mode and docs styles stay out. */
+html:has(.pf) { color-scheme: light; scroll-behavior: smooth }
+html:has(.pf) body { background: #f6f4f0; background-image: none; color-scheme: light; letter-spacing: normal }
+@media (prefers-reduced-motion: reduce) { html:has(.pf) { scroll-behavior: auto } }
+
+.pf {
+  --pf-bg: #f6f4f0;
+  --pf-stone: #ebe6de;
+  --pf-sand: #e4ded4;
+  --pf-sand-2: #dfd8cc;
+  --pf-ink: #1a1a1a;
+  --pf-body: #3c3832;
+  --pf-muted: #5f5a52;
+  --pf-line: rgba(26, 26, 26, 0.12);
+  --pf-dot: #24211d;
+  --pf-serif: 'Bodoni Moda', serif;
+  --pf-sans: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
+  --pf-serif-kr: 'Noto Serif KR', serif;
+  --pf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  min-height: 100vh;
+  background: var(--pf-bg);
+  color: var(--pf-ink);
+  font-family: var(--pf-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pf a { color: var(--pf-ink); text-decoration: none }
+.pf a:hover { color: var(--pf-muted) }
+
+/* underline that grows on hover */
+.pf .u {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 85%;
+  transition: background-size 0.5s var(--pf-ease);
+}
+.pf .u:hover { background-size: 100% 1px }
+
+/* arrow that slides 4px on hover */
+.pf .arr svg { transition: transform 0.35s var(--pf-ease) }
+.pf .arr:hover svg { transform: translateX(4px) }
+
+.pf .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+
+.pf .pf-label { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pf-muted) }
+
+.pf .pf-wrap { max-width: 1440px; margin: 0 auto; padding-left: 40px; padding-right: 40px }
+@media (max-width: 640px) { .pf .pf-wrap { padding-left: 20px; padding-right: 20px } }

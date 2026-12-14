@@ -1,0 +1,21 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useData } from 'vitepress'
+import PortfolioFooter from './PortfolioFooter.vue'
+import PortfolioHeader from './PortfolioHeader.vue'
+import './portfolio.css'
+
+type PortfolioPage = 'home' | 'projects' | 'project'
+
+const { frontmatter } = useData()
+const page = computed(() => frontmatter.value.page as PortfolioPage)
+const footer = computed(() => (page.value === 'home' ? 'home' : 'sub'))
+</script>
+
+<template>
+  <div class="pf">
+    <PortfolioHeader />
+    <main></main>
+    <PortfolioFooter :variant="footer" />
+  </div>
+</template>
