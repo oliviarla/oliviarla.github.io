@@ -1,0 +1,45 @@
+import { expect, it } from 'vitest'
+import { filterProjects, normalizeHome, pickProjects, toProjects, toRoman } from './content'
+
+const raw = (url: string, fm: Record<string, unknown>) => ({ url, frontmatter: fm } as any)
+const base = { title: 'T', category: 'Server', period: 'P', role: 'R', team: 'Tm', stack: ['Java'], summary: 'S', links: [], order: 1 }
+
+it('builds a sorted list, skips the index and maps _ files to their link', () => {
+  const list = toProjects([
+    raw('/projects/', { layout: 'portfolio' }),
+    raw('/projects/_footprint.html', { ...base, category: 'Side', order: 3, link: '/docs/' }),
+    raw('/projects/b.html', { ...base, order: 2 }),
+    raw('/projects/a.html', { ...base, order: 1 }),
+  ])
+  expect(list.map((p) => p.slug)).toEqual(['a', 'b', 'footprint'])
+  expect(list[0]).toMatchObject({ href: '/projects/a.html', external: false })
+  expect(list[2]).toMatchObject({ href: '/docs/', external: true })
+})
+it('names the file and field when a required field is missing', () => {
+  const { title, ...noTitle } = base
+  expect(() => toProjects([raw('/projects/x.html', noTitle)])).toThrow(/projects\/x\.html.*title/)
+})
+it('rejects unknown categories and lists the allowed ones', () => {
+  expect(() => toProjects([raw('/projects/x.html', { ...base, category: 'Backend' })])).toThrow(/Backend.*Server, Infra, Side/)
+})
+it('requires link on _ files and forbids it elsewhere', () => {
+  expect(() => toProjects([raw('/projects/_x.html', base)])).toThrow(/link/)
+  expect(() => toProjects([raw('/projects/x.html', { ...base, link: '/docs/' })])).toThrow(/link/)
+})
+const sample = () => toProjects([
+  raw('/projects/a.html', { ...base, order: 1 }),
+  raw('/projects/b.html', { ...base, category: 'Infra', order: 2 }),
+  raw('/projects/_c.html', { ...base, category: 'Side', order: 3, link: '/docs/' }),
+])
+it('filters by category', () => {
+  expect(filterProjects(sample(), 'All').map((p) => p.slug)).toEqual(['a', 'b', 'c'])
+  expect(filterProjects(sample(), 'Infra').map((p) => p.slug)).toEqual(['b'])
+})
+it('picks projects by slug in the given order and rejects unknown slugs', () => {
+  expect(pickProjects(sample(), ['b', 'a']).map((p) => p.slug)).toEqual(['b', 'a'])
+  expect(() => pickProjects(sample(), ['zzz'])).toThrow(/zzz/)
+})
+it('normalizeHome names the missing key', () => {
+  expect(() => normalizeHome({ hero: {} })).toThrow(/hero\.eyebrow/)
+})
+it('toRoman', () => expect([1, 2, 3, 4].map(toRoman)).toEqual(['I', 'II', 'III', 'IV']))

@@ -8,6 +8,8 @@ export default defineConfig({
   titleTemplate: ':title | Develop Footprint',
   description: '백엔드 개발과 관련된 지식을 기록하는 공간',
   lastUpdated: true,
+  // `_` project files are list-only cards (see theme/portfolio/projects.data.ts)
+  srcExclude: ['projects/_*.md'],
   head: [
     ['meta', { property: 'og:locale', content: 'ko_KR' }]
   ],

@@ -87,3 +87,11 @@ describe('portfolio shell at /', () => {
     expect(portfolio.filter((f) => readFileSync(f, 'utf8').includes('jam2in'))).toEqual([])
   })
 })
+
+describe('project pages', () => {
+  it('builds case-study pages but not list-only ones', () => {
+    expect(() => readPage('/projects/order-pipeline')).not.toThrow()
+    expect(() => readPage('/projects/')).not.toThrow()
+    expect(existsSync('docs/.vitepress/dist/projects/_footprint.html')).toBe(false)
+  })
+})
