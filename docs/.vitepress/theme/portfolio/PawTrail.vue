@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .pf-paws { position: absolute; inset: 0; pointer-events: none }
-.pf-paw { position: absolute; color: var(--pf-accent) }
+.pf-paw { position: absolute; color: var(--pf-ink) } /* the same ink as the hero title */
 /* overflow: the ink's ragged edge reaches a little past the 100×100 box */
 .pf-paw svg { display: block; width: 100%; height: 100%; opacity: 0; overflow: visible }
 </style>

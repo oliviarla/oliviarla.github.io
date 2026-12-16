@@ -5,18 +5,19 @@ it('walks from beside the title toward the upper right on wide screens', () => {
   const l = pawLayout(1440, 615)
   expect(l.mode).toBe('wide'); expect(l.prints).toHaveLength(8); expect(l.period).toBeCloseTo(4.91)
   const [a, z] = [l.prints[0], l.prints[7]]
-  expect(a.size).toBe(108); expect(a.x).toBeCloseTo(829.25, 1); expect(a.y).toBeCloseTo(450.67, 1)
-  expect(z.size).toBeCloseTo(22.65, 1); expect(z.x).toBeCloseTo(1332.09, 1); expect(z.y).toBeCloseTo(113.22, 1)
+  expect(a.size).toBe(162); expect(a.x).toBeCloseTo(811.87, 1); expect(a.y).toBeCloseTo(430.0, 1)
+  expect(z.size).toBeCloseTo(33.97, 1); expect(z.x).toBeCloseTo(1335.73, 1); expect(z.y).toBeCloseTo(117.55, 1)
 })
 it('keeps the trail inside the 1440 content box on very wide screens', () => {
-  expect(pawLayout(1920, 615).prints[0].x).toBeCloseTo(1069.25, 1) // 240px further right than at 1440
+  expect(pawLayout(1920, 615).prints[0].x).toBeCloseTo(1051.87, 1) // 240px further right than at 1440
 })
 it('goes above the title below 1200px and on phones', () => {
   const mid = pawLayout(1024, 615)
-  expect(mid.mode).toBe('mid'); expect(mid.prints[0].size).toBe(88); expect(mid.prints[0].y).toBeCloseTo(240.64, 1)
+  expect(mid.mode).toBe('mid'); expect(mid.prints[0].size).toBe(132); expect(mid.prints[0].y).toBeCloseTo(219.52, 1)
   const ph = pawLayout(390, 680)
   expect(ph.mode).toBe('narrow'); expect(ph.prints).toHaveLength(7); expect(ph.period).toBeCloseTo(4.57)
-  expect(ph.prints[0].size).toBe(64); expect(ph.prints[6].size).toBeCloseTo(14.41, 1)
+  expect(ph.prints[0].size).toBe(96); expect(ph.prints[6].size).toBeCloseTo(21.62, 1)
+  expect(ph.prints[0].x).toBeCloseTo(67.9, 1) // starts at 24% so a 96px print clears a 360px screen's edge
   expect(pawLayout(1199, 615).mode).toBe('mid'); expect(pawLayout(1200, 615).mode).toBe('wide')
 })
 it('shrinks and tightens every step, alternates feet and points up-right', () => {
@@ -70,7 +71,7 @@ it('traces five pads per paw, a big pad and four toes, inside the 100×100 box',
   }
   expect(PAW_LEFT).not.toBe(PAW_RIGHT)
 })
-it('scales with the size option', () => { expect(pawLayout(1440, 615, { size: 1.3 }).prints[0].size).toBeCloseTo(140.4) })
+it('scales with the size option', () => { expect(pawLayout(1440, 615, { size: 1.3 }).prints[0].size).toBeCloseTo(210.6) })
 it('builds stamp frames with increasing offsets inside [0,1]', () => {
   for (const [w, h] of [[390, 680], [1024, 615], [1440, 615]]) for (const step of [0.24, 0.34, 0.46]) {
     const f = stampFrames(pawLayout(w, h, { step }).period, step)

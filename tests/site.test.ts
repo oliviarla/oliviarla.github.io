@@ -238,10 +238,19 @@ describe('forest palette', () => {
     }
     expect(stray).toEqual([])
   })
-  it('paints paws, the footer name and the chosen filter in Dark Burgundy', () => {
+  it('paints the paws in the same colour as the "Server Engineer" title', () => {
+    const css = builtCss()
+    const colour = (body: string) => body.match(/(?:^|;)color:([^;]+)/)?.[1]
+    const rule = (sel: string) => css.match(new RegExp(`${sel}\\{([^}]*)\\}`))?.[1] ?? ''
+    // the title sets no colour of its own, so it shows the portfolio's text colour
+    const title = colour(rule('\\.pf-hero__title\\[data-v-\\w+\\]')) ?? colour(rule('\\.pf'))
+    expect(title).toBe('var(--pf-ink)')
+    expect(colour(rule('\\.pf-paw\\[data-v-\\w+\\]'))).toBe(title)
+  })
+  it('paints the footer name and the chosen filter in Dark Burgundy', () => {
     const css = builtCss()
     expect(css).toMatch(/--pf-accent:\s*#3e0911/i)
-    for (const sel of ['\\.pf-paw', '\\.pf-ftr__mark', "\\.pf-pl__filters button\\[aria-pressed=(?:'|\")?true(?:'|\")?\\]"]) {
+    for (const sel of ['\\.pf-ftr__mark', "\\.pf-pl__filters button\\[aria-pressed=(?:'|\")?true(?:'|\")?\\]"]) {
       const rule = css.match(new RegExp(`${sel}\\[data-v-\\w+\\](?:\\[[^\\]]*\\])*\\{([^}]*)\\}`))?.[1] ?? ''
       expect(rule, sel).toContain('var(--pf-accent)')
     }

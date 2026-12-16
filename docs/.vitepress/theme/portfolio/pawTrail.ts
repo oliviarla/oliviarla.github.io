@@ -61,9 +61,9 @@ export function pawSvg(i: number, p: PawPrint): string {
 export type PawMode = 'wide' | 'mid' | 'narrow'
 export interface PawModeSpec { s0: number; n: number; r: number; p0: [number, number]; p1: [number, number] }
 export const PAW_MODES: Record<PawMode, PawModeSpec> = {
-  wide: { s0: 108, n: 8, r: 0.8, p0: [0.6, 0.8], p1: [0.92, 0.17] }, // beside the title, rising from the bottom
-  mid: { s0: 88, n: 8, r: 0.8, p0: [0.3, 0.46], p1: [0.9, 0.17] }, // above the title
-  narrow: { s0: 64, n: 7, r: 0.78, p0: [0.2, 0.4], p1: [0.9, 0.16] }, // above the title, phone
+  wide: { s0: 162, n: 8, r: 0.8, p0: [0.6, 0.8], p1: [0.92, 0.17] }, // beside the title, rising from the bottom
+  mid: { s0: 132, n: 8, r: 0.8, p0: [0.3, 0.46], p1: [0.9, 0.17] }, // above the title
+  narrow: { s0: 96, n: 7, r: 0.78, p0: [0.24, 0.4], p1: [0.9, 0.16] }, // above the title, phone; 24% keeps a 96px print off a 360px edge
 }
 
 export interface PawPrint { x: number; y: number; size: number; rot: number; delay: number; left: boolean }
