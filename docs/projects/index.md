@@ -1,9 +1,9 @@
 ---
 layout: portfolio
 page: projects
-title: Projects — Olivia Kim
+title: Projects — Minkyeong Kim
 titleTemplate: false
-description: 서버 개발자 Olivia Kim이 실무와 개인 작업에서 맡았던 프로젝트 목록
+description: 서버 개발자 김민경이 실무와 개인 작업에서 맡았던 프로젝트 목록
 search: false
 
 label: "( Index ) Projects"

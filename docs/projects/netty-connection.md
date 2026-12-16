@@ -2,7 +2,7 @@
 layout: portfolio
 page: project
 title: Netty 기반 커넥션 관리 개선
-titleTemplate: ":title — Olivia Kim"
+titleTemplate: ":title — Minkyeong Kim"
 description: 이벤트 루프와 커넥션 풀의 동작을 분석해, 트래픽이 몰릴 때 생기던 지연 원인을 찾아 고친 프로젝트입니다.
 search: false
 

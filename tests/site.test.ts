@@ -65,8 +65,8 @@ describe('docs home moved to /docs/', () => {
     expect(linkTo(h, '/docs/', '문서 홈')).toBe(true)
     expect(linkTo(h, '/docs/', 'Footprint')).toBe(true)
   })
-  it('adds an "Olivia Kim" link back to the portfolio', () => {
-    expect(linkTo(readPage('/backend/'), '/', 'Olivia Kim')).toBe(true)
+  it('adds a "Minkyeong Kim" link back to the portfolio', () => {
+    expect(linkTo(readPage('/backend/'), '/', 'Minkyeong Kim')).toBe(true)
   })
   it('keeps every existing doc URL', () => {
     const missing = walk('docs', '.md')
@@ -81,14 +81,14 @@ describe('docs home moved to /docs/', () => {
 describe('portfolio shell at /', () => {
   const h = () => readPage('/')
   it('has its own title and a single light theme-color', () => {
-    expect(h()).toContain('<title>Olivia Kim — Server Engineer</title>')
+    expect(h()).toContain('<title>Minkyeong Kim — Server Engineer</title>')
     expect(h().match(/name="theme-color"/g)).toHaveLength(1)
     expect(h()).toContain('content="#f6f4f0"')
   })
   it('renders the portfolio header, not the docs chrome', () => {
     expect(h()).toContain('class="pf"')
     expect(linkTo(h(), '/docs/', 'DOCS')).toBe(true)
-    expect(linkTo(h(), '/', 'OLIVIA KIM')).toBe(true)
+    expect(linkTo(h(), '/', 'MINKYEONG KIM')).toBe(true)
     expect(h()).not.toContain('rag-chat')
     expect(h()).not.toContain('VPNav')
   })
@@ -114,9 +114,19 @@ describe('project pages', () => {
 describe('home page', () => {
   const h = () => readPage('/'); const t = () => visibleText(h())
   it('renders every section from frontmatter', () => {
-    for (const s of ['( Portfolio — 2026 )', '( 01 ) Manifesto', '( 02 ) About', '( 04 ) Career', '( 05 ) Projects', '[회사명 A]', '[학교명]', '© 2026 Olivia Kim'])
+    for (const s of ['( Portfolio )', '( 01 ) Manifesto', '( 02 ) About', '( 04 ) Career', '( 05 ) Projects', '[회사명 A]', '[학교명]', '© Minkyeong Kim', '서버 개발자 김민경입니다'])
       expect(t()).toContain(s)
     expect(h()).toContain('aria-label="Server Engineer"')
+  })
+  it('shows no year and only the new name on portfolio pages', () => {
+    const pages = ['/', '/projects/', ...walk(join(DIST, 'projects'), '.html').map((f) => '/' + relative(DIST, f).replace(/\.html$/, '').replace(/index$/, ''))]
+    for (const route of pages) {
+      const html = readPage(route)
+      expect(visibleText(html), route).not.toMatch(/\b20\d\d\b/)
+      expect(html, route).not.toContain('Olivia Kim')
+      expect(html, route).not.toMatch(/OLIVIA KIM/i)
+      expect(html, route).toContain('MINKYEONG KIM')
+    }
   })
   it('keeps the manifesto readable without JS and exposes it once to screen readers', () => {
     // Plan ruling (Task 3): the sentence is exposed through one visually hidden span, not aria-label on <p>.

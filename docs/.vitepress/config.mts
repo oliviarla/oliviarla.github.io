@@ -21,7 +21,7 @@ export default defineConfig({
   themeConfig: {
     siteTitle: '🐾 Footprint',
     logoLink: '/docs/',
-    nav: [{ text: 'Olivia Kim', link: '/' }],
+    nav: [{ text: 'Minkyeong Kim', link: '/' }],
     sidebar: createSidebars(),
     outline: {
       level: [2, 3],

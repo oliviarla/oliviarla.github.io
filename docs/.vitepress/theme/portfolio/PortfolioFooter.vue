@@ -9,10 +9,10 @@ defineProps<{ variant: 'home' | 'sub' }>()
         <a class="u" href="/">← Back to home</a>
         <a class="u" href="/docs/">Docs →</a>
       </div>
-      <p class="pf-ftr__mark" aria-hidden="true">OLIVIA KIM</p>
+      <p class="pf-ftr__mark" aria-hidden="true">MINKYEONG KIM</p>
       <div v-if="variant === 'home'" class="pf-ftr__bar">
-        <span>© 2026 Olivia Kim</span>
-        <span>Designed &amp; built by Olivia Kim</span>
+        <span>© Minkyeong Kim</span>
+        <span>Designed &amp; built by Minkyeong Kim</span>
       </div>
     </div>
   </footer>
@@ -26,7 +26,7 @@ defineProps<{ variant: 'home' | 'sub' }>()
   margin: 0;
   font-family: var(--pf-serif);
   font-weight: 400;
-  font-size: clamp(46px, 12.4vw, 180px);
+  font-size: clamp(30px, 9.6vw, 140px); /* sized so the 13-letter name fits 360–1920px */
   line-height: 0.9;
   letter-spacing: 0.04em;
   text-align: center;

@@ -1,13 +1,13 @@
 ---
 layout: portfolio
 page: home
-title: Olivia Kim — Server Engineer
+title: Minkyeong Kim — Server Engineer
 titleTemplate: false
-description: 동작 원리를 끝까지 파고들어, 오래 버티는 시스템을 만드는 서버 개발자 Olivia Kim의 포트폴리오
+description: 동작 원리를 끝까지 파고들어, 오래 버티는 시스템을 만드는 서버 개발자 김민경의 포트폴리오
 search: false
 
 hero:
-  eyebrow: "( Portfolio — 2026 )"
+  eyebrow: "( Portfolio )"
   kicker: Server · Distributed Systems
   title: Server Engineer
   lead: 동작 원리를 끝까지 파고들어, 오래 버티는 시스템을 만드는 서버 개발자입니다.
@@ -20,7 +20,7 @@ about:
   label: "( 02 ) About"
   title: About
   paragraphs:
-    - 안녕하세요, 서버 개발자 Olivia Kim입니다. 트래픽이 몰리는 서비스의 서버와 데이터 흐름을 설계하고 운영해 왔습니다.
+    - 안녕하세요, 서버 개발자 김민경입니다. 트래픽이 몰리는 서비스의 서버와 데이터 흐름을 설계하고 운영해 왔습니다.
     - 문제를 만나면 프레임워크 아래의 동작 원리까지 내려가 이해하는 것을 좋아합니다. 그렇게 배운 것들은 Footprint라는 기술 문서 공간에 정리해 두고, 필요할 때 다시 꺼내 씁니다.
   facts:
     - { label: Role, value: Server Engineer }
@@ -32,7 +32,7 @@ about:
     - { label: LinkedIn, href: "https://www.linkedin.com/in/imoliviarla/" }
     - { label: Email, href: "mailto:imoliviarla@gmail.com" }
   # portrait: /images/portrait.jpg   # 4:5 image; leave unset to show the placeholder box
-  portraitAlt: Olivia Kim 사진
+  portraitAlt: 김민경 사진
 
 interests:
   label: "( 03 ) Interests"

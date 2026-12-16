@@ -2,7 +2,7 @@
 layout: portfolio
 page: project
 title: 이벤트 기반 주문 파이프라인 전환
-titleTemplate: ":title — Olivia Kim"
+titleTemplate: ":title — Minkyeong Kim"
 description: 동기 호출로 강하게 묶여 있던 주문 흐름을 이벤트로 분리해, 한 서비스의 장애가 전체로 번지지 않도록 바꾼 프로젝트입니다.
 search: false
 

@@ -2,7 +2,7 @@
 # List-only project: no page of its own (srcExclude), the card links to `link`.
 title: Footprint — 기술 문서 공간
 category: Side
-period: "2026"
+period: "20XX — Present"
 role: 기획 · 개발 · 운영
 team: Personal
 stack: [VitePress, Vue, GitHub Actions]

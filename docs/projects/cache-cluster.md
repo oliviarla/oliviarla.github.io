@@ -2,7 +2,7 @@
 layout: portfolio
 page: project
 title: 캐시 클러스터 무중단 확장
-titleTemplate: ":title — Olivia Kim"
+titleTemplate: ":title — Minkyeong Kim"
 description: 서비스를 멈추지 않고 노드를 늘리고 줄일 수 있도록, 데이터 이동과 클라이언트 라우팅을 함께 설계한 프로젝트입니다.
 search: false
 

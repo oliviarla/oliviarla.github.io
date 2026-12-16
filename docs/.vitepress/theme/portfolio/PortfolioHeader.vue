@@ -2,7 +2,7 @@
   <header class="pf-hdr">
     <div class="pf-wrap pf-hdr__row">
       <span aria-hidden="true"></span>
-      <a class="pf-hdr__logo" href="/" aria-label="Olivia Kim 홈">OLIVIA KIM</a>
+      <a class="pf-hdr__logo" href="/" aria-label="Minkyeong Kim 홈">MINKYEONG KIM</a>
       <nav class="pf-hdr__nav" aria-label="사이트">
         <a class="u arr" href="/docs/">DOCS<svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 5h14M10 1l4 4-4 4" /></svg></a>
       </nav>
@@ -50,5 +50,9 @@
   .pf-hdr__row > span { display: none }
   .pf-hdr__nav { justify-content: center }
   .pf-hdr__nav a { padding: 6px 0 10px }
+}
+/* "MINKYEONG KIM" is 13 letters: tighten it on phones so it fits 320px. */
+@media (max-width: 640px) {
+  .pf-hdr__logo { font-size: 24px; letter-spacing: 0.26em; padding-left: 0.26em }
 }
 </style>
