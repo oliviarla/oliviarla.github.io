@@ -1,5 +1,5 @@
-import { expect, it } from 'vitest'
-import { pawLayout, stampFrames } from './pawTrail'
+import { describe, expect, it } from 'vitest'
+import { pawLayout, pawSvg, stampFrames } from './pawTrail'
 
 it('walks from beside the title toward the upper right on wide screens', () => {
   const l = pawLayout(1440, 615)
@@ -34,6 +34,31 @@ it('keeps every print inside the hero at every width', () => {
       expect(q.x).toBeGreaterThanOrEqual(q.size / 2); expect(q.x).toBeLessThanOrEqual(w - q.size / 2)
       expect(q.y).toBeGreaterThanOrEqual(q.size / 2); expect(q.y).toBeLessThanOrEqual(h - q.size / 2)
     }
+})
+it('steps left, right, left… starting with the left foot', () => {
+  expect(pawLayout(1440, 615).prints.map((p) => p.left)).toEqual([true, false, true, false, true, false, true, false])
+})
+describe('ink', () => {
+  const prints = pawLayout(1440, 615).prints
+  const svgs = prints.map((p, i) => pawSvg(i, p))
+  const attr = (s: string, re: RegExp) => s.match(re)?.[1]
+  it('gives each print its own filter, used by its own paw', () => {
+    const ids = svgs.map((s) => attr(s, /<filter id="([^"]+)"/))
+    expect(new Set(ids).size).toBe(prints.length)
+    svgs.forEach((s, i) => expect(s).toContain(`filter="url(#${ids[i]})"`))
+  })
+  it('gives each print its own grain, sized in screen pixels rather than paw units', () => {
+    const grain = svgs.map((s) => s.match(/<feTurbulence[^>]*result="grain"[^>]*>/)![0])
+    expect(new Set(grain.map((g) => attr(g, /seed="(\d+)"/))).size).toBe(prints.length)
+    const perPx = grain.map((g, i) => Number(attr(g, /baseFrequency="([\d.]+)"/)) / prints[i].size)
+    for (const f of perPx) expect(f).toBeCloseTo(perPx[0], 4)
+  })
+  it('mirrors the right foot and inks in the paw colour', () => {
+    svgs.forEach((s, i) => {
+      expect(s.includes('matrix(-1 0 0 1 100 0)')).toBe(!prints[i].left)
+      expect(s).toContain('flood-color="currentColor"')
+    })
+  })
 })
 it('scales with the size option', () => { expect(pawLayout(1440, 615, { size: 1.3 }).prints[0].size).toBeCloseTo(140.4) })
 it('builds stamp frames with increasing offsets inside [0,1]', () => {

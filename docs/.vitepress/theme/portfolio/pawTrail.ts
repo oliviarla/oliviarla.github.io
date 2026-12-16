@@ -8,13 +8,46 @@ export const FADE_STEPS = 2 // then fades out over 2 steps
 export const PRESS_S = 0.16 // the press squash takes 0.16s
 export const STILL_OPACITY = 0.9
 
-/** Inner markup of the 100×100 paw (one pad, four toes), from design/prototype/paw-trail.html. */
+/** A left paw, toes up, in a 100×100 box: a three-lobed pad and four toes, the outer toe lowest. */
 export const PAW_PATH =
-  '<path fill="currentColor" d="M50 93c-15 0-27-7-27-19 0-11 11-22 27-22s27 11 27 22c0 12-12 19-27 19z"/>' +
-  '<ellipse fill="currentColor" cx="19" cy="47" rx="9.5" ry="12" transform="rotate(-24 19 47)"/>' +
-  '<ellipse fill="currentColor" cx="38" cy="27" rx="10" ry="13" transform="rotate(-8 38 27)"/>' +
-  '<ellipse fill="currentColor" cx="62" cy="27" rx="10" ry="13" transform="rotate(8 62 27)"/>' +
-  '<ellipse fill="currentColor" cx="81" cy="47" rx="9.5" ry="12" transform="rotate(24 81 47)"/>'
+  '<path d="M50 47C57 47 63 52 68 58C74 64 80 70 80 77C80 83 75 86 70 84C67 83 64 84 62 86C59 90 54 92 49 91C44 90 40 87 38 84C35 86 30 87 26 84C21 80 21 73 26 67C31 59 41 47 50 47Z"/>' +
+  '<ellipse cx="19" cy="47" rx="10" ry="12.5" transform="rotate(-25 19 47)"/>' +
+  '<ellipse cx="37" cy="26" rx="11" ry="14" transform="rotate(-10 37 26)"/>' +
+  '<ellipse cx="62" cy="23" rx="11" ry="14.5" transform="rotate(8 62 23)"/>' +
+  '<ellipse cx="82" cy="40" rx="10" ry="13" transform="rotate(25 82 40)"/>'
+
+/** Grain features per screen pixel, so a small print is as gritty as a large one. */
+const GRAIN_PER_PX = 0.9
+
+/**
+ * An ink-stamp filter for one print, like a paw pressed into dirt or snow:
+ * rough the outline, soften it into a density that thins toward the edge, vary the pressure,
+ * then keep a dot wherever the density beats a fine grain. Nothing is drawn where there is no paw.
+ */
+export function pawInk(id: string, seed: number, size: number): string {
+  const grain = ((GRAIN_PER_PX * size) / 100).toFixed(3)
+  return `<filter id="${id}" filterUnits="userSpaceOnUse" x="-12" y="-12" width="124" height="124" color-interpolation-filters="sRGB">` +
+    `<feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="${seed}" result="warp"/>` +
+    '<feDisplacementMap in="SourceAlpha" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="shape"/>' +
+    '<feGaussianBlur in="shape" stdDeviation="2.6" result="soft"/>' +
+    `<feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="${seed + 1}" result="lumps"/>` +
+    '<feColorMatrix in="lumps" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.125 0 0 0 0.4375" result="press"/>' +
+    '<feComposite in="soft" in2="press" operator="arithmetic" k1="0.86" result="density"/>' +
+    `<feTurbulence type="fractalNoise" baseFrequency="${grain}" numOctaves="2" seed="${seed + 2}" result="grain"/>` +
+    '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -1" result="grainA"/>' +
+    '<feComposite in="density" in2="grainA" operator="arithmetic" k2="1" k3="-1" k4="0.46" result="diff"/>' +
+    '<feComponentTransfer in="diff" result="dots"><feFuncA type="linear" slope="4" intercept="-2"/></feComponentTransfer>' +
+    '<feFlood flood-color="currentColor"/>' +
+    '<feComposite in2="dots" operator="in"/>' +
+    '</filter>'
+}
+
+/** Inner markup of print i's <svg viewBox="0 0 100 100">: its own ink, and the paw mirrored for a right foot. */
+export function pawSvg(i: number, p: PawPrint): string {
+  const id = `pf-paw-ink-${i}`
+  const mirror = p.left ? '' : ' transform="matrix(-1 0 0 1 100 0)"'
+  return `<defs>${pawInk(id, 7 + i * 3, p.size)}</defs><g fill="currentColor" filter="url(#${id})"${mirror}>${PAW_PATH}</g>`
+}
 
 export type PawMode = 'wide' | 'mid' | 'narrow'
 export interface PawModeSpec { s0: number; n: number; r: number; p0: [number, number]; p1: [number, number] }
@@ -24,7 +57,7 @@ export const PAW_MODES: Record<PawMode, PawModeSpec> = {
   narrow: { s0: 64, n: 7, r: 0.78, p0: [0.2, 0.4], p1: [0.9, 0.16] }, // above the title, phone
 }
 
-export interface PawPrint { x: number; y: number; size: number; rot: number; delay: number }
+export interface PawPrint { x: number; y: number; size: number; rot: number; delay: number; left: boolean }
 export interface PawLayout { mode: PawMode; period: number; prints: PawPrint[] }
 export interface StampFrame { offset: number; opacity: number; scale: number }
 
@@ -48,8 +81,9 @@ export function pawLayout(width: number, height: number, opts: Partial<PawOption
   let d = 0
   const prints = sizes.map((s, i) => {
     if (i > 0) d += gaps[i - 1] * k
-    const off = (i % 2 === 0 ? 1 : -1) * s * 0.5 // even = left foot, to the left of the walk
-    return { x: sx + ux * d + uy * off, y: sy + uy * d - ux * off, size: s, rot: heading + WOBBLE[i % 6], delay: i * step }
+    const left = i % 2 === 0 // even = left foot, to the left of the walk
+    const off = (left ? 1 : -1) * s * 0.5
+    return { x: sx + ux * d + uy * off, y: sy + uy * d - ux * off, size: s, rot: heading + WOBBLE[i % 6], delay: i * step, left }
   })
   return { mode, period: m.n * step + HOLD_STEPS * step * 0.5 + 1.0, prints }
 }

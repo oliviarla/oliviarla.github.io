@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { usePrefersReducedMotion } from './motion'
-import { PAW_DEFAULTS, PAW_PATH, STILL_OPACITY, pawLayout, stampFrames, type PawPrint } from './pawTrail'
+import { PAW_DEFAULTS, STILL_OPACITY, pawLayout, pawSvg, stampFrames, type PawPrint } from './pawTrail'
 
 // Empty in SSR (decoration only); the client lays the trail out for the hero's actual size.
 const root = ref<HTMLElement | null>(null)
@@ -75,12 +75,13 @@ onBeforeUnmount(() => {
       :key="i"
       class="pf-paw"
       :style="{ left: `${p.x}px`, top: `${p.y}px`, width: `${p.size}px`, height: `${p.size}px`, transform: `translate(-50%, -50%) rotate(${p.rot}deg)` }"
-    ><svg viewBox="0 0 100 100" v-html="PAW_PATH"></svg></span>
+    ><svg viewBox="0 0 100 100" v-html="pawSvg(i, p)"></svg></span>
   </div>
 </template>
 
 <style scoped>
 .pf-paws { position: absolute; inset: 0; pointer-events: none }
 .pf-paw { position: absolute; color: var(--pf-accent) }
-.pf-paw svg { display: block; width: 100%; height: 100%; opacity: 0 }
+/* overflow: the ink's ragged edge reaches a little past the 100×100 box */
+.pf-paw svg { display: block; width: 100%; height: 100%; opacity: 0; overflow: visible }
 </style>
