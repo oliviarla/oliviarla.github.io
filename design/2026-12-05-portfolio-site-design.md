@@ -59,7 +59,7 @@
   - GitHub: oliviarla
   - LinkedIn: imoliviarla
   - Email: imoliviarla@gmail.com
-- **폰트:** Google Fonts의 Bodoni Moda, Inter, Noto Sans KR, Noto Serif KR.
+- **폰트:** 영문은 Google Fonts의 Bodoni Moda와 Inter, 한글은 Wanted Sans(OFL, jsDelivr의 `wanted-sans` npm 패키지)다.
 - **화면 검증 도구:** Playwright는 프로젝트 의존성에 넣지 않고 작업용 임시 폴더에만 설치한다(사용자 허락 받음).
 
 ## 4. 접근 방식
@@ -154,9 +154,10 @@
 
 **글꼴**
 
+- **한글:** 어디서든 Wanted Sans Variable(굵기 400–1000)로 그린다. 모든 글꼴 목록에서 Wanted Sans가 `serif`, `sans-serif` 같은 일반 글꼴보다 앞에 온다.
 - **로고와 큰 제목:** Bodoni Moda. 히어로 제목은 기울임꼴이다.
-- **UI와 본문:** Inter, Noto Sans KR.
-- **한국어 큰 문장(Manifesto):** Noto Serif KR 300.
+- **UI와 본문:** 영문은 Inter, 한글은 Wanted Sans.
+- **한국어가 중심인 제목:** Manifesto, 작업 제목, 프로젝트 이름, 케이스 스터디 제목, 경력의 기관명. 영문까지 Wanted Sans 한 가지로 쓴다. Manifesto는 굵기 400이다.
 
 **작은 라벨**
 

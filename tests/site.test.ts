@@ -176,16 +176,22 @@ describe('projects', () => {
     expect(h1Text(readPage('/'))).toBe('Server Engineer')
     expect(h1Text(readPage('/projects/order-pipeline'))).toBe('이벤트 기반 주문 파이프라인 전환')
   })
-  it('falls back to Noto Serif KR, not a generic serif, in mixed Latin/Korean headings', () => {
+  it('renders Hangul in Wanted Sans: every portfolio font stack reaches it before a generic family, and no Noto face remains', () => {
     const css = builtCss()
     const token = (n: string) => css.match(new RegExp(`--${n}:([^;}]*)`))?.[1] ?? ''
-    const stacks = (css.match(/font-family:[^;}]*var\(--pf-[^;}]*/g) ?? [])
+    // A generic family maps to the system's Korean face, so anything after it never draws Hangul.
+    const GENERIC = /^(serif|sans-serif|monospace|cursive|fantasy|system-ui)$/
+    const stacks = [...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)]
+      .filter(([, sel]) => /\.pf(?![\w-])|\.pf-/.test(sel))
+      .flatMap(([, , body]) => body.match(/font-family:[^;}]*/g) ?? [])
       .map((d) => d.slice('font-family:'.length).replace(/var\(--(pf-[\w-]+)\)/g, (_, n) => token(n)))
-    const korean = stacks.filter((s) => s.includes('Noto Serif KR'))
-    expect(korean.length).toBeGreaterThan(0)
-    for (const s of korean) {
+    expect(stacks.length).toBeGreaterThan(5)
+    for (const s of stacks) {
       const fams = s.split(',').map((f) => f.trim().replace(/['"]/g, ''))
-      expect(fams.indexOf('serif'), s).toBeGreaterThan(fams.indexOf('Noto Serif KR'))
+      const kr = fams.indexOf('Wanted Sans Variable')
+      expect(kr, s).toBeGreaterThanOrEqual(0)
+      expect(fams.findIndex((f) => GENERIC.test(f)), s).toBeGreaterThan(kr)
+      expect(s).not.toMatch(/Noto/)
     }
   })
   it('styles lists, links and code in case studies, and keeps code inside the page', () => {

@@ -13,6 +13,16 @@ it('gives portfolio pages a light theme-color, fonts and og tags', () => {
   expect(head).toContainEqual(['meta', { property: 'og:type', content: 'website' }])
 })
 
+it('loads Wanted Sans for Hangul and no Noto face on portfolio pages', () => {
+  const pd: any = { frontmatter: { layout: 'portfolio', title: 't', description: 'd' } }
+  withPortfolioHead(pd)
+  const head = pd.frontmatter.head
+  const sheets = head.filter(([t, a]: any) => t === 'link' && a.rel === 'stylesheet').map(([, a]: any) => a.href)
+  expect(sheets).toContain('https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css')
+  expect(sheets.join(' ')).not.toMatch(/Noto/)
+  expect(head).toContainEqual(['link', { rel: 'preconnect', href: 'https://cdn.jsdelivr.net', crossorigin: '' }])
+})
+
 it('keeps docs pages on the docs theme-color with no extra tags', () => {
   const pd: any = { frontmatter: {} }
   withPortfolioHead(pd)

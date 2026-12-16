@@ -77,7 +77,7 @@ const numeral = (slug: string) => toRoman(projects.findIndex((p) => p.slug === s
 .pf-pl__card { display: flex; flex-direction: column; gap: 18px }
 .pf-pl__img { position: relative; aspect-ratio: 16 / 10; background: var(--pf-stone); display: flex; align-items: center; justify-content: center }
 .pf-pl__num { font-family: var(--pf-serif); font-style: italic; font-size: 132px; color: rgba(56, 60, 35, 0.14) }
-.pf-pl__name { margin: 0; font-family: var(--pf-serif-kr); font-weight: 400; font-size: 28px; line-height: 1.4 }
+.pf-pl__name { margin: 0; font-family: var(--pf-kr); font-weight: 400; font-size: 28px; line-height: 1.4 }
 .pf-pl__summary { margin: 0; font-size: 15px; line-height: 1.85; color: var(--pf-body) }
 .pf-pl__facts { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: 13px }
 .pf-pl__facts div { display: flex; gap: 10px }

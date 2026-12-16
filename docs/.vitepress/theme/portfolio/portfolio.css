@@ -16,11 +16,11 @@ html.dark .pf .vp-code span { color: var(--shiki-light, inherit) }
   --pf-line: rgba(56, 60, 35, 0.12);
   --pf-dot: #71774b; /* Olive Green: decoration only, too light for small text */
   --pf-accent: #3e0911; /* Dark Burgundy: paws, footer name, chosen filter */
-  --pf-serif: 'Bodoni Moda', serif;
-  --pf-sans: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
-  --pf-serif-kr: 'Noto Serif KR', serif;
-  /* Latin in Bodoni, Hangul in Noto Serif KR: no generic family before the Korean face. */
-  --pf-serif-mixed: 'Bodoni Moda', 'Noto Serif KR', serif;
+  /* Hangul is always Wanted Sans: every stack names it before its generic family,
+     because a generic family maps to the system's Korean face and would win. */
+  --pf-serif: 'Bodoni Moda', 'Wanted Sans Variable', serif; /* Latin display; stray Hangul in Wanted Sans */
+  --pf-sans: 'Inter', 'Wanted Sans Variable', system-ui, sans-serif; /* body: Latin in Inter, Hangul in Wanted Sans */
+  --pf-kr: 'Wanted Sans Variable', sans-serif; /* Korean-led headings: one face for both scripts */
   --pf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   min-height: 100vh;
   background: var(--pf-bg);

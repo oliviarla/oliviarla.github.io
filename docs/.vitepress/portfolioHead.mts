@@ -2,15 +2,22 @@ import type { HeadConfig, PageData } from 'vitepress'
 
 const DOCS_THEME_COLOR = '#438bffff'
 const PORTFOLIO_THEME_COLOR = '#f6f4f0'
+/** Latin faces: Bodoni Moda for display, Inter for text. */
 export const PORTFOLIO_FONTS =
-  'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400&display=swap'
+  'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap'
+/** Hangul face: Wanted Sans (OFL), split by unicode-range so a page fetches only the glyphs it shows. */
+export const KOREAN_FONT = 'https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css'
+const JSDELIVR = 'https://cdn.jsdelivr.net'
 
 const OWNED_OG = new Set(['og:title', 'og:description', 'og:type'])
 
 /** True for head tags this hook adds, so a second run can replace them instead of duplicating them. */
 function isOwned([tag, attrs]: HeadConfig): boolean {
   if (tag === 'meta') return attrs.name === 'theme-color' || OWNED_OG.has(attrs.property ?? '')
-  if (tag === 'link') return /^https:\/\/fonts\.(googleapis|gstatic)\.com/.test(attrs.href ?? '')
+  if (tag === 'link') {
+    const href = attrs.href ?? ''
+    return /^https:\/\/fonts\.(googleapis|gstatic)\.com/.test(href) || href === JSDELIVR || href === KOREAN_FONT
+  }
   return false
 }
 
@@ -25,6 +32,8 @@ export function withPortfolioHead(pageData: PageData): void {
       ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
       ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
       ['link', { rel: 'stylesheet', href: PORTFOLIO_FONTS }],
+      ['link', { rel: 'preconnect', href: JSDELIVR, crossorigin: '' }],
+      ['link', { rel: 'stylesheet', href: KOREAN_FONT }],
       ['meta', { property: 'og:title', content: String(fm.title ?? '') }],
       ['meta', { property: 'og:description', content: String(fm.description ?? '') }],
       ['meta', { property: 'og:type', content: 'website' }]

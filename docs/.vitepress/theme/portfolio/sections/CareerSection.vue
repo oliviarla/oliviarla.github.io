@@ -42,7 +42,7 @@ defineProps<{ career: HomeContent['career'] }>()
   align-items: baseline;
 }
 .pf-career__period { font-size: 13px; letter-spacing: 0.06em; color: var(--pf-muted) }
-.pf-career__org { margin: 0; font-family: var(--pf-serif-mixed); font-weight: 400; font-size: 28px; line-height: 1.2 }
+.pf-career__org { margin: 0; font-family: var(--pf-kr); font-weight: 400; font-size: 28px; line-height: 1.2 }
 .pf-career__role { margin: 8px 0 0 }
 .pf-career__desc { margin: 0; font-size: 15px; line-height: 1.8; color: var(--pf-body) }
 .pf-career__stack { margin: 0; font-size: 12px; letter-spacing: 0.08em; color: var(--pf-muted); text-align: right }

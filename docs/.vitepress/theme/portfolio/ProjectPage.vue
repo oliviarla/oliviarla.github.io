@@ -54,7 +54,7 @@ const meta = computed(() => {
 .pf-cs__head .pf-label { margin: 0 }
 .pf-cs__title {
   margin: 0;
-  font-family: var(--pf-serif-mixed);
+  font-family: var(--pf-kr);
   font-weight: 400;
   font-size: clamp(40px, 5.2vw, 80px);
   line-height: 1.15;
@@ -91,7 +91,7 @@ const meta = computed(() => {
 .pf-case :deep(a) { color: var(--pf-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
 .pf-case :deep(strong) { color: var(--pf-ink); font-weight: 600 }
 .pf-case :deep(code) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Wanted Sans Variable', monospace;
   font-size: 0.88em;
   padding: 0.12em 0.38em;
   border-radius: 3px;

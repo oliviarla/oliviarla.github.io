@@ -22,8 +22,8 @@ defineProps<{ manifesto: HomeContent['manifesto'] }>()
   flex: 1 1 640px;
   min-width: 0;
   max-width: 1080px;
-  font-family: var(--pf-serif-kr);
-  font-weight: 300;
+  font-family: var(--pf-kr);
+  font-weight: 400;
   font-size: clamp(28px, 3.3vw, 48px);
   line-height: 1.6;
   letter-spacing: -0.02em;
