@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pawLayout, pawSvg, stampFrames } from './pawTrail'
+import { PAW_LEFT, PAW_RIGHT, pawLayout, pawSvg, stampFrames } from './pawTrail'
 
 it('walks from beside the title toward the upper right on wide screens', () => {
   const l = pawLayout(1440, 615)
@@ -53,12 +53,22 @@ describe('ink', () => {
     const perPx = grain.map((g, i) => Number(attr(g, /baseFrequency="([\d.]+)"/)) / prints[i].size)
     for (const f of perPx) expect(f).toBeCloseTo(perPx[0], 4)
   })
-  it('mirrors the right foot and inks in the paw colour', () => {
+  it('draws each foot from its own print in the photo, not a mirror, and inks in the paw colour', () => {
     svgs.forEach((s, i) => {
-      expect(s.includes('matrix(-1 0 0 1 100 0)')).toBe(!prints[i].left)
+      expect(s.includes(PAW_LEFT)).toBe(prints[i].left)
+      expect(s.includes(PAW_RIGHT)).toBe(!prints[i].left)
+      expect(s).not.toContain('matrix(-1')
       expect(s).toContain('flood-color="currentColor"')
     })
   })
+})
+it('traces five pads per paw, a big pad and four toes, inside the 100×100 box', () => {
+  for (const paw of [PAW_LEFT, PAW_RIGHT]) {
+    expect(paw.match(/<path /g)).toHaveLength(5)
+    const nums = paw.match(/d="[^"]*"/g)!.join(' ').match(/-?\d+(\.\d+)?/g)!.map(Number)
+    for (const n of nums) { expect(n).toBeGreaterThanOrEqual(4); expect(n).toBeLessThanOrEqual(96) }
+  }
+  expect(PAW_LEFT).not.toBe(PAW_RIGHT)
 })
 it('scales with the size option', () => { expect(pawLayout(1440, 615, { size: 1.3 }).prints[0].size).toBeCloseTo(140.4) })
 it('builds stamp frames with increasing offsets inside [0,1]', () => {
