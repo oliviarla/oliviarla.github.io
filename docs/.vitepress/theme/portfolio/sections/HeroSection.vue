@@ -65,7 +65,7 @@ defineProps<{ hero: HomeContent['hero'] }>()
   text-transform: uppercase;
   color: var(--pf-muted);
 }
-.pf-hero__line { display: block; width: 1px; height: 64px; background: rgba(26, 26, 26, 0.15); position: relative; overflow: hidden }
+.pf-hero__line { display: block; width: 1px; height: 64px; background: rgba(56, 60, 35, 0.15); position: relative; overflow: hidden }
 .pf-hero__drop { position: absolute; inset: 0; background: var(--pf-ink); animation: pf-drop 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite }
 @keyframes pf-drop {
   0% { transform: scaleY(0); transform-origin: top }

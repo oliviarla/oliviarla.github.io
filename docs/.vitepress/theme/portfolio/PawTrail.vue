@@ -81,6 +81,6 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .pf-paws { position: absolute; inset: 0; pointer-events: none }
-.pf-paw { position: absolute; color: var(--pf-ink) }
+.pf-paw { position: absolute; color: var(--pf-accent) }
 .pf-paw svg { display: block; width: 100%; height: 100%; opacity: 0 }
 </style>

@@ -32,8 +32,8 @@ defineProps<{ work: HomeContent['work']; projects: ProjectMeta[] }>()
 .pf-work__all { color: var(--pf-ink); padding: 15px 0 }
 .pf-work__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px 24px }
 .pf-work__card { display: flex; flex-direction: column; gap: 16px }
-.pf-work__img { position: relative; aspect-ratio: 4 / 3; background: var(--pf-sand-2); display: flex; align-items: center; justify-content: center }
-.pf-work__num { font-family: var(--pf-serif); font-style: italic; font-size: 104px; color: rgba(26, 26, 26, 0.16) }
+.pf-work__img { position: relative; aspect-ratio: 4 / 3; background: var(--pf-sand); display: flex; align-items: center; justify-content: center }
+.pf-work__num { font-family: var(--pf-serif); font-style: italic; font-size: 104px; color: rgba(56, 60, 35, 0.16) }
 .pf-work__meta { display: flex; justify-content: space-between; gap: 16px }
 .pf-work__title { font-family: var(--pf-serif-kr); font-weight: 400; font-size: 22px; line-height: 1.45 }
 .pf-work__summary { font-size: 14px; line-height: 1.75; color: var(--pf-body) }

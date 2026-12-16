@@ -62,7 +62,7 @@ const meta = computed(() => {
 }
 .pf-cs__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px 64px; align-items: start }
 .pf-cs__meta { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--pf-ink) }
-.pf-cs__meta div { padding: 18px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14) }
+.pf-cs__meta div { padding: 18px 0; border-bottom: 1px solid rgba(56, 60, 35, 0.14) }
 .pf-cs__meta dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pf-muted) }
 .pf-cs__meta dd { margin: 6px 0 0; font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 16px }
 /* Markdown body: each "## 0N Heading" sits in the left column, its text in the right. */
@@ -73,7 +73,7 @@ const meta = computed(() => {
   grid-column: 1;
   margin: 0;
   padding: 32px 40px 32px 0;
-  border-top: 1px solid rgba(26, 26, 26, 0.14);
+  border-top: 1px solid rgba(56, 60, 35, 0.14);
   font-family: var(--pf-serif);
   font-weight: 400;
   font-size: 26px;
@@ -81,7 +81,7 @@ const meta = computed(() => {
 }
 .pf-case :deep(h2:first-child), .pf-case :deep(h2:first-child + *) { border-top: 0 }
 .pf-case :deep(> div > :not(h2)) { grid-column: 2; margin: 0; padding-bottom: 16px; font-size: 15px; line-height: 1.85; color: var(--pf-body) }
-.pf-case :deep(h2 + *) { padding-top: 32px; border-top: 1px solid rgba(26, 26, 26, 0.14) }
+.pf-case :deep(h2 + *) { padding-top: 32px; border-top: 1px solid rgba(56, 60, 35, 0.14) }
 .pf-case :deep(.header-anchor) { display: none }
 /* Ordinary markdown inside a section: lists, links, code, images, tables, quotes. */
 .pf-case :deep(ul), .pf-case :deep(ol) { padding-left: 1.25em }
@@ -105,7 +105,7 @@ const meta = computed(() => {
 .pf-case :deep(.line-numbers-wrapper), .pf-case :deep(.lang), .pf-case :deep(button.copy) { display: none }
 .pf-case :deep(img) { display: block; max-width: 100%; height: auto }
 .pf-case :deep(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse }
-.pf-case :deep(th), .pf-case :deep(td) { padding: 8px 16px 8px 0; border-bottom: 1px solid rgba(26, 26, 26, 0.14); text-align: left }
+.pf-case :deep(th), .pf-case :deep(td) { padding: 8px 16px 8px 0; border-bottom: 1px solid rgba(56, 60, 35, 0.14); text-align: left }
 .pf-case :deep(blockquote) { border-left: 1px solid var(--pf-ink); padding-left: 18px; color: var(--pf-muted) }
 .pf-cs__back { display: flex; flex-wrap: wrap; gap: 8px 32px }
 .pf-cs__back a { padding: 15px 0; color: var(--pf-ink) }

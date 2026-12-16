@@ -18,7 +18,7 @@
   background: rgba(246, 244, 240, 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+  border-bottom: 1px solid rgba(56, 60, 35, 0.08);
 }
 .pf-hdr__row {
   display: grid;

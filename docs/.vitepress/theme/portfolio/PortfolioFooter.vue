@@ -26,6 +26,7 @@ defineProps<{ variant: 'home' | 'sub' }>()
   margin: 0;
   font-family: var(--pf-serif);
   font-weight: 400;
+  color: var(--pf-accent);
   font-size: clamp(30px, 9.6vw, 140px); /* sized so the 13-letter name fits 360–1920px */
   line-height: 0.9;
   letter-spacing: 0.04em;

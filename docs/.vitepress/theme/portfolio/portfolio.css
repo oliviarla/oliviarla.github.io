@@ -6,15 +6,16 @@ html:has(.pf) body { background: #f6f4f0; background-image: none; color-scheme: 
 html.dark .pf .vp-code span { color: var(--shiki-light, inherit) }
 
 .pf {
-  --pf-bg: #f6f4f0;
-  --pf-stone: #ebe6de;
-  --pf-sand: #e4ded4;
-  --pf-sand-2: #dfd8cc;
-  --pf-ink: #1a1a1a;
-  --pf-body: #3c3832;
-  --pf-muted: #5f5a52;
-  --pf-line: rgba(26, 26, 26, 0.12);
-  --pf-dot: #24211d;
+  /* Forest palette: Linen, Pastel Earth, Green Kelp, Olive Green, Dark Burgundy. */
+  --pf-bg: #f6f4f0; /* Linen: page background */
+  --pf-stone: #e6dfd4; /* Pastel Earth softened with Linen: wide surfaces (hero, footer, case study) */
+  --pf-sand: #d7cab7; /* Pastel Earth: image and code placeholders */
+  --pf-ink: #383c23; /* Green Kelp: headings, logo, text */
+  --pf-body: #383c23;
+  --pf-muted: #55593f; /* between Kelp and Olive: small labels (6.6:1 on Linen) */
+  --pf-line: rgba(56, 60, 35, 0.12);
+  --pf-dot: #71774b; /* Olive Green: decoration only, too light for small text */
+  --pf-accent: #3e0911; /* Dark Burgundy: paws, footer name, chosen filter */
   --pf-serif: 'Bodoni Moda', serif;
   --pf-sans: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
   --pf-serif-kr: 'Noto Serif KR', serif;

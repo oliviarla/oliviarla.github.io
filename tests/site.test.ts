@@ -130,7 +130,7 @@ describe('home page', () => {
   })
   it('keeps the manifesto readable without JS and exposes it once to screen readers', () => {
     // Plan ruling (Task 3): the sentence is exposed through one visually hidden span, not aria-label on <p>.
-    const sentence = '보이지 않는 곳에서 오래 버티는 시스템을 만드는 일을 좋아합니다.'
+    const sentence = '보이지 않는 곳에서 오래 버티는 시스템부터 고객이 직접 쓰는 제품까지 만듭니다.'
     expect(h().split(sentence).length - 1).toBe(1)
     expect(h()).not.toMatch(/style="[^"]*opacity:\s*0\.16/)
     expect(h()).not.toMatch(/translateY\(112%\)/)
@@ -213,6 +213,31 @@ describe('projects', () => {
       const js = readFileSync(join(DIST, 'assets/chunks', f), 'utf8')
       expect(js).not.toContain('이벤트 기반 주문 파이프라인')
       expect(js).not.toContain('01 Context')
+    }
+  })
+})
+
+describe('forest palette', () => {
+  // Linen background, Pastel Earth surfaces, Green Kelp text, Olive Green decoration, Dark Burgundy accent.
+  const HEX = ['#f6f4f0', '#e6dfd4', '#d7cab7', '#383c23', '#55593f', '#71774b', '#3e0911']
+  const RGBA = [/^rgba\(56, 60, 35, 0?\.\d+\)$/, /^rgba\(246, 244, 240, 0?\.\d+\)$/] // Kelp and Linen with alpha
+  it('uses only palette colours in portfolio code', () => {
+    const files = [...walk('docs/.vitepress/theme/portfolio', '.vue'), ...walk('docs/.vitepress/theme/portfolio', '.css'),
+      ...walk('docs/.vitepress/theme/portfolio', '.ts').filter((f) => !f.endsWith('.test.ts'))]
+    const stray: string[] = []
+    for (const f of files) {
+      for (const c of readFileSync(f, 'utf8').match(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g) ?? []) {
+        if (!HEX.includes(c.toLowerCase()) && !RGBA.some((r) => r.test(c))) stray.push(`${f}: ${c}`)
+      }
+    }
+    expect(stray).toEqual([])
+  })
+  it('paints paws, the footer name and the chosen filter in Dark Burgundy', () => {
+    const css = builtCss()
+    expect(css).toMatch(/--pf-accent:\s*#3e0911/i)
+    for (const sel of ['\\.pf-paw', '\\.pf-ftr__mark', "\\.pf-pl__filters button\\[aria-pressed=(?:'|\")?true(?:'|\")?\\]"]) {
+      const rule = css.match(new RegExp(`${sel}\\[data-v-\\w+\\](?:\\[[^\\]]*\\])*\\{([^}]*)\\}`))?.[1] ?? ''
+      expect(rule, sel).toContain('var(--pf-accent)')
     }
   })
 })
