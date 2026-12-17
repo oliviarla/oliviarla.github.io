@@ -49,24 +49,19 @@ career:
   title: Experience
   # resumeUrl: /resume.pdf   # set to show "Download Résumé (PDF)"
   rows:
-    - period: 20XX — Present
-      org: "[회사명 A]"
-      role: Server Engineer
-      desc: 서비스 핵심 API와 이벤트 파이프라인의 설계·운영을 맡고 있습니다. 장애 대응 절차와 모니터링 체계를 정비했습니다.
-      stack: Java · Spring Boot · Kafka
-    - period: 20XX — 20XX
-      org: "[회사명 B]"
-      role: Software Engineer
-      desc: 캐시 클러스터와 서버 인프라를 개발했습니다. 무중단 확장과 운영 자동화에 집중했습니다.
-      stack: Java · Netty · Kubernetes
-    - period: 20XX — 20XX
-      org: "[학교명]"
-      role: B.S. Computer Science
-      desc: 자료구조, 운영체제, 네트워크 등 컴퓨터 과학의 기초를 공부했습니다.
-      stack: C · Linux
+    - period: 2022/07 — Present
+      org: JaM2in
+      role: 응용 개발 팀
+      desc: Arcus 캐시를 위한 AWS 기반 SaaS, Spring Session 구현체, 대규모 모니터링 시스템을 개발했습니다.
+      stack: Spring · AWS · Terraform · VictoriaMetrics
+    - period: 2018/03 — 2022/02
+      org: 경희대학교
+      role: 컴퓨터공학부
+      desc: 학점 3.75 / 4.5
+      # stack is optional; a school row leaves it out
 
 work:
   label: "( 05 ) Projects"
   title: Selected Work
-  slugs: [order-pipeline, cache-cluster, footprint]
+  slugs: [arcus-saas, spring-session-data-arcus, monitoring-system]
 ---

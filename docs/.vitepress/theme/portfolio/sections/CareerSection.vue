@@ -20,7 +20,7 @@ defineProps<{ career: HomeContent['career'] }>()
             <p class="pf-label pf-career__role">{{ r.role }}</p>
           </div>
           <p class="pf-career__desc">{{ r.desc }}</p>
-          <p class="pf-career__stack">{{ r.stack }}</p>
+          <p v-if="r.stack" class="pf-career__stack">{{ r.stack }}</p>
         </li>
       </ol>
     </div>

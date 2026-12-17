@@ -43,3 +43,15 @@ it('normalizeHome names the missing key', () => {
   expect(() => normalizeHome({ hero: {} })).toThrow(/hero\.eyebrow/)
 })
 it('toRoman', () => expect([1, 2, 3, 4].map(toRoman)).toEqual(['I', 'II', 'III', 'IV']))
+it('lets a career row leave out the stack (a school row has none)', () => {
+  const fm = {
+    hero: { eyebrow: 'e', kicker: 'k', title: 't', lead: 'l' },
+    manifesto: { label: 'l', text: 't' },
+    about: { label: 'l', title: 't', paragraphs: ['p'], facts: [{ label: 'l', value: 'v' }], links: [{ label: 'l', href: '/' }], portraitAlt: 'a' },
+    interests: { label: 'l', title: 't', intro: 'i', items: [{ name: 'n', desc: 'd', shape: 'sphere' }] },
+    career: { label: 'l', title: 't', rows: [{ period: 'p', org: 'o', role: 'r', desc: 'd' }] },
+    work: { label: 'l', title: 't', slugs: [] },
+  }
+  expect(() => normalizeHome(fm)).not.toThrow()
+  expect(() => normalizeHome({ ...fm, career: { ...fm.career, rows: [{ period: 'p', org: 'o', role: 'r' }] } })).toThrow(/career\.rows\.0\.desc/)
+})

@@ -2,6 +2,7 @@
 
 - 작성일: 2026-12-05
 - 수정일: 2026-12-11. 히어로의 3D 고양이를 빼고 고양이 발자국 모션으로 바꿨다(4.2, 9장).
+- 수정일: 2026-12-17. 사용자가 준 실제 경력, 학력, 핵심 프로젝트 3개로 임시 문구를 바꿨다(5.2, 7.2).
 - 상태: 수정본, 재승인 대기
 - 승인된 프로토타입: https://claude.ai/artifact/1UTXoMx4r9an89DowNui3T (Version 5)
 - 프로토타입 사본: `design/prototype/Main.dc.html`, `design/prototype/Projects.dc.html`
@@ -118,11 +119,13 @@
 - **프로젝트:** 파일 하나가 프로젝트 하나다.
   - 앞부분 설정에 분류(Server, Infra, Side), 기간, 역할, 팀, 스택, 링크, 한 줄 요약을 둔다.
   - 본문은 `## 01 Context`, `## 02 Problem`, `## 03 Approach`, `## 04 Outcome`, `## 05 Learnings`로 쓴다.
-- **임시 프로젝트:** 프로토타입의 4개로 만든다.
-  - 이벤트 기반 주문 파이프라인 전환
-  - 캐시 클러스터 무중단 확장
-  - Netty 기반 커넥션 관리 개선
-  - Footprint 기술 문서 공간
+- **프로젝트 (2026-12-17 사용자 제공):** 핵심 프로젝트 3개와 Footprint다. 사이드 프로젝트는 사용자가 나중에 더한다.
+  - SaaS for Arcus Cache with AWS (`arcus-saas`, Server)
+  - Spring Session Data Arcus (`spring-session-data-arcus`, Server)
+  - Monitoring System (`monitoring-system`, Infra)
+  - Footprint 기술 문서 공간 (`_footprint`, Side)
+  - 본문은 사용자가 준 문장을 01–05에 나눠 담았다. 받지 못한 내용(기간, 팀, 02 Problem, 05 Learnings 등)은 `[ ]` 임시 문구로 남긴다.
+  - 히어로 라벨과 푸터에는 연도를 쓰지 않는다(2026-12-16). 연도는 Career의 기간에만 나온다.
 
 ### 5.3 문서 쪽 변경 (이것만)
 
@@ -193,7 +196,7 @@
 
 - 돌색 배경이다. 데스크톱 높이는 615px로, 프로토타입에서 3/4로 줄인 값이다. 폰은 680px이다(9.1).
 - 글:
-  - 라벨: "( Portfolio — 2026 )", "Server · Distributed Systems"
+  - 라벨: "( Portfolio )", "Server · Distributed Systems"
   - 제목: "Server Engineer". Bodoni 기울임꼴, 두 줄, 글자별로 올라온다.
   - 한 줄 소개
   - "Scroll" 표시
@@ -225,19 +228,22 @@
 **04 Career**
 
 - 제목은 "Experience"다.
-- 행마다 기간, 회사와 직함, 설명, 스택이 들어간다.
-- 임시 행: 회사 A, 회사 B, 학교.
+- 행마다 기간, 회사와 직함, 설명, 스택이 들어간다. 스택은 없어도 된다(학교 행).
+- 행 (2026-12-17 사용자 제공):
+  - 2022/07 — Present, JaM2in, 응용 개발 팀
+  - 2018/03 — 2022/02, 경희대학교, 컴퓨터공학부, 학점 3.75 / 4.5
+- 회사 이름은 써도 된다. 회사 메일 주소는 어느 페이지에도 쓰지 않는다.
 - "Download Résumé (PDF)" 링크는 앞부분 설정에 PDF 경로가 있을 때만 보인다.
 
 **05 Selected Work**
 
 - 돌색 배경이다.
-- 프로젝트 카드 3개가 각 케이스 스터디(`/projects/<slug>`)로 간다.
+- 핵심 프로젝트 카드 3개가 각 케이스 스터디(`/projects/<slug>`)로 간다. Footprint 같은 사이드 프로젝트는 `/projects/`에만 있다.
 - "View all projects →"는 `/projects/`로 간다.
 
 **푸터**
 
-- 큰 "OLIVIA KIM" 글자와 "© 2026" 줄.
+- 큰 "MINKYEONG KIM" 글자와 "© Minkyeong Kim" 줄.
 
 ### 7.3 프로젝트 목록 `/projects/`
 
@@ -375,7 +381,7 @@
 - **배포 시점:** 임시 문구 상태로는 `main`에 합치지 않는다. 합치는 순간 실제 사이트에 공개된다. 작업은 이 브랜치에 두고, 언제 합칠지는 사용자가 정한다.
 - **Playwright 위치:** 작업용 임시 폴더에만 설치한다.
 - **의존성:** 사이트가 실행될 때 쓰는 의존성은 늘지 않는다. 개발할 때만 쓰는 테스트 도구(vitest) 하나만 추가한다.
-- **Footprint 카드:** 첫 화면 05 섹션과 프로젝트 목록 모두 `/docs/`로 연결한다. 케이스 스터디 페이지는 두지 않는다.
+- **Footprint 카드:** 프로젝트 목록에서 `/docs/`로 연결한다. 케이스 스터디 페이지는 두지 않는다. 2026-12-17부터 첫 화면 05 섹션에는 핵심 프로젝트 3개만 둔다.
 - **문서 쪽 전역 스타일:** 문서용 파란 `theme-color`와 점무늬 배경은 포트폴리오 페이지에서 덮어쓴다.
 - **발자국 배치:**
   - 넓은 화면에서는 제목 오른쪽 빈 곳을 대각선으로 올라간다.

@@ -92,20 +92,17 @@ describe('portfolio shell at /', () => {
     expect(h()).not.toContain('rag-chat')
     expect(h()).not.toContain('VPNav')
   })
-  it('never leaks the company account', () => {
-    // No page may carry the company mail account; portfolio pages may not mention the company at all.
-    // (Two existing docs cite a jam2in package name and public repo URL; the spec leaves docs content alone.)
+  it('never leaks a company mail address', () => {
+    // No page may carry a company mail address (the shared account or a personal work address).
+    // The company name itself is fine: the user listed it in Career on 2026-12-17.
     const html = walk(DIST, '.html')
-    expect(html.filter((f) => readFileSync(f, 'utf8').includes('jam2in@'))).toEqual([])
-    const portfolio = html.filter((f) => /dist\/(index|projects\/.*)\.html$/.test(f))
-    expect(portfolio.length).toBeGreaterThan(0)
-    expect(portfolio.filter((f) => readFileSync(f, 'utf8').includes('jam2in'))).toEqual([])
+    expect(html.filter((f) => /jam2in@|@jam2in/i.test(readFileSync(f, 'utf8')))).toEqual([])
   })
 })
 
 describe('project pages', () => {
   it('builds case-study pages but not list-only ones', () => {
-    expect(() => readPage('/projects/order-pipeline')).not.toThrow()
+    expect(() => readPage('/projects/arcus-saas')).not.toThrow()
     expect(() => readPage('/projects/')).not.toThrow()
     expect(existsSync('docs/.vitepress/dist/projects/_footprint.html')).toBe(false)
   })
@@ -114,15 +111,23 @@ describe('project pages', () => {
 describe('home page', () => {
   const h = () => readPage('/'); const t = () => visibleText(h())
   it('renders every section from frontmatter', () => {
-    for (const s of ['( Portfolio )', '( 01 ) Manifesto', '( 02 ) About', '( 04 ) Career', '( 05 ) Projects', '[회사명 A]', '[학교명]', '© Minkyeong Kim', '서버 개발자 김민경입니다'])
+    for (const s of ['( Portfolio )', '( 01 ) Manifesto', '( 02 ) About', '( 04 ) Career', '( 05 ) Projects', '© Minkyeong Kim', '서버 개발자 김민경입니다'])
       expect(t()).toContain(s)
     expect(h()).toContain('aria-label="Server Engineer"')
   })
-  it('shows no year and only the new name on portfolio pages', () => {
+  it('lists the real career: JaM2in and Kyung Hee University, with no placeholder rows', () => {
+    const c = visibleText(h().match(/<section id="career"[\s\S]*?<\/section>/)![0])
+    for (const s of ['2022/07 — Present', 'JaM2in', '응용 개발 팀', '2018/03 — 2022/02', '경희대학교', '컴퓨터공학부', '학점 3.75 / 4.5']) expect(c).toContain(s)
+    expect(c).not.toMatch(/\[회사명|\[학교명|20XX/)
+    expect(h().match(/class="pf-career__row"/g)).toHaveLength(2)
+    expect(h().match(/class="pf-career__stack"/g)).toHaveLength(1) // the school row has no stack
+  })
+  it('shows years only in Career, and only the new name on portfolio pages', () => {
+    // Year labels ("Portfolio — 2026", "© 2026") were dropped on 2026-12-16; career periods are dates, not labels.
     const pages = ['/', '/projects/', ...walk(join(DIST, 'projects'), '.html').map((f) => '/' + relative(DIST, f).replace(/\.html$/, '').replace(/index$/, ''))]
     for (const route of pages) {
       const html = readPage(route)
-      expect(visibleText(html), route).not.toMatch(/\b20\d\d\b/)
+      expect(visibleText(html.replace(/<section id="career"[\s\S]*?<\/section>/, '')), route).not.toMatch(/\b20\d\d\b/)
       expect(html, route).not.toContain('Olivia Kim')
       expect(html, route).not.toMatch(/OLIVIA KIM/i)
       expect(html, route).toContain('MINKYEONG KIM')
@@ -139,8 +144,11 @@ describe('home page', () => {
     expect(linkTo(h(), 'https://github.com/oliviarla', 'GitHub')).toBe(true)
     expect(linkTo(h(), 'https://www.linkedin.com/in/imoliviarla/', 'LinkedIn')).toBe(true)
     expect(linkTo(h(), 'mailto:imoliviarla@gmail.com', 'Email')).toBe(true)
-    expect(linkTo(h(), '/projects/order-pipeline.html', '이벤트 기반 주문 파이프라인 전환')).toBe(true)
-    expect(linkTo(h(), '/docs/', 'Visit site')).toBe(true)
+    // Selected Work shows the three core projects; side projects such as Footprint live on /projects/.
+    expect(linkTo(h(), '/projects/arcus-saas.html', 'SaaS for Arcus Cache with AWS')).toBe(true)
+    expect(linkTo(h(), '/projects/spring-session-data-arcus.html', 'Spring Session Data Arcus')).toBe(true)
+    expect(linkTo(h(), '/projects/monitoring-system.html', 'Monitoring System')).toBe(true)
+    expect(h().match(/class="pf-work__card"/g)).toHaveLength(3)
     expect(linkTo(h(), '/projects/', 'View all projects')).toBe(true)
   })
   it('shows the four interests, each with one hidden point-cloud canvas', () => {
@@ -163,10 +171,11 @@ describe('home page', () => {
 describe('projects', () => {
   it('lists every project with filters', () => {
     const h = readPage('/projects/'), t = visibleText(h)
-    for (const s of ['이벤트 기반 주문 파이프라인 전환', '캐시 클러스터 무중단 확장', 'Netty 기반 커넥션 관리 개선', 'Footprint — 기술 문서 공간']) expect(t).toContain(s)
+    for (const s of ['SaaS for Arcus Cache with AWS', 'Spring Session Data Arcus', 'Monitoring System', 'Footprint — 기술 문서 공간']) expect(t).toContain(s)
+    for (const s of ['주문 파이프라인', '캐시 클러스터 무중단', 'Netty 기반 커넥션']) expect(t).not.toContain(s)
     expect(h.match(/aria-pressed="/g)).toHaveLength(4)
     expect(linkTo(h, '/docs/', 'Visit site')).toBe(true)
-    expect(linkTo(h, '/projects/cache-cluster.html', 'Read case study')).toBe(true)
+    expect(linkTo(h, '/projects/monitoring-system.html', 'Read case study')).toBe(true)
   })
   it('keeps a lone filtered card one column wide (grid keeps empty tracks)', () => {
     const rule = builtCss().match(/\.pf-pl__grid\[[^{]*\{([^}]*)\}/)
@@ -174,7 +183,7 @@ describe('projects', () => {
   })
   it('keeps real spaces between the words of split titles', () => {
     expect(h1Text(readPage('/'))).toBe('Server Engineer')
-    expect(h1Text(readPage('/projects/order-pipeline'))).toBe('이벤트 기반 주문 파이프라인 전환')
+    expect(h1Text(readPage('/projects/arcus-saas'))).toBe('SaaS for Arcus Cache with AWS')
   })
   it('renders Hangul in Wanted Sans: every portfolio font stack reaches it before a generic family, and no Noto face remains', () => {
     const css = builtCss()
@@ -195,10 +204,7 @@ describe('projects', () => {
     }
   })
   it('styles lists, links and code in case studies, and keeps code inside the page', () => {
-    const op = readPage('/projects/order-pipeline'), nc = readPage('/projects/netty-connection')
-    expect(op).toMatch(/<ul>\s*<li>/)
-    expect(linkTo(op, '/docs/', 'Footprint')).toBe(true)
-    expect(nc).toContain('language-java')
+    expect(readPage('/projects/monitoring-system')).toMatch(/<ul>\s*<li>/)
     expect(caseRule('ul')).toContain('padding-left')
     expect(caseRule('a')).toContain('underline')
     expect(caseRule('pre')).toContain('overflow-x:auto')
@@ -209,15 +215,26 @@ describe('projects', () => {
     expect(builtCss()).not.toMatch(/html:has\(\.pf\)\{[^}]*scroll-behavior:smooth/)
   })
   it('renders a case study with meta and the five headings', () => {
-    const t = visibleText(readPage('/projects/order-pipeline'))
+    const t = visibleText(readPage('/projects/arcus-saas'))
     for (const s of ['Period', 'Role', 'Team', 'Stack', '01 Context', '02 Problem', '03 Approach', '04 Outcome', '05 Learnings', '← All projects']) expect(t).toContain(s)
+  })
+  it('tells each core project in the user\'s own words', () => {
+    const facts: Record<string, string[]> = {
+      'arcus-saas': ['사용자가 캐시 클러스터를 생성할 수 있는 웹서비스를 개발했습니다', 'Terraform을 활용하고 작업 큐와 스레드를 직접 구현했습니다', 'Next.js 기반 프론트엔드'],
+      'spring-session-data-arcus': ['Arcus를 세션 저장소로 사용하는 Spring Session 구현체', '어노테이션 기반 세션 활성화, AutoConfiguration', 'Lazy-Consistent', 'stale data가 남지 않도록'],
+      'monitoring-system': ['네이버, 라인플러스의 대규모 데이터도 안정적으로 수집', 'Prometheus에서 VictoriaMetrics 기반으로 옮겼', '디스크 사용량을 기존 대비 70% 감소'],
+    }
+    for (const [slug, lines] of Object.entries(facts)) {
+      const t = visibleText(readPage(`/projects/${slug}`))
+      for (const s of lines) expect(t, slug).toContain(s)
+    }
   })
   it('keeps portfolio pages out of docs search', () => {
     const chunks = readdirSync(join(DIST, 'assets/chunks')).filter((f) => f.startsWith('@localSearchIndex'))
     expect(chunks.length).toBeGreaterThan(0)
     for (const f of chunks) {
       const js = readFileSync(join(DIST, 'assets/chunks', f), 'utf8')
-      expect(js).not.toContain('이벤트 기반 주문 파이프라인')
+      expect(js).not.toContain('Lazy-Consistent')
       expect(js).not.toContain('01 Context')
     }
   })

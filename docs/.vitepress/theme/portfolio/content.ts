@@ -18,7 +18,7 @@ export interface HomeContent {
   manifesto: { label: string; text: string }
   about: { label: string; title: string; paragraphs: string[]; facts: { label: string; value: string }[]; links: Link[]; portrait?: string; portraitAlt: string }
   interests: { label: string; title: string; intro: string; items: { name: string; desc: string; shape: ShapeKind }[] }
-  career: { label: string; title: string; rows: { period: string; org: string; role: string; desc: string; stack: string }[]; resumeUrl?: string }
+  career: { label: string; title: string; rows: { period: string; org: string; role: string; desc: string; stack?: string }[]; resumeUrl?: string }
   work: { label: string; title: string; slugs: string[] }
 }
 
@@ -75,7 +75,7 @@ export function normalizeHome(fm: Record<string, unknown>): HomeContent {
   ;(at('interests.items') as { shape: string }[]).forEach((it, i) => {
     if (!SHAPES.includes(it.shape as ShapeKind)) throw new Error(`docs/index.md: interests.items.${i}.shape must be one of ${SHAPES.join(', ')}`)
   })
-  each('career.rows', ['period', 'org', 'role', 'desc', 'stack'])
+  each('career.rows', ['period', 'org', 'role', 'desc']) // stack is optional: a school row has none
   need('work.slugs', 'list')
   return fm as unknown as HomeContent
 }
