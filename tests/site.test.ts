@@ -177,6 +177,15 @@ describe('projects', () => {
     expect(linkTo(h, '/docs/', 'Visit site')).toBe(true)
     expect(linkTo(h, '/projects/monitoring-system.html', 'Read case study')).toBe(true)
   })
+  it('fits a card cover into the card box instead of letting the image set its height', () => {
+    // An in-flow image would stretch a 16:10 list card to the photo's own ratio and break the row.
+    for (const cls of ['pf-work__cover', 'pf-pl__cover']) {
+      const rule = builtCss().match(new RegExp(`\\.${cls}\\[[^{]*\\{([^}]*)\\}`))?.[1] ?? ''
+      expect(rule, cls).toContain('position:absolute')
+      expect(rule, cls).toMatch(/inset:0|top:0;right:0;bottom:0;left:0/) // the build spells inset out
+      expect(rule, cls).toContain('object-fit:cover')
+    }
+  })
   it('keeps a lone filtered card one column wide (grid keeps empty tracks)', () => {
     const rule = builtCss().match(/\.pf-pl__grid\[[^{]*\{([^}]*)\}/)
     expect(rule?.[1]).toContain('repeat(auto-fill,')

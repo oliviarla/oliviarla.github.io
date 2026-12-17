@@ -10,6 +10,7 @@ export interface ProjectMeta {
   slug: string; title: string; category: ProjectCategory; period: string
   role: string; team: string; stack: string[]; summary: string; links: Link[]
   order: number
+  cover?: string     // card image under docs/public, e.g. /images/projects/<slug>/cover.jpg
   href: string      // case-study URL from the loader, or frontmatter `link` for `_` files
   external: boolean // true for `_`-prefixed list-only files
 }
@@ -41,11 +42,15 @@ export function toProjects(raw: ContentData[]): ProjectMeta[] {
     if (!Array.isArray(fm.links)) throw new Error(`${url}: "links" must be a list`)
     if (external && typeof fm.link !== 'string') throw new Error(`${url}: list-only (_) project files need a "link"`)
     if (!external && fm.link !== undefined) throw new Error(`${url}: "link" is only for list-only (_) project files`)
+    if (fm.cover !== undefined && !(typeof fm.cover === 'string' && fm.cover.startsWith('/'))) {
+      throw new Error(`${url}: "cover" must be a site path such as /images/projects/<slug>/cover.jpg`)
+    }
     list.push({
       slug: name.replace(/^_/, ''),
       title: fm.title, category: fm.category, period: String(fm.period),
       role: fm.role, team: fm.team, stack: fm.stack, summary: fm.summary, links: fm.links,
       order: Number(fm.order),
+      ...(fm.cover ? { cover: fm.cover } : {}),
       href: external ? fm.link : url,
       external,
     })

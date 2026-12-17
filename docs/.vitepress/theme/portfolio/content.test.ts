@@ -55,3 +55,12 @@ it('lets a career row leave out the stack (a school row has none)', () => {
   expect(() => normalizeHome(fm)).not.toThrow()
   expect(() => normalizeHome({ ...fm, career: { ...fm.career, rows: [{ period: 'p', org: 'o', role: 'r' }] } })).toThrow(/career\.rows\.0\.desc/)
 })
+it('passes an optional card cover through and rejects one that is not a site path', () => {
+  const [withCover, without] = toProjects([
+    raw('/projects/a.html', { ...base, cover: '/images/projects/a/cover.jpg' }),
+    raw('/projects/b.html', { ...base, order: 2 }),
+  ])
+  expect(withCover.cover).toBe('/images/projects/a/cover.jpg')
+  expect(without.cover).toBeUndefined()
+  expect(() => toProjects([raw('/projects/x.html', { ...base, cover: 'images/x.jpg' })])).toThrow(/projects\/x\.html.*cover/)
+})

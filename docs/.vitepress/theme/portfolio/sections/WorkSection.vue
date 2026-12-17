@@ -14,7 +14,10 @@ defineProps<{ work: HomeContent['work']; projects: ProjectMeta[] }>()
       </div>
       <div class="pf-work__grid">
         <a v-for="(p, i) in projects" :key="p.slug" class="pf-work__card" :href="p.href">
-          <span class="pf-work__img"><span class="pf-work__num" aria-hidden="true">{{ toRoman(i + 1) }}</span></span>
+          <span class="pf-work__img">
+            <img v-if="p.cover" class="pf-work__cover" :src="p.cover" alt="" loading="lazy" />
+            <span v-else class="pf-work__num" aria-hidden="true">{{ toRoman(i + 1) }}</span>
+          </span>
           <span class="pf-label pf-work__meta"><span>{{ p.category }}</span><span>{{ p.period }}</span></span>
           <span class="pf-work__title">{{ p.title }}</span>
           <span class="pf-work__summary">{{ p.summary }}</span>
@@ -33,6 +36,7 @@ defineProps<{ work: HomeContent['work']; projects: ProjectMeta[] }>()
 .pf-work__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 48px 24px }
 .pf-work__card { display: flex; flex-direction: column; gap: 16px }
 .pf-work__img { position: relative; aspect-ratio: 4 / 3; background: var(--pf-sand); display: flex; align-items: center; justify-content: center }
+.pf-work__cover { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover } /* out of flow: the box keeps its 4:3 */
 .pf-work__num { font-family: var(--pf-serif); font-style: italic; font-size: 104px; color: rgba(56, 60, 35, 0.16) }
 .pf-work__meta { display: flex; justify-content: space-between; gap: 16px }
 .pf-work__title { font-family: var(--pf-kr); font-weight: 400; font-size: 22px; line-height: 1.45 }
