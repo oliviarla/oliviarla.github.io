@@ -117,11 +117,11 @@
 - 컴포넌트에는 문구를 넣지 않는다. 사용자가 마크다운만 고쳐서 내용을 바꿀 수 있게 한다.
 - **첫 화면 문구:** `docs/index.md`의 앞부분 설정(YAML)에 둔다. 대상은 히어로, Manifesto, About, Interests, Career, Selected Work에 올릴 프로젝트다.
 - **프로젝트:** 파일 하나가 프로젝트 하나다.
-  - 앞부분 설정에 분류(Server, Infra, Side), 기간, 역할, 스택, 링크, 한 줄 요약을 둔다.
+  - 앞부분 설정에 분류(Server, Web Service, Infra, Side), 기간, 역할, 스택, 링크, 한 줄 요약을 둔다.
   - 팀 인원은 두지 않는다(2026-12-18 사용자 결정). 혼자 했거나 이끈 프로젝트는 역할에 "1인 개발", "리드"처럼 적는다.
   - 본문은 `## 01 Context`, `## 02 Problem`, `## 03 Approach`, `## 04 Outcome`, `## 05 Learnings`로 쓴다.
 - **프로젝트 (2026-12-17 사용자 제공):** 핵심 프로젝트 3개와 Footprint다. 사이드 프로젝트는 사용자가 나중에 더한다.
-  - SaaS for Arcus Cache with AWS (`arcus-saas`, Server)
+  - SaaS for Arcus Cache with AWS (`arcus-saas`, Web Service)
   - Spring Session Data Arcus (`spring-session-data-arcus`, Server)
   - Monitoring System (`monitoring-system`, Infra)
   - Footprint 기술 문서 공간 (`_footprint`, Side)
@@ -253,7 +253,7 @@
 ### 7.3 프로젝트 목록 `/projects/`
 
 - 제목 "Selected Projects"가 글자별로 올라온다.
-- 분류 필터: All, Server, Infra, Side.
+- 분류 필터: All, Server, Web Service, Infra, Side. Web Service는 2026-12-18 사용자가 SaaS 프로젝트에 붙여 더했다.
 - 카드에는 분류, 기간, 제목, 요약, 스택이 들어간다.
   - 일반 카드의 "Read case study →"는 해당 프로젝트 페이지로 간다.
   - Footprint 카드의 "Visit site"는 `/docs/`로 간다.

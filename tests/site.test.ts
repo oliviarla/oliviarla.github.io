@@ -122,12 +122,17 @@ describe('home page', () => {
     expect(h().match(/class="pf-career__row"/g)).toHaveLength(2)
     expect(h().match(/class="pf-career__stack"/g)).toHaveLength(1) // the school row has no stack
   })
-  it('shows years only in Career, and only the new name on portfolio pages', () => {
-    // Year labels ("Portfolio — 2026", "© 2026") were dropped on 2026-12-16; career periods are dates, not labels.
+  it('keeps year labels out of the hero and footer, and shows only the new name on portfolio pages', () => {
+    // Year labels ("Portfolio — 2026", "© 2026") were dropped on 2026-12-16. Career and project periods are dates, not labels.
     const pages = ['/', '/projects/', ...walk(join(DIST, 'projects'), '.html').map((f) => '/' + relative(DIST, f).replace(/\.html$/, '').replace(/index$/, ''))]
+    const hero = h().match(/<section id="top"[\s\S]*?<\/section>/)
+    expect(hero).toBeTruthy()
+    expect(visibleText(hero![0])).not.toMatch(/\b20\d\d\b/)
     for (const route of pages) {
       const html = readPage(route)
-      expect(visibleText(html.replace(/<section id="career"[\s\S]*?<\/section>/, '')), route).not.toMatch(/\b20\d\d\b/)
+      const footer = html.match(/<footer[\s\S]*?<\/footer>/)
+      expect(footer, route).toBeTruthy()
+      expect(visibleText(footer![0]), route).not.toMatch(/\b20\d\d\b/)
       expect(html, route).not.toContain('Olivia Kim')
       expect(html, route).not.toMatch(/OLIVIA KIM/i)
       expect(html, route).toContain('MINKYEONG KIM')
@@ -173,7 +178,7 @@ describe('projects', () => {
     const h = readPage('/projects/'), t = visibleText(h)
     for (const s of ['SaaS for Arcus Cache with AWS', 'Spring Session Data Arcus', 'Monitoring System', 'Footprint — 기술 문서 공간']) expect(t).toContain(s)
     for (const s of ['주문 파이프라인', '캐시 클러스터 무중단', 'Netty 기반 커넥션']) expect(t).not.toContain(s)
-    expect(h.match(/aria-pressed="/g)).toHaveLength(4)
+    expect(h.match(/aria-pressed="/g)).toHaveLength(5) // All, Server, Web Service, Infra, Side
     expect(linkTo(h, '/docs/', 'Visit site')).toBe(true)
     expect(linkTo(h, '/projects/monitoring-system.html', 'Read case study')).toBe(true)
   })
@@ -230,14 +235,20 @@ describe('projects', () => {
   })
   it('tells each core project in the user\'s own words', () => {
     const facts: Record<string, string[]> = {
-      'arcus-saas': ['사용자가 캐시 클러스터를 생성할 수 있는 웹서비스를 개발했습니다', 'Terraform을 활용하고 작업 큐와 스레드를 직접 구현했습니다', 'Next.js 기반 프론트엔드'],
-      'spring-session-data-arcus': ['Arcus를 세션 저장소로 사용하는 Spring Session 구현체', '어노테이션 기반 세션 활성화, AutoConfiguration', 'Lazy-Consistent', 'stale data가 남지 않도록'],
+      'arcus-saas': ['Web Service · 2026/02 — Present', '설계 · 구현 리드', 'Spring Boot · Kotlin · OpenTofu · Next.js · AWS Lambda',
+        '사용자가 캐시 클러스터를 생성 및 관리할 수 있는 SaaS 웹서비스를 개발했습니다', 'Systemd enable로 구동하도록 했습니다',
+        'OpenTofu를 활용하고 작업 큐와 스레드를 직접 구현했습니다', 'Next.js 기반 프론트엔드', '클러스터 생성 시간을 5분 이상 줄였습니다'],
+      'spring-session-data-arcus': ['Server · 2023/10 — Present', '설계 및 개발', 'Spring Session · Spring Boot · Java',
+        'Arcus를 세션 저장소로 사용하는 Spring Session 라이브러리', '인덱스 데이터를 조회할 때 실제 없는 세션은 제거하도록 했습니다',
+        '어노테이션 기반 세션 활성화, AutoConfiguration', 'Lazy-Consistent', 'stale data가 남지 않도록'],
       'monitoring-system': ['네이버, 라인플러스의 대규모 데이터도 안정적으로 수집', 'Prometheus에서 VictoriaMetrics 기반으로 옮겼', '디스크 사용량을 기존 대비 70% 감소'],
     }
     for (const [slug, lines] of Object.entries(facts)) {
       const t = visibleText(readPage(`/projects/${slug}`))
       for (const s of lines) expect(t, slug).toContain(s)
     }
+    expect(linkTo(readPage('/projects/spring-session-data-arcus'), 'https://github.com/jam2in/spring-session-arcus', 'GitHub')).toBe(true)
+    expect(visibleText(readPage('/projects/arcus-saas'))).not.toMatch(/Opentofu|Terraform/)
   })
   it('keeps portfolio pages out of docs search', () => {
     const chunks = readdirSync(join(DIST, 'assets/chunks')).filter((f) => f.startsWith('@localSearchIndex'))

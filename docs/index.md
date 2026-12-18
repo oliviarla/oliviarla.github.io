@@ -52,8 +52,8 @@ career:
     - period: 2022/07 — Present
       org: JaM2in
       role: 응용 개발 팀
-      desc: Arcus 캐시를 위한 AWS 기반 SaaS, Spring Session 구현체, 대규모 모니터링 시스템을 개발했습니다.
-      stack: Spring · AWS · Terraform · VictoriaMetrics
+      desc: Arcus 캐시를 위한 AWS 기반 SaaS, Spring Session 라이브러리, 대규모 모니터링 시스템을 개발했습니다.
+      stack: Spring · AWS · OpenTofu · VictoriaMetrics
     - period: 2018/03 — 2022/02
       org: 경희대학교
       role: 컴퓨터공학부

@@ -40,20 +40,20 @@
 
 - 기간 (필수): **2026/02** — Present
   > 진행 중이면 끝을 `Present`로 적어 주세요. 예: 2024/03 — Present
-- 역할: 서버 개발 · 프론트엔드 구성
+- 역할: 설계 · 구현 리드
   > 제가 소개 문장에서 뽑은 값입니다. 혼자 했거나 이끈 프로젝트라면 여기에 적어 주세요. 예: 1인 개발, 설계 · 구현 리드
-- 분류: Server
-  > Server, Infra, Side 중 하나.
-- 스택: Arcus, AWS, Terraform, Next.js
+- 분류: Web Service
+  > Server, Web Service, Infra, Side 중 하나.
+- 스택: Spring Boot, Kotlin, OpenTofu, Next.js, AWS Lambda
   > 서버 쪽 언어·프레임워크(예: Java, Spring Boot)가 있으면 더해 주세요.
 - 링크 (선택): (작성)
-  > "이름 : 주소" 꼴로. 예: GitHub : https://github.com/... 공개된 저장소나 서비스가 없으면 그대로 두세요.
-- 카드 한 줄 요약: 사용자가 캐시 클러스터를 생성할 수 있는 웹서비스를 개발했습니다.
+  > "이름 : 주소" 꼴로. 예: GitHub : [https://github.com/](https://github.com/)... 공개된 저장소나 서비스가 없으면 그대로 두세요.
+- 카드 한 줄 요약: 사용자가 캐시 클러스터를 생성 및 관리할 수 있는 SaaS 웹서비스를 개발했습니다.
 - 카드 이미지 (선택): `docs/public/images/projects/arcus-saas/cover.jpg`
 
 ### 01 Context
 
-사용자가 캐시 클러스터를 생성할 수 있는 웹서비스를 개발했습니다.
+사용자가 캐시 클러스터를 생성 및 관리할 수 있는 SaaS 웹서비스를 개발했습니다.
 
 > 더 적을 것이 있으면: 왜 이 서비스가 필요했는지, 누가 쓰는지.
 
@@ -61,11 +61,11 @@
 
 > 무엇이 어려웠나요? 예: 클러스터 하나를 만들 때 필요한 AWS 리소스와 프로세스가 많고, 중간에 실패하면 어떻게 되돌려야 했는지.
 
-(여기에 작성)
+EC2 인스턴스가 중지되거나 재구동 되었을 때 캐시 클러스터에 속한 프로세스가 다운되는 문제가 발생할 수 있었습니다. 이를 자동으로 대응하기 위해 프로세스 자체는 Systemd enable로 구동하되 여러 번 반복 실패하는 경우 사내로 알림이 오도록 했습니다. 인스턴스 자체에 문제가 있는 경우를 감지하기 위해 짧은 주기로 리전 단위에서 전체 EC2 인스턴스 목록을 조회하고 현재의 인스턴스 목록과 비교했습니다. 이후 인스턴스 변화가 감지되면 기존 인스턴스가 갖던 설정 파일을 새 인스턴스로 옮기고 Systemd enable로 구동하도록 했습니다.
 
 ### 03 Approach
 
-AWS 클라우드에 자동으로 리소스와 프로세스를 배치하고 운영할 수 있도록 Terraform을 활용하고 작업 큐와 스레드를 직접 구현했습니다.
+AWS 클라우드에 자동으로 리소스와 프로세스를 배치하고 운영할 수 있도록 OpenTofu를 활용하고 작업 큐와 스레드를 직접 구현했습니다.
 
 Claude Code, Orca 기반으로 Next.js 기반 프론트엔드 구성을 함께 진행하였습니다.
 
@@ -75,7 +75,7 @@ Claude Code, Orca 기반으로 Next.js 기반 프론트엔드 구성을 함께 �
 
 > 결과와 변화. 숫자가 있으면 좋습니다. 예: 클러스터 생성에 걸리는 시간, 운영 중인 클러스터 수, 사용 고객 수.
 
-(여기에 작성)
+VPC를 효율적으로 사용자 간 공유하는 플랜을 먼저 개발했고, AWS 리소스 프로비저닝에 영향을 많이 받는 클러스터 생성 시간을 5분 이상 줄였습니다. 
 
 ### 05 Learnings (필수)
 
@@ -87,20 +87,20 @@ Claude Code, Orca 기반으로 Next.js 기반 프론트엔드 구성을 함께 �
 
 ## 프로젝트 2. Spring Session Data Arcus (`spring-session-data-arcus`)
 
-- 기간 (필수): YYYY/MM — YYYY/MM
-- 역할: 개발
+- 기간 (필수): 2023/10 — Present
+- 역할: 설계 및 개발
   > 예: 설계 · 개발, 메인테이너. 더 정확한 표현이 있으면 고쳐 주세요.
 - 분류: Server
-- 스택: Spring Session, Spring Boot, Arcus
+- 스택: Spring Session, Spring Boot, Java
   > 언어(예: Java)를 더할지 정해 주세요.
-- 링크 (선택): (작성)
+- 링크 (선택): [https://github.com/jam2in/spring-session-arcus](https://github.com/jam2in/spring-session-arcus)
   > 오픈소스라면 GitHub 저장소나 Maven 주소.
-- 카드 한 줄 요약: Arcus를 세션 저장소로 사용하는 Spring Session 구현체를 개발했습니다.
+- 카드 한 줄 요약: Arcus를 세션 저장소로 사용하는 Spring Session 라이브러리를 개발했습니다.
 - 카드 이미지 (선택): `docs/public/images/projects/spring-session-data-arcus/cover.jpg`
 
 ### 01 Context
 
-Arcus를 세션 저장소로 사용하는 Spring Session 구현체를 개발했습니다.
+Arcus를 세션 저장소로 사용하는 Spring Session 라이브러리를 개발했습니다.
 
 > 더 적을 것이 있으면: 왜 Arcus를 세션 저장소로 써야 했는지, 기존에는 무엇을 썼는지.
 
@@ -108,7 +108,7 @@ Arcus를 세션 저장소로 사용하는 Spring Session 구현체를 개발했�
 
 > 무엇이 어려웠나요? 예: 세션에 인덱스를 걸면 세션 데이터와 인덱스 데이터가 어떤 상황에서 어긋나는지, 그때 어떤 문제가 생기는지.
 
-(여기에 작성)
+인메모리 캐시는 보통 새로운 데이터를 추가할 때 용량이 부족하면 오래되거나 자주 접근되지 않는 값을 자동으로 제거하는 경우가 있습니다. 이로 인해 세션 데이터와 인덱스 데이터 중 하나가 의도치 않게 제거되면 데이터 불일치가 발생할 수 있었습니다. 불일치가 발생하면 인덱스 조회 시 실제로 없는 세션이 보일 수도 있고 반대로 실제로 있는 세션이 인덱스에서 보이지 않게 됩니다. 불일치를 완벽히 막을 수는 없으나 인덱스 데이터를 조회할 때 실제 없는 세션은 제거하도록 했습니다.
 
 ### 03 Approach
 
@@ -207,9 +207,9 @@ Arcus를 운영 중인 네이버, 라인플러스의 대규모 데이터를 수�
 
 - 팀·직함: 응용 개발 팀
   > 직함도 함께 보이게 하려면 예: 응용 개발 팀 · 서버 개발자
-- 설명: Arcus 캐시를 위한 AWS 기반 SaaS, Spring Session 구현체, 대규모 모니터링 시스템을 개발했습니다.
+- 설명: Arcus 캐시를 위한 AWS 기반 SaaS, Spring Session 라이브러리, 대규모 모니터링 시스템을 개발했습니다.
   > 제가 세 프로젝트를 보고 쓴 문장입니다. 맞게 고쳐 주세요.
-- 스택: Spring · AWS · Terraform · VictoriaMetrics
+- 스택: Spring · AWS · OpenTofu · VictoriaMetrics
 
 ### 경희대학교 (2018/03 — 2022/02)
 

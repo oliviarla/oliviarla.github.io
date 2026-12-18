@@ -3,25 +3,26 @@ layout: portfolio
 page: project
 title: Spring Session Data Arcus
 titleTemplate: ":title — Minkyeong Kim"
-description: Arcus를 세션 저장소로 사용하는 Spring Session 구현체를 개발했습니다.
+description: Arcus를 세션 저장소로 사용하는 Spring Session 라이브러리를 개발했습니다.
 search: false
 
 category: Server
-period: 20XX — 20XX
-role: 개발
-stack: [Spring Session, Spring Boot, Arcus]
-summary: Arcus를 세션 저장소로 사용하는 Spring Session 구현체를 개발했습니다.
-links: []
+period: 2023/10 — Present
+role: 설계 및 개발
+stack: [Spring Session, Spring Boot, Java]
+summary: Arcus를 세션 저장소로 사용하는 Spring Session 라이브러리를 개발했습니다.
+links:
+  - { label: GitHub, href: "https://github.com/jam2in/spring-session-arcus" }
 order: 2
 ---
 
 ## 01 Context
 
-Arcus를 세션 저장소로 사용하는 Spring Session 구현체를 개발했습니다.
+Arcus를 세션 저장소로 사용하는 Spring Session 라이브러리를 개발했습니다.
 
 ## 02 Problem
 
-[풀어야 했던 문제. 예: 세션에 인덱스를 걸 때 세션 데이터와 인덱스 데이터가 어떻게 어긋날 수 있었는지.]
+인메모리 캐시는 보통 새로운 데이터를 추가할 때 용량이 부족하면 오래되거나 자주 접근되지 않는 값을 자동으로 제거하는 경우가 있습니다. 이로 인해 세션 데이터와 인덱스 데이터 중 하나가 의도치 않게 제거되면 데이터 불일치가 발생할 수 있었습니다. 불일치가 발생하면 인덱스 조회 시 실제로 없는 세션이 보일 수도 있고 반대로 실제로 있는 세션이 인덱스에서 보이지 않게 됩니다. 불일치를 완벽히 막을 수는 없으나 인덱스 데이터를 조회할 때 실제 없는 세션은 제거하도록 했습니다.
 
 ## 03 Approach
 

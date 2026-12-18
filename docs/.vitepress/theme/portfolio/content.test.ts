@@ -20,7 +20,10 @@ it('names the file and field when a required field is missing', () => {
   expect(() => toProjects([raw('/projects/x.html', noTitle)])).toThrow(/projects\/x\.html.*title/)
 })
 it('rejects unknown categories and lists the allowed ones', () => {
-  expect(() => toProjects([raw('/projects/x.html', { ...base, category: 'Backend' })])).toThrow(/Backend.*Server, Infra, Side/)
+  expect(() => toProjects([raw('/projects/x.html', { ...base, category: 'Backend' })])).toThrow(/Backend.*Server, Web Service, Infra, Side/)
+})
+it('accepts the Web Service category the user chose for the SaaS project', () => {
+  expect(toProjects([raw('/projects/x.html', { ...base, category: 'Web Service' })])[0].category).toBe('Web Service')
 })
 it('requires link on _ files and forbids it elsewhere', () => {
   expect(() => toProjects([raw('/projects/_x.html', base)])).toThrow(/link/)
