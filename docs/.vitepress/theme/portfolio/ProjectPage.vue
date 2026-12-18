@@ -25,7 +25,6 @@ const meta = computed(() => {
         <dl class="pf-cs__meta">
           <div><dt>Period</dt><dd>{{ meta.period }}</dd></div>
           <div><dt>Role</dt><dd>{{ meta.role }}</dd></div>
-          <div><dt>Team</dt><dd>{{ meta.team }}</dd></div>
           <div><dt>Stack</dt><dd>{{ meta.stack.join(' · ') }}</dd></div>
           <div>
             <dt>Links</dt>

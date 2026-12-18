@@ -225,7 +225,8 @@ describe('projects', () => {
   })
   it('renders a case study with meta and the five headings', () => {
     const t = visibleText(readPage('/projects/arcus-saas'))
-    for (const s of ['Period', 'Role', 'Team', 'Stack', '01 Context', '02 Problem', '03 Approach', '04 Outcome', '05 Learnings', '← All projects']) expect(t).toContain(s)
+    for (const s of ['Period', 'Role', 'Stack', '01 Context', '02 Problem', '03 Approach', '04 Outcome', '05 Learnings', '← All projects']) expect(t).toContain(s)
+    expect(t).not.toMatch(/\bTeam\b|팀 구성/) // team size was dropped on 2026-12-18; Role carries "1인 개발" or "리드" when it matters
   })
   it('tells each core project in the user\'s own words', () => {
     const facts: Record<string, string[]> = {

@@ -9,7 +9,6 @@ search: false
 category: Server
 period: 20XX — 20XX
 role: 서버 개발 · 프론트엔드 구성
-team: "[팀 구성]"
 stack: [Arcus, AWS, Terraform, Next.js]
 summary: 사용자가 캐시 클러스터를 생성할 수 있는 웹서비스를 개발했습니다.
 links: []

@@ -8,7 +8,7 @@ const SHAPES: readonly ShapeKind[] = ['sphere', 'torus', 'wave', 'lattice']
 export interface Link { label: string; href: string }
 export interface ProjectMeta {
   slug: string; title: string; category: ProjectCategory; period: string
-  role: string; team: string; stack: string[]; summary: string; links: Link[]
+  role: string; stack: string[]; summary: string; links: Link[]
   order: number
   cover?: string     // card image under docs/public, e.g. /images/projects/<slug>/cover.jpg
   href: string      // case-study URL from the loader, or frontmatter `link` for `_` files
@@ -23,7 +23,7 @@ export interface HomeContent {
   work: { label: string; title: string; slugs: string[] }
 }
 
-const PROJECT_FIELDS = ['title', 'category', 'period', 'role', 'team', 'stack', 'summary', 'links', 'order'] as const
+const PROJECT_FIELDS = ['title', 'category', 'period', 'role', 'stack', 'summary', 'links', 'order'] as const
 
 /** Project files → sorted card list. Throws with the file and field so a bad file fails the build. */
 export function toProjects(raw: ContentData[]): ProjectMeta[] {
@@ -48,7 +48,7 @@ export function toProjects(raw: ContentData[]): ProjectMeta[] {
     list.push({
       slug: name.replace(/^_/, ''),
       title: fm.title, category: fm.category, period: String(fm.period),
-      role: fm.role, team: fm.team, stack: fm.stack, summary: fm.summary, links: fm.links,
+      role: fm.role, stack: fm.stack, summary: fm.summary, links: fm.links,
       order: Number(fm.order),
       ...(fm.cover ? { cover: fm.cover } : {}),
       href: external ? fm.link : url,

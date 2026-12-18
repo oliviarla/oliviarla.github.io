@@ -5,7 +5,7 @@
 
 ## 쓰는 법
 
-- `____` 칸을 채워 주세요.
+- `(작성)`, `(여기에 작성)`, `YYYY/MM`이 적힌 곳을 채워 주세요. 안 채운 선택 칸은 그대로 두면 됩니다.
 - `>`로 시작하는 줄은 도움말입니다. 지우지 않아도 됩니다. 옮길 때 제가 뺍니다.
 - 이미 글이 있는 칸은 지금 사이트에 들어간 문구입니다. 맞으면 그대로 두고, 아니면 고쳐 주세요.
 - **(필수)** 칸은 면접관이 보기 전에 꼭 있어야 합니다. 비어 있으면 사이트에 `20XX`나 `[ ]` 같은 임시 문구가 남습니다.
@@ -15,41 +15,39 @@
 
 파일을 아래 위치에 넣고 알려 주시면 제가 연결합니다.
 
-| 무엇 | 위치와 파일 이름 | 크기 |
-|---|---|---|
-| 프로필 사진 (About 왼쪽) | `docs/public/images/portrait.jpg` | 4:5 비율, 1200×1500px |
-| 프로젝트 카드 이미지 | `docs/public/images/projects/<slug>/cover.jpg` | 4:3 비율, 1600×1200px |
-| 케이스 스터디 본문 그림 | `docs/public/images/projects/<slug>/<이름>.png` | 가로 1400px 안팎 |
-| 이력서 PDF | `docs/public/resume.pdf` | — |
+
+| 무엇                | 위치와 파일 이름                                      | 크기                  |
+| ----------------- | ---------------------------------------------- | ------------------- |
+| 프로필 사진 (About 왼쪽) | `docs/public/images/portrait.jpg`              | 4:5 비율, 1200×1500px |
+| 프로젝트 카드 이미지       | `docs/public/images/projects/<slug>/cover.jpg` | 4:3 비율, 1600×1200px |
+| 케이스 스터디 본문 그림     | `docs/public/images/projects/<slug>/<이름>.png`  | 가로 1400px 안팎        |
+| 이력서 PDF           | `docs/public/resume.pdf`                       | —                   |
+
 
 - `<slug>`는 프로젝트마다 정해져 있습니다: `arcus-saas`, `spring-session-data-arcus`, `monitoring-system`, `footprint`.
 - 파일 이름에는 영문 소문자, 숫자, 하이픈(`-`)만 씁니다. 예: `architecture.png`, `before-after.png`.
 - 사진은 JPG나 WebP로 장당 300KB 안팎이면 좋습니다. 저장소의 `docs/public`이 이미 125MB입니다.
 - 카드 이미지는 첫 화면에서 4:3 전체가 보입니다. 프로젝트 목록에서는 16:10으로 보여서 위아래가 조금씩 잘리므로, 중요한 내용은 가운데에 두세요. 카드 이미지가 없으면 지금처럼 로마 숫자(I, II, III)가 보입니다.
 - 본문 그림은 넣고 싶은 섹션 안에 아래처럼 한 줄을 쓰면 그 자리에 들어갑니다. 대괄호 안은 그림 설명이고, 화면 읽기 도구가 읽어 줍니다.
-
   ```markdown
   ![모니터링 시스템 구성도](/images/projects/monitoring-system/architecture.png)
   ```
-
 - 이력서 PDF를 넣으면 Career 오른쪽 위에 "Download Résumé (PDF)" 링크가 생깁니다.
 
 ---
 
 ## 프로젝트 1. SaaS for Arcus Cache with AWS (`arcus-saas`)
 
-- 기간 (필수): ____/__ — ____/__
+- 기간 (필수): **2026/02** — Present
   > 진행 중이면 끝을 `Present`로 적어 주세요. 예: 2024/03 — Present
-- 팀 (필수): ____
-  > 예: 서버 2명 · 프론트엔드 1명 / 개인
 - 역할: 서버 개발 · 프론트엔드 구성
-  > 제가 소개 문장에서 뽑은 값입니다.
+  > 제가 소개 문장에서 뽑은 값입니다. 혼자 했거나 이끈 프로젝트라면 여기에 적어 주세요. 예: 1인 개발, 설계 · 구현 리드
 - 분류: Server
   > Server, Infra, Side 중 하나.
 - 스택: Arcus, AWS, Terraform, Next.js
   > 서버 쪽 언어·프레임워크(예: Java, Spring Boot)가 있으면 더해 주세요.
-- 링크 (선택): ____ : ____
-  > 이름 : 주소. 예: GitHub : https://github.com/... 공개된 저장소나 서비스가 없으면 비워 두세요.
+- 링크 (선택): (작성)
+  > "이름 : 주소" 꼴로. 예: GitHub : https://github.com/... 공개된 저장소나 서비스가 없으면 그대로 두세요.
 - 카드 한 줄 요약: 사용자가 캐시 클러스터를 생성할 수 있는 웹서비스를 개발했습니다.
 - 카드 이미지 (선택): `docs/public/images/projects/arcus-saas/cover.jpg`
 
@@ -63,7 +61,7 @@
 
 > 무엇이 어려웠나요? 예: 클러스터 하나를 만들 때 필요한 AWS 리소스와 프로세스가 많고, 중간에 실패하면 어떻게 되돌려야 했는지.
 
-____
+(여기에 작성)
 
 ### 03 Approach
 
@@ -77,26 +75,25 @@ Claude Code, Orca 기반으로 Next.js 기반 프론트엔드 구성을 함께 �
 
 > 결과와 변화. 숫자가 있으면 좋습니다. 예: 클러스터 생성에 걸리는 시간, 운영 중인 클러스터 수, 사용 고객 수.
 
-____
+(여기에 작성)
 
 ### 05 Learnings (필수)
 
 > 다시 한다면 다르게 할 점, 배운 점. 관련해서 Footprint에 정리한 문서가 있으면 그 주소도 적어 주세요.
 
-____
+(여기에 작성)
 
 ---
 
 ## 프로젝트 2. Spring Session Data Arcus (`spring-session-data-arcus`)
 
-- 기간 (필수): ____/__ — ____/__
-- 팀 (필수): ____
+- 기간 (필수): YYYY/MM — YYYY/MM
 - 역할: 개발
   > 예: 설계 · 개발, 메인테이너. 더 정확한 표현이 있으면 고쳐 주세요.
 - 분류: Server
 - 스택: Spring Session, Spring Boot, Arcus
   > 언어(예: Java)를 더할지 정해 주세요.
-- 링크 (선택): ____ : ____
+- 링크 (선택): (작성)
   > 오픈소스라면 GitHub 저장소나 Maven 주소.
 - 카드 한 줄 요약: Arcus를 세션 저장소로 사용하는 Spring Session 구현체를 개발했습니다.
 - 카드 이미지 (선택): `docs/public/images/projects/spring-session-data-arcus/cover.jpg`
@@ -111,7 +108,7 @@ Arcus를 세션 저장소로 사용하는 Spring Session 구현체를 개발했�
 
 > 무엇이 어려웠나요? 예: 세션에 인덱스를 걸면 세션 데이터와 인덱스 데이터가 어떤 상황에서 어긋나는지, 그때 어떤 문제가 생기는지.
 
-____
+(여기에 작성)
 
 ### 03 Approach
 
@@ -129,25 +126,24 @@ ____
 
 > 결과와 변화. 예: 어디에서 쓰이는지, 배포 형태(라이브러리 버전 등), 성능 수치.
 
-____
+(여기에 작성)
 
 ### 05 Learnings (필수)
 
 > 다시 한다면 다르게 할 점, 배운 점, 관련 Footprint 문서 주소.
 
-____
+(여기에 작성)
 
 ---
 
 ## 프로젝트 3. Monitoring System (`monitoring-system`)
 
-- 기간 (필수): ____/__ — ____/__
-- 팀 (필수): ____
+- 기간 (필수): YYYY/MM — YYYY/MM
 - 역할: 설계 · 구현
 - 분류: Infra
 - 스택: VictoriaMetrics, Promxy, vmalert, Alertmanager, Grafana
   > Custom Exporter를 만든 언어(예: Go, Java)가 있으면 더해 주세요.
-- 링크 (선택): ____ : ____
+- 링크 (선택): (작성)
 - 카드 한 줄 요약: Arcus를 운영 중인 네이버, 라인플러스의 대규모 데이터도 안정적으로 수집하는 모니터링 시스템을 설계하고 구현했습니다.
 - 카드 이미지 (선택): `docs/public/images/projects/monitoring-system/cover.jpg`
 
@@ -161,7 +157,7 @@ Arcus를 운영 중인 네이버, 라인플러스의 대규모 데이터를 수�
 
 > 무엇이 어려웠나요? 예: 기존 Prometheus 구성에서 디스크 사용량, 장기 보관, 다운샘플링이 왜 문제였는지.
 
-____
+(여기에 작성)
 
 ### 03 Approach
 
@@ -188,13 +184,13 @@ ____
 
 > 다시 한다면 다르게 할 점, 배운 점, 관련 Footprint 문서 주소.
 
-____
+(여기에 작성)
 
 ---
 
 ## 사이드 프로젝트. Footprint — 기술 문서 공간
 
-- 기간 (필수): ____/__ — Present
+- 기간 (필수): YYYY/MM — Present
   > 이 저장소의 첫 커밋은 2026/09/12인데 "initial migration"이라 그 전부터 운영했을 수 있습니다. 처음 시작한 때를 적어 주세요.
 - 역할: 기획 · 개발 · 운영
 - 스택: VitePress, Vue, GitHub Actions
@@ -219,7 +215,7 @@ ____
 
 - 학부: 컴퓨터공학부
 - 설명: 학점 3.75 / 4.5
-- 더 적을 것 (선택): ____
+- 더 적을 것 (선택): (작성)
   > 예: 졸업 프로젝트, 수상, 동아리. 비우면 학점만 보입니다.
 
 ---

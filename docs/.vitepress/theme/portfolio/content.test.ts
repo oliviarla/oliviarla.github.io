@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import { filterProjects, normalizeHome, pickProjects, toProjects, toRoman } from './content'
 
 const raw = (url: string, fm: Record<string, unknown>) => ({ url, frontmatter: fm } as any)
-const base = { title: 'T', category: 'Server', period: 'P', role: 'R', team: 'Tm', stack: ['Java'], summary: 'S', links: [], order: 1 }
+const base = { title: 'T', category: 'Server', period: 'P', role: 'R', stack: ['Java'], summary: 'S', links: [], order: 1 } // no team: dropped 2026-12-18
 
 it('builds a sorted list, skips the index and maps _ files to their link', () => {
   const list = toProjects([

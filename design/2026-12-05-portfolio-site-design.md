@@ -117,14 +117,15 @@
 - 컴포넌트에는 문구를 넣지 않는다. 사용자가 마크다운만 고쳐서 내용을 바꿀 수 있게 한다.
 - **첫 화면 문구:** `docs/index.md`의 앞부분 설정(YAML)에 둔다. 대상은 히어로, Manifesto, About, Interests, Career, Selected Work에 올릴 프로젝트다.
 - **프로젝트:** 파일 하나가 프로젝트 하나다.
-  - 앞부분 설정에 분류(Server, Infra, Side), 기간, 역할, 팀, 스택, 링크, 한 줄 요약을 둔다.
+  - 앞부분 설정에 분류(Server, Infra, Side), 기간, 역할, 스택, 링크, 한 줄 요약을 둔다.
+  - 팀 인원은 두지 않는다(2026-12-18 사용자 결정). 혼자 했거나 이끈 프로젝트는 역할에 "1인 개발", "리드"처럼 적는다.
   - 본문은 `## 01 Context`, `## 02 Problem`, `## 03 Approach`, `## 04 Outcome`, `## 05 Learnings`로 쓴다.
 - **프로젝트 (2026-12-17 사용자 제공):** 핵심 프로젝트 3개와 Footprint다. 사이드 프로젝트는 사용자가 나중에 더한다.
   - SaaS for Arcus Cache with AWS (`arcus-saas`, Server)
   - Spring Session Data Arcus (`spring-session-data-arcus`, Server)
   - Monitoring System (`monitoring-system`, Infra)
   - Footprint 기술 문서 공간 (`_footprint`, Side)
-  - 본문은 사용자가 준 문장을 01–05에 나눠 담았다. 받지 못한 내용(기간, 팀, 02 Problem, 05 Learnings 등)은 `[ ]` 임시 문구로 남긴다.
+  - 본문은 사용자가 준 문장을 01–05에 나눠 담았다. 받지 못한 내용(기간, 02 Problem, 05 Learnings 등)은 `[ ]` 임시 문구로 남긴다.
   - 히어로 라벨과 푸터에는 연도를 쓰지 않는다(2026-12-16). 연도는 Career의 기간에만 나온다.
   - 사용자가 채울 빈칸과 이미지 위치는 `design/portfolio-content.md`에 모았다.
 - **프로젝트 카드 이미지:** 앞부분 설정 `cover`에 `/images/projects/<slug>/cover.jpg` 같은 경로를 넣으면 카드의 로마 숫자 대신 그 이미지가 보인다.
@@ -261,7 +262,7 @@
 ### 7.4 케이스 스터디 `/projects/<slug>`
 
 - 제목이 글자별로 올라온다.
-- 정보 목록: Period, Role, Team, Stack, Links.
+- 정보 목록: Period, Role, Stack, Links.
 - 본문은 01 Context부터 05 Learnings까지다. 프로토타입의 케이스 스터디 영역처럼 보이게 꾸민다.
 - 하단에 목록과 홈으로 돌아가는 링크가 있다.
 

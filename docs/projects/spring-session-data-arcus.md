@@ -9,7 +9,6 @@ search: false
 category: Server
 period: 20XX — 20XX
 role: 개발
-team: "[팀 구성]"
 stack: [Spring Session, Spring Boot, Arcus]
 summary: Arcus를 세션 저장소로 사용하는 Spring Session 구현체를 개발했습니다.
 links: []

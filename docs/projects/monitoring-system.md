@@ -9,7 +9,6 @@ search: false
 category: Infra
 period: 20XX — 20XX
 role: 설계 · 구현
-team: "[팀 구성]"
 stack: [VictoriaMetrics, Promxy, vmalert, Alertmanager, Grafana]
 summary: Arcus를 운영 중인 네이버, 라인플러스의 대규모 데이터도 안정적으로 수집하는 모니터링 시스템을 설계하고 구현했습니다.
 links: []
