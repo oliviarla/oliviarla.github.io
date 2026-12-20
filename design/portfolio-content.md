@@ -18,7 +18,6 @@
 
 | 무엇                | 위치와 파일 이름                                      | 크기                  |
 | ----------------- | ---------------------------------------------- | ------------------- |
-| 프로필 사진 (About 왼쪽) | `docs/public/images/portrait.jpg`              | 4:5 비율, 1200×1500px |
 | 프로젝트 카드 이미지       | `docs/public/images/projects/<slug>/cover.jpg` | 4:3 비율, 1600×1200px |
 | 케이스 스터디 본문 그림     | `docs/public/images/projects/<slug>/<이름>.png`  | 가로 1400px 안팎        |
 | 이력서 PDF           | `docs/public/resume.pdf`                       | —                   |
@@ -227,7 +226,6 @@ Arcus를 세션 저장소로 사용할 수 있는 Spring Session 라이브러리
 - 주 스택 (필수): Java · Kotlin · Go · Spring
 - 그 밖에 (필수):   Kubernetes · AWS · Kafka
 - 사는 곳: Korea
-- 프로필 사진 (선택): `docs/public/images/portrait.jpg`
 
 ---
 

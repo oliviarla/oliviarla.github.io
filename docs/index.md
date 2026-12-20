@@ -31,8 +31,6 @@ about:
     - { label: GitHub, href: "https://github.com/oliviarla" }
     - { label: LinkedIn, href: "https://www.linkedin.com/in/imoliviarla/" }
     - { label: Email, href: "mailto:imoliviarla@gmail.com" }
-  # portrait: /images/portrait.jpg   # 4:5 image; leave unset to show the placeholder box
-  portraitAlt: 김민경 사진
 
 interests:
   label: "( 03 ) Interests"

@@ -134,6 +134,22 @@ describe('home page', () => {
       expect(t()).toContain(s)
     for (const s of ['트래픽이 몰리는 서비스', '변경에 강한 설계', 'Kafka · Kubernetes · AWS']) expect(t()).not.toContain(s)
   })
+  it('lays out About without a photo: text and links beside the title, the four facts in one row below', () => {
+    // The photo area was dropped on 2026-12-20 at the user's request.
+    const about = h().match(/<section id="about"[\s\S]*?<\/section>/)![0]
+    expect(about).not.toContain('portrait')
+    expect(about).not.toMatch(/<img\b/)
+    const at = (cls: string) => about.search(new RegExp(`class="[^"]*\\b${cls}\\b`))
+    for (const c of ['pf-about__head', 'pf-about__text', 'pf-about__links', 'pf-about__facts']) expect(at(c), c).toBeGreaterThan(-1)
+    expect(at('pf-about__head')).toBeLessThan(at('pf-about__text'))
+    expect(at('pf-about__text')).toBeLessThan(at('pf-about__links'))
+    expect(at('pf-about__links')).toBeLessThan(at('pf-about__facts'))
+    expect(about.match(/<dt\b/g)).toHaveLength(4)
+    const facts = builtCss().match(/\.pf-about__facts\[data-v-\w+\]\{([^}]*)\}/)?.[1] ?? ''
+    expect(facts).toMatch(/grid-column:1\s*\/\s*-1/) // spans both columns
+    expect(facts).toContain('grid-template-columns:repeat(4,minmax(0,1fr))')
+    expect(readFileSync('docs/index.md', 'utf8')).not.toContain('portrait')
+  })
   it('keeps year labels out of the hero and footer, and shows only the new name on portfolio pages', () => {
     // Year labels ("Portfolio — 2026", "© 2026") were dropped on 2026-12-16. Career and project periods are dates, not labels.
     const pages = ['/', '/projects/', ...walk(join(DIST, 'projects'), '.html').map((f) => '/' + relative(DIST, f).replace(/\.html$/, '').replace(/index$/, ''))]

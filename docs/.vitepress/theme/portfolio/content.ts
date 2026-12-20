@@ -18,7 +18,7 @@ export interface ProjectMeta {
 export interface HomeContent {
   hero: { eyebrow: string; kicker: string; title: string; lead: string }
   manifesto: { label: string; text: string }
-  about: { label: string; title: string; paragraphs: string[]; facts: { label: string; value: string }[]; links: Link[]; portrait?: string; portraitAlt: string }
+  about: { label: string; title: string; paragraphs: string[]; facts: { label: string; value: string }[]; links: Link[] }
   interests: { label: string; title: string; intro: string; items: { name: string; desc: string; shape: ShapeKind }[] }
   career: { label: string; title: string; rows: { period: string; org: string; role: string; desc: string | string[]; stack?: string; links?: Link[] }[]; resumeUrl?: string }
   work: { label: string; title: string; slugs: string[] }
@@ -77,7 +77,7 @@ export function normalizeHome(fm: Record<string, unknown>): HomeContent {
     ;(at(path) as unknown[]).forEach((_, i) => keys.forEach((k) => need(`${path}.${i}.${k}`)))
   }
   for (const p of ['hero.eyebrow', 'hero.kicker', 'hero.title', 'hero.lead', 'manifesto.label', 'manifesto.text',
-    'about.label', 'about.title', 'about.portraitAlt', 'interests.label', 'interests.title', 'interests.intro',
+    'about.label', 'about.title', 'interests.label', 'interests.title', 'interests.intro',
     'career.label', 'career.title', 'work.label', 'work.title']) need(p)
   need('about.paragraphs', 'list')
   each('about.facts', ['label', 'value'])

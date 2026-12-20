@@ -50,7 +50,7 @@ it('lets a career row leave out the stack (a school row has none)', () => {
   const fm = {
     hero: { eyebrow: 'e', kicker: 'k', title: 't', lead: 'l' },
     manifesto: { label: 'l', text: 't' },
-    about: { label: 'l', title: 't', paragraphs: ['p'], facts: [{ label: 'l', value: 'v' }], links: [{ label: 'l', href: '/' }], portraitAlt: 'a' },
+    about: { label: 'l', title: 't', paragraphs: ['p'], facts: [{ label: 'l', value: 'v' }], links: [{ label: 'l', href: '/' }] },
     interests: { label: 'l', title: 't', intro: 'i', items: [{ name: 'n', desc: 'd', shape: 'sphere' }] },
     career: { label: 'l', title: 't', rows: [{ period: 'p', org: 'o', role: 'r', desc: 'd' }] },
     work: { label: 'l', title: 't', slugs: [] },
@@ -73,11 +73,22 @@ it('passes an optional screenshot (src and alt) through and rejects an incomplet
   expect(() => toProjects([raw('/projects/x.html', { ...base, screenshot: { src: '/a.png' } })])).toThrow(/projects\/x\.html.*screenshot/)
   expect(() => toProjects([raw('/projects/x.html', { ...base, screenshot: { src: 'a.png', alt: 'a' } })])).toThrow(/projects\/x\.html.*screenshot/)
 })
+it('needs no photo for About (the photo area was dropped on 2026-12-20)', () => {
+  const fm = {
+    hero: { eyebrow: 'e', kicker: 'k', title: 't', lead: 'l' },
+    manifesto: { label: 'l', text: 't' },
+    about: { label: 'l', title: 't', paragraphs: ['p'], facts: [{ label: 'l', value: 'v' }], links: [{ label: 'l', href: '/' }] },
+    interests: { label: 'l', title: 't', intro: 'i', items: [{ name: 'n', desc: 'd', shape: 'sphere' }] },
+    career: { label: 'l', title: 't', rows: [{ period: 'p', org: 'o', role: 'r', desc: 'd' }] },
+    work: { label: 'l', title: 't', slugs: [] },
+  }
+  expect(normalizeHome(fm).about).not.toHaveProperty('portraitAlt')
+})
 it('lets a career row hold several paragraphs and links', () => {
   const fm = {
     hero: { eyebrow: 'e', kicker: 'k', title: 't', lead: 'l' },
     manifesto: { label: 'l', text: 't' },
-    about: { label: 'l', title: 't', paragraphs: ['p'], facts: [{ label: 'l', value: 'v' }], links: [{ label: 'l', href: '/' }], portraitAlt: 'a' },
+    about: { label: 'l', title: 't', paragraphs: ['p'], facts: [{ label: 'l', value: 'v' }], links: [{ label: 'l', href: '/' }] },
     interests: { label: 'l', title: 't', intro: 'i', items: [{ name: 'n', desc: 'd', shape: 'sphere' }] },
     career: { label: 'l', title: 't', rows: [{ period: 'p', org: 'o', role: 'r', desc: ['d1', 'd2'], links: [{ label: 'GitHub', href: 'https://x' }] }] },
     work: { label: 'l', title: 't', slugs: [] },
