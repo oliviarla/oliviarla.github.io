@@ -54,6 +54,34 @@ function h1Text(html: string): string {
   return html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)![1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
 }
 
+type Heading = { level: number; title: string; text: string }
+
+/** A case-study body as its h2–h4 headings in page order, each with the text up to the next heading. */
+function caseOutline(html: string): Heading[] {
+  const start = html.indexOf('class="pf-case')
+  const body = html.slice(start, html.indexOf('pf-cs__back', start))
+  const heads = [...body.matchAll(/<h([234])\b[^>]*>([\s\S]*?)<\/h\1>/g)]
+  return heads.map((m, i) => ({
+    level: Number(m[1]),
+    title: visibleText(m[2]).replace(/\u200b/g, '').trim(), // the hidden header anchor holds a zero-width space
+    text: visibleText(body.slice(m.index! + m[0].length, heads[i + 1]?.index ?? body.length)),
+  }))
+}
+
+/** The challenges of a case study: each h3 under "Challenges", its h4 labels and all of its text. */
+function challenges(outline: Heading[]) {
+  const from = outline.findIndex((h) => h.level === 2 && h.title === 'Challenges')
+  const out: { title: string; labels: string[]; text: string }[] = []
+  for (const h of outline.slice(from + 1)) {
+    if (h.level === 2) break
+    if (h.level === 3) out.push({ title: h.title, labels: [], text: h.text })
+    else if (out.length) { out.at(-1)!.labels.push(h.title); out.at(-1)!.text += ` ${h.text}` }
+  }
+  return out
+}
+
+const CASE_STUDIES = ['arcus-saas', 'spring-session-data-arcus', 'monitoring-system']
+
 describe('docs home moved to /docs/', () => {
   it('serves the old docs home at /docs/', () => {
     const t = visibleText(readPage('/docs/'))
@@ -181,7 +209,7 @@ describe('home page', () => {
     const sentence = '보이지 않는 곳에서 오래 버티는 시스템부터 고객이 직접 쓰는 제품까지 만듭니다.'
     expect(h().split(sentence).length - 1).toBe(1)
     expect(h()).not.toMatch(/style="[^"]*opacity:\s*0\.16/)
-    expect(h()).not.toMatch(/translateY\(112%\)/)
+    expect(h()).not.toMatch(/translateY\(\d+%\)/)
   })
   it('links contacts, projects and docs correctly', () => {
     expect(linkTo(h(), 'https://github.com/oliviarla', 'GitHub')).toBe(true)
@@ -266,13 +294,57 @@ describe('projects', () => {
   it('lets route changes jump to the top instead of animating the scroll', () => {
     expect(builtCss()).not.toMatch(/html:has\(\.pf\)\{[^}]*scroll-behavior:smooth/)
   })
-  it('renders a case study with meta and the five headings', () => {
+  it('renders a case study with meta, links back and no team size', () => {
     const t = visibleText(readPage('/projects/arcus-saas'))
-    for (const s of ['Period', 'Role', 'Stack', '01 Context', '02 Problem', '03 Approach', '04 Outcome', '05 Learnings', '← All projects']) expect(t).toContain(s)
+    for (const s of ['Period', 'Role', 'Stack', '← All projects']) expect(t).toContain(s)
     expect(t).not.toMatch(/\bTeam\b|팀 구성/) // team size was dropped on 2026-12-18; Role carries "1인 개발" or "리드" when it matters
   })
+  it('tells every case study as Context, Challenges, Outcome and Learnings', () => {
+    // A project holds several problems, each with its own approach (user, 2026-12-20), so one
+    // Problem section and one Approach section could not show which answer went with which problem.
+    for (const slug of CASE_STUDIES) {
+      const o = caseOutline(readPage(`/projects/${slug}`))
+      expect(o.filter((h) => h.level === 2).map((h) => h.title), slug).toEqual(['Context', 'Challenges', 'Outcome', 'Learnings'])
+      const cs = challenges(o)
+      expect(cs.length, slug).toBeGreaterThan(0)
+      for (const c of cs) expect(['Problem,Approach', 'Problem,Approach,Result'], `${slug}: ${c.title}`).toContain(c.labels.join(','))
+      // Headings below Challenges belong to it: no h3 or h4 anywhere else.
+      const from = o.findIndex((h) => h.title === 'Challenges'), to = o.findIndex((h) => h.title === 'Outcome')
+      expect(o.filter((h, i) => h.level > 2 && (i < from || i > to)), slug).toEqual([])
+    }
+  })
+  it('puts each approach under the problem it answers', () => {
+    // [a line of the problem, lines of the approach that answers it]
+    const pairs: Record<string, string[][]> = {
+      'arcus-saas': [
+        ['스스로 복구되는 구조가 필요했습니다', 'Systemd(enable)로 띄워', '리전 단위로 EC2 인스턴스 목록을 짧은 주기로 조회해'],
+        ['사람 손을 거치지 않고', 'OpenTofu로 AWS 리소스와 캐시 프로세스 배치를 코드로 관리해', '작업 큐와 스레드를 직접 구현했습니다'],
+      ],
+      'spring-session-data-arcus': [
+        ['세션 데이터와 인덱스 데이터 중 하나만 지워지면 둘이 어긋납니다', '인덱스를 조회하면서 실제로 없는 세션은 인덱스에서 지웁니다', 'stale data가 남지 않게 했습니다'],
+        ['저장소만 Arcus로 바꿀 수 있어야 했습니다', 'Spring Boot AutoConfiguration으로 설정을 자동화했습니다'],
+      ],
+      'monitoring-system': [
+        ['Prometheus 단일 서버', '저장소를 Prometheus에서 VictoriaMetrics로 옮겼습니다', '디스크 사용량을 기존 대비 70% 줄였습니다', 'timeout 오류를 해결했습니다'],
+      ],
+    }
+    for (const [slug, list] of Object.entries(pairs)) {
+      const cs = challenges(caseOutline(readPage(`/projects/${slug}`)))
+      for (const [problem, ...rest] of list) {
+        const c = cs.filter((x) => x.text.includes(problem))
+        expect(c, `${slug}: ${problem}`).toHaveLength(1)
+        for (const s of rest) expect(c[0].text, `${slug}: ${problem}`).toContain(s)
+      }
+    }
+  })
+  it('numbers the challenges and sets Problem, Approach and Result as mono labels', () => {
+    const css = builtCss()
+    expect(css).toMatch(/\.pf-case\[data-v-\w+\][^{]*h3:{1,2}before\{[^}]*content:counter\(pf-challenge,\s*decimal-leading-zero\)/)
+    expect(css).toMatch(/\.pf-case\[data-v-\w+\][^{]*h3\{[^}]*counter-increment:pf-challenge/)
+    expect(css.match(/\.pf-case\[data-v-\w+\][^{,]*h4\{([^}]*)\}/)?.[1]).toContain('font-family:var(--pf-mono)')
+  })
   it('tells each core project in the user\'s own words', () => {
-    // Polished for interviewers on 2026-12-20: problem and approach separated, results as a list.
+    // Polished for interviewers on 2026-12-20, then regrouped into challenges the same day.
     const facts: Record<string, string[]> = {
       'arcus-saas': ['Web Service · 2026/02 — Present', '설계 · 구현 리드', 'Spring Boot · Kotlin · OpenTofu · Next.js · AWS Lambda',
         '사용자가 웹에서 직접 Arcus 캐시 클러스터를 만들고 관리하는 SaaS입니다', '필요한 만큼 작게 시작해 자유롭게 쓸 수 있습니다',
@@ -284,8 +356,8 @@ describe('projects', () => {
         '세션 데이터와 인덱스 데이터 중 하나만 지워지면 둘이 어긋납니다', '어노테이션으로 세션 저장소를 켜고, Spring Boot AutoConfiguration으로 설정을 자동화했습니다',
         '인덱스를 조회하면서 실제로 없는 세션은 인덱스에서 지웁니다', 'stale data가 남지 않게 했습니다'],
       'monitoring-system': ['Infra · 2022/07 — Present', '기능 설계 · 구현',
-        '그만큼 디스크 사용량이 빠르게 늘어나 장기 데이터를 보관하기 어려웠습니다', '저장소를 Prometheus에서 VictoriaMetrics로 옮기고',
-        '여러 VictoriaMetrics를 하나처럼 조회합니다', '샘플당 저장 용량을 줄이고',
+        '디스크 사용량이 빠르게 늘어나 장기 데이터를 보관하기 어려웠고', '저장소를 Prometheus에서 VictoriaMetrics로 옮겼습니다',
+        '여러 VictoriaMetrics를 하나처럼 조회합니다', '샘플당 저장 용량도 줄였습니다',
         '네이버, 라인플러스 규모의 데이터도 문제없이 수집되는 것을 직접 운영하며 확인했습니다', '디스크 사용량을 기존 대비 70% 줄였습니다',
         'timeout 오류를 해결했습니다', '여러 시계열 DB를 직접 비교해 지금 구조와 요구에 맞는 것을 고르는 과정이 중요하다는 것을 배웠습니다'],
     }
@@ -352,7 +424,7 @@ describe('projects', () => {
     for (const f of chunks) {
       const js = readFileSync(join(DIST, 'assets/chunks', f), 'utf8')
       expect(js).not.toContain('Lazy-Consistent')
-      expect(js).not.toContain('01 Context')
+      expect(js).not.toContain('인스턴스 교체 감지')
     }
   })
 })
@@ -398,18 +470,31 @@ describe('monochrome palette after polar.sh (2026-12-20)', () => {
     // In Geist "Server Engineer" is about 6.9em wide and "Engineer" 4.6em; at 1200px one line ran into the trail.
     expect(builtCss().match(/\.pf-hero__title\[data-v-\w+\]\{([^}]*)\}/)?.[1]).toContain('max-width:5.6em')
   })
-  it('sets the hero title in Bodoni Moda italic and everything else in Geist, with Geist Mono for labels', () => {
-    // The user asked to keep the magazine-like title face of the first design (2026-12-20).
+  it('sets the hero, section and page titles in Bodoni Moda italic and everything else in Geist, with Geist Mono for labels', () => {
+    // The user kept the magazine-like hero face of the first design, then asked for it on section titles too (2026-12-20).
+    // Names of things (cards, challenges, career) stay in Geist / Wanted Sans.
     const css = builtCss()
     expect(css).toMatch(/--pf-sans:\s*"?Geist"?,/)
     expect(css).toMatch(/--pf-mono:\s*"?Geist Mono"?,/)
     expect(css).toMatch(/--pf-serif:\s*"?Bodoni Moda"?,/)
-    const title = css.match(/\.pf-hero__title\[data-v-\w+\]\{([^}]*)\}/)?.[1] ?? ''
-    expect(title).toContain('font-family:var(--pf-serif)')
-    expect(title).toContain('font-style:italic')
-    expect(css.match(/var\(--pf-serif\)/g)).toHaveLength(1) // the hero title only
+    const serif = [...css.matchAll(/([^{}]+)\{([^}]*var\(--pf-serif\)[^}]*)\}/g)]
+    expect(serif.map((m) => m[1].replace(/\[data-v-\w+\]/g, '').trim()).sort()).toEqual(
+      ['.pf-case h2', '.pf-cs__title', '.pf-hero__title', '.pf-pl__title', '.pf-sh__title'])
+    for (const m of serif) expect(m[2], m[1]).toContain('font-style:italic')
     const label = css.match(/\.pf \.pf-label\{([^}]*)\}/)?.[1] ?? ''
     expect(label).toContain('var(--pf-mono)')
     expect(label).not.toContain('uppercase')
+  })
+  it('keeps Hangul out of the italic titles, which have no Korean italic to draw it with', () => {
+    const titles = (html: string, cls: string) =>
+      [...html.matchAll(new RegExp(`<(h[1-3])\\b[^>]*class="[^"]*${cls}[^"]*"[^>]*>([\\s\\S]*?)</\\1>`, 'g'))].map((m) => visibleText(m[2]))
+    const found = [
+      ...titles(readPage('/'), 'pf-hero__title'), ...titles(readPage('/'), 'pf-sh__title'),
+      ...titles(readPage('/projects/'), 'pf-pl__title'),
+      ...CASE_STUDIES.flatMap((s) => [...titles(readPage(`/projects/${s}`), 'pf-cs__title'),
+        ...caseOutline(readPage(`/projects/${s}`)).filter((h) => h.level === 2).map((h) => h.title)]),
+    ]
+    expect(found.length).toBeGreaterThanOrEqual(5 + 1 + 3 * 5)
+    expect(found.filter((t) => /[가-힣]/.test(t))).toEqual([])
   })
 })

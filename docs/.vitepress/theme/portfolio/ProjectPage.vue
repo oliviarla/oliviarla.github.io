@@ -53,7 +53,7 @@ const meta = computed(() => {
 .pf-cs__in { padding-top: 140px; padding-bottom: 140px; display: flex; flex-direction: column; gap: 64px }
 .pf-cs__head { display: flex; flex-direction: column; gap: 24px }
 .pf-cs__head .pf-label { margin: 0 }
-.pf-cs__title { margin: 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 1.05; letter-spacing: -0.04em }
+.pf-cs__title { margin: 0; font-family: var(--pf-serif); font-style: italic; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 1.05; letter-spacing: -0.02em }
 /* After polar.sh: the screen rises out of a framed near-black panel and sits on its bottom edge, shown whole. */
 .pf-cs__shot {
   margin: 0;
@@ -70,8 +70,8 @@ const meta = computed(() => {
 .pf-cs__meta div { padding: 18px 0; border-bottom: 1px solid var(--pf-line) }
 .pf-cs__meta dt { font-family: var(--pf-mono); font-size: 13px; color: var(--pf-muted) }
 .pf-cs__meta dd { margin: 6px 0 0; font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 16px }
-/* Markdown body: each "## 0N Heading" sits in the left column, its text in the right. */
-.pf-case { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-top: 1px solid var(--pf-line-strong) }
+/* Markdown body: each "## Heading" (Context, Challenges, Outcome, Learnings) sits in the left column, its text in the right. */
+.pf-case { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-top: 1px solid var(--pf-line-strong); counter-reset: pf-challenge }
 /* <Content> wraps the markdown in its own <div>; let its children join this grid. */
 .pf-case :deep(> div) { display: contents }
 .pf-case :deep(h2) {
@@ -79,15 +79,50 @@ const meta = computed(() => {
   margin: 0;
   padding: 30px 40px 30px 0;
   border-top: 1px solid var(--pf-line);
-  font-family: var(--pf-sans);
+  font-family: var(--pf-serif);
+  font-style: italic;
   font-weight: 400;
-  font-size: 22px;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 .pf-case :deep(h2:first-child), .pf-case :deep(h2:first-child + *) { border-top: 0 }
 .pf-case :deep(> div > :not(h2)) { grid-column: 2; margin: 0; padding-bottom: 16px; font-size: 17px; line-height: 1.8; color: var(--pf-body) }
 .pf-case :deep(h2 + *) { padding-top: 32px; border-top: 1px solid var(--pf-line) }
+/* Challenges: a project has several problems, each with its own answer (user, 2026-12-20). Each "### title"
+   is one problem, numbered 01, 02…, with "#### Problem", "#### Approach" and an optional "#### Result" under it. */
+.pf-case :deep(> div > h3) {
+  counter-increment: pf-challenge;
+  margin: 0;
+  padding: 40px 0 0;
+  border-top: 1px solid var(--pf-line);
+  font-family: var(--pf-sans);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--pf-ink);
+}
+.pf-case :deep(> div > h2 + h3) { padding-top: 32px }
+.pf-case :deep(> div > h3)::before {
+  content: counter(pf-challenge, decimal-leading-zero);
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--pf-mono);
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--pf-muted);
+}
+.pf-case :deep(> div > h4) {
+  margin: 0;
+  padding: 22px 0 6px;
+  font-family: var(--pf-mono);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--pf-muted);
+}
 .pf-case :deep(.header-anchor) { display: none }
 /* Ordinary markdown inside a section: lists, links, code, images, tables, quotes. */
 .pf-case :deep(ul), .pf-case :deep(ol) { padding-left: 1.25em }
@@ -123,6 +158,7 @@ const meta = computed(() => {
   .pf-case :deep(> div > :not(h2)) { grid-column: 1 }
   .pf-case :deep(h2) { padding-bottom: 8px }
   .pf-case :deep(h2 + *) { padding-top: 0; border-top: 0 }
+  .pf-case :deep(> div > h2 + h3) { padding-top: 8px; border-top: 0 }
 }
 @media (max-width: 640px) { .pf-cs__in { padding-top: 96px; padding-bottom: 96px } }
 </style>

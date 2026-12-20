@@ -17,24 +17,37 @@ order: 2
 cover: /images/projects/spring-session-data-arcus/cover.jpg # 1600×1200, made from design/covers/spring-session-data-arcus.html
 ---
 
-## 01 Context
+## Context
 
 Arcus를 Spring Session의 세션 저장소로 쓸 수 있게 해 주는 라이브러리를 설계하고 개발했습니다. 인증 시스템의 세션을 Arcus 캐시 클러스터에 쉽게 저장할 수 있습니다.
 
-## 02 Problem
+## Challenges
+
+### 캐시가 지운 데이터 때문에 어긋나는 세션 인덱스
+
+#### Problem
 
 인메모리 캐시는 공간이 부족하면 오래되었거나 자주 쓰이지 않는 데이터를 자동으로 지웁니다. 이때 세션 데이터와 인덱스 데이터 중 하나만 지워지면 둘이 어긋납니다. 인덱스에는 있는데 실제로는 없는 세션이 보이거나, 반대로 실제로 있는 세션이 인덱스에서 빠질 수 있었습니다.
 
-## 03 Approach
+#### Approach
 
-- **쉬운 도입:** 어노테이션으로 세션 저장소를 켜고, Spring Boot AutoConfiguration으로 설정을 자동화했습니다.
 - **Lazy-Consistent 인덱스:** 불일치를 완전히 막을 수는 없어서, 조회할 때 바로잡는 방식을 택했습니다. 인덱스를 조회하면서 실제로 없는 세션은 인덱스에서 지웁니다.
 - **오래된 데이터 정리:** 세션이 추가되거나 삭제될 때마다 인덱스 데이터의 만료 시간을 갱신해, stale data가 남지 않게 했습니다.
 
-## 04 Outcome
+### 설정 몇 줄로 끝나는 도입
+
+#### Problem
+
+Spring Session을 쓰던 서비스가 코드를 거의 고치지 않고 저장소만 Arcus로 바꿀 수 있어야 했습니다.
+
+#### Approach
+
+어노테이션으로 세션 저장소를 켜고, Spring Boot AutoConfiguration으로 설정을 자동화했습니다.
+
+## Outcome
 
 [결과와 변화. 예: 사용처, 배포 형태, 측정한 수치.]
 
-## 05 Learnings
+## Learnings
 
 [다시 한다면 다르게 할 점, 그리고 관련해서 정리한 문서 링크.]

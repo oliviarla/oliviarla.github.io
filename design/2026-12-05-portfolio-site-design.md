@@ -61,7 +61,7 @@
   - GitHub: oliviarla
   - LinkedIn: imoliviarla
   - Email: imoliviarla@gmail.com
-- **폰트:** 영문은 Google Fonts의 Geist와 Geist Mono(OFL), 히어로 제목만 Bodoni Moda 기울임꼴(OFL), 한글은 Wanted Sans(OFL, jsDelivr의 `wanted-sans` npm 패키지)다. polar.sh가 쓰는 PP Neue Montreal은 유료라서 비슷한 Geist로 대신한다.
+- **폰트:** 영문은 Google Fonts의 Geist와 Geist Mono(OFL), 히어로·섹션·페이지 제목은 Bodoni Moda 기울임꼴(OFL), 한글은 Wanted Sans(OFL, jsDelivr의 `wanted-sans` npm 패키지)다. polar.sh가 쓰는 PP Neue Montreal은 유료라서 비슷한 Geist로 대신한다.
 - **화면 검증 도구:** Playwright는 프로젝트 의존성에 넣지 않고 작업용 임시 폴더에만 설치한다(사용자 허락 받음).
 
 ## 4. 접근 방식
@@ -120,13 +120,14 @@
 - **프로젝트:** 파일 하나가 프로젝트 하나다.
   - 앞부분 설정에 분류(Server, Web Service, Infra, Side), 기간, 역할, 스택, 링크, 한 줄 요약을 둔다.
   - 팀 인원은 두지 않는다(2026-12-18 사용자 결정). 혼자 했거나 이끈 프로젝트는 역할에 "1인 개발", "리드"처럼 적는다.
-  - 본문은 `## 01 Context`, `## 02 Problem`, `## 03 Approach`, `## 04 Outcome`, `## 05 Learnings`로 쓴다.
+  - 본문은 `## Context`, `## Challenges`, `## Outcome`, `## Learnings`로 쓴다(2026-12-20부터. 그 전에는 01 Context–05 Learnings였다).
+  - `## Challenges` 아래에는 과제마다 `### 과제 제목`을 두고, 그 아래에 `#### Problem`, `#### Approach`, 그 과제만의 결과가 있으면 `#### Result`를 둔다. 과제는 몇 개든 된다. 사이트가 과제에 01, 02 번호를 붙인다.
 - **프로젝트 (2026-12-17 사용자 제공):** 핵심 프로젝트 3개와 Footprint다. 사이드 프로젝트는 사용자가 나중에 더한다.
   - SaaS for Arcus Cache with AWS (`arcus-saas`, Web Service)
   - Spring Session Data Arcus (`spring-session-data-arcus`, Server)
   - Monitoring System (`monitoring-system`, Infra)
   - Footprint 기술 문서 공간 (`_footprint`, Side)
-  - 본문은 사용자가 준 문장을 01–05에 나눠 담았다. 받지 못한 내용(기간, 02 Problem, 05 Learnings 등)은 `[ ]` 임시 문구로 남긴다.
+  - 본문은 사용자가 준 문장을 Context, 과제, Outcome, Learnings에 나눠 담았다. 받지 못한 내용(기간, Learnings 등)은 `[ ]` 임시 문구로 남긴다.
   - 히어로 라벨과 푸터에는 연도를 쓰지 않는다(2026-12-16). 연도는 Career의 기간에만 나온다.
   - 사용자가 채울 빈칸과 이미지 위치는 `design/portfolio-content.md`에 모았다.
 - **프로젝트 카드 이미지:** 앞부분 설정 `cover`에 `/images/projects/<slug>/cover.jpg` 같은 경로를 넣으면 카드의 로마 숫자 대신 그 이미지가 보인다.
@@ -173,10 +174,13 @@ polar.sh에서 잰 흑백 팔레트(2026-12-20). 이 표 밖의 색은 쓰지 �
 **글꼴**
 
 - **한글:** 어디서든 Wanted Sans Variable(굵기 400–1000)로 그린다. 모든 글꼴 목록에서 Wanted Sans가 `sans-serif`, `monospace` 같은 일반 글꼴보다 앞에 온다.
-- **영문:** 제목, 본문, 버튼 모두 Geist(굵기 300–500)다. 큰 제목은 굵기 400, 자간 -0.04em이다.
-- **히어로 제목만 예외:** "Server Engineer"는 처음 디자인의 Bodoni Moda 기울임꼴을 그대로 쓴다. 2026-12-20 사용자 요청("매거진스러운 이전 메인 타이틀 폰트 유지")이다. 이 글꼴은 이 제목에만 쓰고, 기울임꼴 400 한 가지만 불러온다.
+- **영문:** 본문, 버튼, 이름(카드 제목, 과제 제목, 경력 기관명) 모두 Geist(굵기 300–500)다.
+- **제목은 Bodoni:** 처음 디자인의 Bodoni Moda 기울임꼴 400을 쓴다. 2026-12-20 사용자 요청으로 히어로 제목("매거진스러운 이전 메인 타이틀 폰트 유지")에 먼저 되돌렸고, 같은 날 섹션 제목에도 넓혔다("섹션 제목에도 Bodoni 적용").
+  - 쓰는 곳: 히어로 제목, 첫 화면 섹션 제목(About, Fields of Curiosity, Experience, Selected Work), 프로젝트 목록 제목, 케이스 스터디 제목과 그 안의 Context·Challenges·Outcome·Learnings.
+  - 자간은 -0.02em이다. Bodoni는 x높이가 작아서 첫 화면 섹션 제목은 `clamp(40px, 3.9vw, 60px)`로 한 단계 키웠다.
+  - 한국어에는 기울임꼴이 없어서 브라우저가 Wanted Sans를 억지로 기울인다. 그래서 이 제목들에는 한글을 넣지 않는다(테스트가 막는다).
 - **라벨과 숫자:** Geist Mono 13px, 회색, 대소문자 그대로. polar.sh가 카드 번호를 적는 방식이다.
-- **한국어가 중심인 글:** Manifesto, 케이스 스터디 제목, 경력의 기관명은 영문까지 Wanted Sans 한 가지로 쓴다.
+- **한국어가 중심인 글:** Manifesto, 경력의 기관명은 영문까지 Wanted Sans 한 가지로 쓴다.
 - **줄바꿈:** 한국어는 단어 중간에서 줄을 바꾸지 않는다(`word-break: keep-all`).
 
 **버튼과 링크**
@@ -282,14 +286,15 @@ polar.sh에서 잰 흑백 팔레트(2026-12-20). 이 표 밖의 색은 쓰지 �
 
 - 제목이 글자별로 올라온다.
 - 정보 목록: Period, Role, Stack, Links.
-- 본문은 01 Context부터 05 Learnings까지다. 프로토타입의 케이스 스터디 영역처럼 보이게 꾸민다.
+- 본문은 Context, Challenges, Outcome, Learnings 네 부분이다. 각 부분의 제목은 왼쪽 칸에, 내용은 오른쪽 칸에 둔다.
+- Challenges는 과제마다 한 덩어리다. 회색 고정폭 번호(01, 02), 흰 과제 제목, 회색 고정폭 라벨 Problem·Approach·Result 아래 내용 순서다. 과제 사이는 가는 선으로 나눈다.
 - 하단에 목록과 홈으로 돌아가는 링크가 있다.
 
 ## 8. 모션
 
 **제목 글자 올리기**
 
-- 글자마다 아래(112%)에서 제자리(0%)로 올라온다. 글자 밖은 가려서 보이지 않는다.
+- 글자마다 아래(150%)에서 제자리(0%)로 올라온다. 단어 밖은 가려서 보이지 않는다. 가리는 틀은 사방으로 0.25em 넉넉하게 잡아, Bodoni 기울임꼴의 f, y 꼬리와 높은 글자 끝이 잘리지 않는다(2026-12-20 측정).
 - 글자마다 조금씩 늦게 시작한다.
 - 화면에 들어오면 한 번 실행된다.
 
@@ -401,6 +406,11 @@ polar.sh에서 잰 흑백 팔레트(2026-12-20). 이 표 밖의 색은 쓰지 �
   - 메뉴 표기: 영어 "Docs"
   - 움직임 켜기·끄기: 기기의 "동작 줄이기" 설정을 따른다.
 - **문장 다듬기 (2026-12-20, 사용자 요청):** 면접관이 "누가, 어디서, 무엇을 했고, 결과가 무엇인지"를 먼저 읽도록 고쳤다. 히어로 한 줄 소개에 세 프로젝트를 넣고, 카드 요약에 결과를 넣고, 케이스 스터디는 문제와 해결을 나눠 해결을 목록으로 적었다. 사용자가 준 사실만 썼고, 새로 넣은 해석(모니터링 구성 요소별 역할, 졸업 프로젝트의 "3D 스캔")은 템플릿에 확인 요청을 남겼다.
+- **케이스 스터디를 과제 단위로 (2026-12-20, 사용자 요청):** 프로젝트 하나에 문제와 해결이 여러 개라 Problem 한 칸과 Approach 한 칸으로는 어느 해결이 어느 문제의 답인지 보이지 않았다.
+  - 고른 방법: 과제마다 Problem, Approach, Result를 짝지어 묶는다. 면접에서 "무엇이 문제였고 어떻게 풀었나"를 과제별로 바로 짚을 수 있다.
+  - 버린 방법 1: Problem과 Approach를 그대로 두고 P1, P2 번호로 서로 가리키게 하기. 읽는 사람이 위아래를 오가야 한다.
+  - 버린 방법 2: Problem 없이 한 일만 나열하기. 문제 해결 과정이 드러나지 않는다.
+  - 문제가 적혀 있지 않던 해결(SaaS의 자동화, Spring의 쉬운 도입)에는 문제 문장을 짐작해 넣고 템플릿에 확인 요청을 남겼다. 모니터링은 사용자가 쓰다 만 문제 문장, Context의 디스크 이야기, Outcome의 timeout 이야기를 한 과제로 모았다.
 - **이력서 PDF 링크:** 파일 경로를 넣기 전까지 숨긴다. 면접관이 깨진 링크를 누르지 않게 하기 위해서다.
 - **포트폴리오는 늘 어두운 색.** polar.sh를 따랐다(2026-12-20). 처음에는 늘 밝은 색이었다.
 - **배포 시점:** 임시 문구 상태로는 `main`에 합치지 않는다. 합치는 순간 실제 사이트에 공개된다. 작업은 이 브랜치에 두고, 언제 합칠지는 사용자가 정한다.
