@@ -10,7 +10,9 @@ it('gives portfolio pages a dark theme-color, fonts and og tags', () => {
   expect(metas(head, 'theme-color')).toEqual([['meta', { name: 'theme-color', content: '#090909' }]]) // polar.sh black (2026-12-20)
   expect(head.some(([t, a]: any) => t === 'link' && a.rel === 'stylesheet' && a.href.startsWith('https://fonts.googleapis.com/css2?family=Geist'))).toBe(true)
   expect(JSON.stringify(head)).toContain('Geist+Mono')
-  expect(JSON.stringify(head)).not.toMatch(/Bodoni|Inter/)
+  // The hero title keeps the magazine-like Bodoni Moda italic (user, 2026-12-20): only that one cut is loaded.
+  expect(JSON.stringify(head)).toContain('Bodoni+Moda:ital,opsz,wght@1,6..96,400')
+  expect(JSON.stringify(head)).not.toMatch(/Inter/)
   expect(head).toContainEqual(['meta', { property: 'og:title', content: 'Minkyeong Kim — Server Engineer' }])
   expect(head).toContainEqual(['meta', { property: 'og:type', content: 'website' }])
 })

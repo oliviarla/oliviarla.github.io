@@ -1,0 +1,24 @@
+/* Shared look for the card pictures: the card's #111 panel, a faint dot grid and polar.sh's greys.
+   Canvas 1600×1200 (4:3). The projects list crops it to 16:10, so keep content between y=100 and y=1100. */
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html, body { width: 1600px; height: 1200px; overflow: hidden }
+body {
+  position: relative;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 48%, rgba(255, 255, 255, 0.05), transparent 70%),
+    radial-gradient(circle at 1px 1px, #232323 1.5px, transparent 0) 0 0 / 40px 40px,
+    #111111;
+  color: #fff;
+  font-family: 'Geist', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: 'Geist Mono', monospace }
+.abs { position: absolute }
+.win { position: absolute; background: #161616; border: 2px solid #2a2a2a; border-radius: 22px; overflow: hidden; box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.9) }
+.win__bar { height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 26px; border-bottom: 2px solid #222 }
+.win__bar i { width: 16px; height: 16px; border-radius: 50%; background: #3a3a3a }
+.chip { position: absolute; display: flex; align-items: center; gap: 16px; padding: 0 30px; height: 92px; border: 2px solid #333; border-radius: 999px; background: #151515; font-size: 36px }
+.chip small { font-family: 'Geist Mono', monospace; font-size: 28px; color: #858585 }
+svg.wires { position: absolute; inset: 0; overflow: visible }
+svg.wires path { fill: none; stroke: #4a4a4a; stroke-width: 3 }
+svg.wires circle { fill: #ffffff }

@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=block">
+<link rel="stylesheet" href="base.css">
+<style>
+.app { left: 200px; top: 140px; width: 1200px; height: 190px; display: flex; align-items: center; justify-content: space-between; padding: 0 56px }
+.app b { font-size: 54px; font-weight: 500; letter-spacing: -0.02em }
+.app .tag { font-size: 34px; border: 2px solid #3a3a3a; border-radius: 999px; padding: 16px 28px; color: #d8d8d8 }
+.ops { left: 830px; top: 368px; font-size: 30px; color: #858585 }
+.arcus { left: 110px; top: 470px; width: 1380px; height: 610px; border: 3px solid #2a2a2a; border-radius: 28px; background: rgba(255, 255, 255, 0.015); padding: 34px 50px }
+.arcus > .mono { font-size: 32px; color: #858585 }
+.cols { display: flex; gap: 70px; margin-top: 34px }
+.col { flex: 1 }
+.col h4 { font-family: 'Geist Mono', monospace; font-weight: 400; font-size: 30px; color: #7b7b7b; margin-bottom: 20px }
+.key { height: 100px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px; margin-bottom: 20px; border-radius: 16px; background: #1a1a1a; border: 2px solid #2e2e2e; font-family: 'Geist Mono', monospace; font-size: 36px }
+.key.gone { background: transparent; border: 3px dashed #3a3a3a; color: #7b7b7b }
+.key small { font-size: 28px; color: #858585 }
+.idx { border-radius: 16px; background: #1a1a1a; border: 2px solid #2e2e2e; padding: 26px 32px }
+.idx .k { font-family: 'Geist Mono', monospace; font-size: 34px; color: #d8d8d8; padding-bottom: 18px; border-bottom: 2px solid #262626; margin-bottom: 12px }
+.idx .e { font-family: 'Geist Mono', monospace; font-size: 36px; height: 62px; display: flex; align-items: center; gap: 18px }
+.idx .e.gone { color: #7b7b7b; text-decoration: line-through; text-decoration-thickness: 3px }
+.note { margin-top: 26px; font-size: 32px; display: flex; align-items: center; gap: 16px }
+.note .mono { font-size: 28px; color: #858585 }
+</style></head><body>
+<div class="win app"><b>Spring Boot app</b><span class="tag mono">Spring Session</span></div>
+<div class="abs ops mono">save · find</div>
+<svg class="wires" width="1600" height="1200"><path d="M 800 330 L 800 462" /><circle cx="800" cy="462" r="7" /></svg>
+<div class="abs arcus">
+  <div class="mono">Arcus cache cluster</div>
+  <div class="cols">
+    <div class="col">
+      <h4>sessions</h4>
+      <div class="key">session:7f3a</div>
+      <div class="key">session:b21c</div>
+      <div class="key gone">session:e9d4<small>evicted</small></div>
+    </div>
+    <div class="col">
+      <h4>index</h4>
+      <div class="idx">
+        <div class="k">user:42</div>
+        <div class="e">7f3a</div>
+        <div class="e">b21c</div>
+        <div class="e gone">e9d4</div>
+      </div>
+      <div class="note">↳ removed on read <span class="mono">lazy-consistent</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

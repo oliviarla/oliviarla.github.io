@@ -3,25 +3,25 @@ layout: portfolio
 page: home
 title: Minkyeong Kim — Server Engineer
 titleTemplate: false
-description: 동작 원리를 끝까지 파고들어, 오래 버티는 시스템을 만드는 서버 개발자 김민경의 포트폴리오
+description: 분산 캐시 Arcus의 모니터링 시스템, 세션 라이브러리, SaaS를 만들어 온 서버 개발자 김민경의 포트폴리오
 search: false
 
 hero:
   eyebrow: "( Portfolio )"
   kicker: Server · Distributed Systems
   title: Server Engineer
-  lead: 동작 원리를 끝까지 파고들어, 오래 버티는 시스템을 만드는 서버 개발자입니다.
+  lead: 분산 캐시 Arcus의 모니터링 시스템, 세션 라이브러리, SaaS를 만들어 온 서버 개발자입니다.
 
 manifesto:
   label: "( 01 ) Manifesto"
-  text: 보이지 않는 곳에서 오래 버티는 시스템부터 고객이 직접 쓰는 제품까지 만듭니다. 다양한 관점과 레퍼런스를 바탕으로 구조를 설계하는 일을 좋아합니다.
+  text: 보이지 않는 곳에서 오래 버티는 시스템부터 고객이 직접 쓰는 제품까지 만듭니다. 여러 선택지를 직접 비교해 보고, 상황에 맞는 구조를 고르는 일을 좋아합니다.
 
 about:
   label: "( 02 ) About"
   title: About
   paragraphs:
-    - 안녕하세요, 서버 개발자 김민경입니다. 분산 환경의 캐시 클러스터 운영을 위한 시스템 개발 및 사용성 증진을 위한 라이브러리 개발을 주로 해왔습니다.
-    - 문제를 만나면 프레임워크 아래의 동작 원리까지 내려가 근본 원인을 파악하곤 합니다. 불가능한 것은 없다고 세뇌하고 다양한 것들을 도전하는 것을 좋아합니다.
+    - 서버 개발자 김민경입니다. 2022년부터 JaM2in에서 분산 캐시 Arcus를 다루며, 캐시 클러스터를 운영하는 시스템과 개발자가 Arcus를 쉽게 쓰도록 돕는 라이브러리를 만들어 왔습니다.
+    - 문제가 생기면 프레임워크 아래 동작 원리까지 내려가 근본 원인을 찾습니다. 해 보지 않은 일에도 먼저 부딪쳐 보는 편이라, 라이브러리에서 모니터링 인프라와 AWS 기반 웹 서비스까지 맡는 영역을 넓혀 왔습니다.
   facts:
     - { label: Role, value: Server Engineer }
     - { label: Based in, value: Korea }
@@ -35,11 +35,11 @@ about:
 interests:
   label: "( 03 ) Interests"
   title: Fields of Curiosity
-  intro: 요즘 가장 오래 붙잡고 있는 주제들입니다. 각 주제의 학습 기록은 문서에서 이어서 볼 수 있어요.
+  intro: 요즘 가장 오래 붙잡고 있는 주제들입니다. 공부한 내용은 Docs에 정리해 두었습니다.
   items:
     - { name: Distributed Systems, desc: "복제, 합의, 장애 격리처럼 오래 버티는 시스템의 구조", shape: sphere }
     - { name: JVM & Concurrency, desc: "스레드와 메모리 모델, Netty 이벤트 루프의 동작 원리", shape: torus }
-    - { name: Event Streaming, desc: "Kafka 위로 흐르는 데이터, 그리고 순서와 정합성", shape: wave }
+    - { name: Event Streaming, desc: "Kafka로 흐르는 데이터의 순서와 정합성", shape: wave }
     - { name: Software Architecture, desc: "DDD와 클린 아키텍처, 확장에 강한 구조 설계", shape: lattice }
 
 career:
@@ -50,14 +50,14 @@ career:
     - period: 2022/07 — Present
       org: JaM2in
       role: 응용 개발 팀
-      desc: Arcus 캐시를 위한 AWS 기반 SaaS, Spring Session 라이브러리, 대규모 모니터링 시스템을 개발했습니다.
+      desc: 분산 캐시 Arcus를 둘러싼 서버 개발을 맡고 있습니다. 대규모 모니터링 시스템, Spring Session 라이브러리, AWS 기반 SaaS를 설계하고 개발했습니다.
       stack: Spring · AWS · OpenTofu · VictoriaMetrics
     - period: 2018/03 — 2022/02
       org: 경희대학교
       role: 컴퓨터공학부
       desc:
         - 학점 3.75 / 4.5
-        - 컴퓨터 공학의 기초가 되는 운영 체제, 자료 구조 등의 과목을 수강하였습니다. 졸업 프로젝트로 OpenCV와 Kinfu Camera 기반으로 카메라와 물체의 거리가 가까워질 때의 표면 텍스처에 대한 가중치를 증가시켜 카메라의 거리가 멀어져도 표면의 텍스처 디테일을 유지하도록 하는 방안을 연구했습니다.
+        - 운영체제, 자료구조 등 컴퓨터공학의 기초 과목을 공부했습니다. 졸업 프로젝트에서는 OpenCV와 Kinfu로 물체를 3D 스캔할 때, 카메라가 물체에 가까울수록 표면 텍스처의 가중치를 높여 멀리서 찍어도 표면 디테일이 유지되도록 하는 방법을 연구했습니다.
       links:
         - { label: GitHub, href: "https://github.com/oliviarla/Improving-Surface-Accuracy-Using-Kinfu" }
       # stack is optional; a school row leaves it out

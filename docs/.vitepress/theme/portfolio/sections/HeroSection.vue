@@ -48,12 +48,14 @@ defineProps<{ hero: HomeContent['hero'] }>()
 .pf-hero__copy { max-width: 600px }
 .pf-hero__title {
   margin: 0;
-  max-width: 5.6em; /* two lines at every width: "Server Engineer" is ~6.9em in Geist, so one line would run into the paws */
+  max-width: 5.6em; /* two lines at every width, so the paws keep the upper right */
   color: var(--pf-ink);
+  font-family: var(--pf-serif); /* magazine-like Bodoni italic, kept from the first design (user, 2026-12-20) */
+  font-style: italic;
   font-weight: 400;
-  font-size: clamp(48px, 7.2vw, 104px);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: clamp(52px, 7vw, 112px); /* 7vw, not 7.6: at 1199px the taller serif reached the first paw */
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 /* polar.sh's two-tone heading: the line under the white title is the same family in grey. */
 .pf-hero__lead { margin: 24px 0 0; font-size: clamp(16px, 1.25vw + 12px, 22px); line-height: 1.5; letter-spacing: -0.01em; color: var(--pf-sub); max-width: 480px }
@@ -72,4 +74,6 @@ defineProps<{ hero: HomeContent['hero'] }>()
   .pf-hero { height: auto }
   .pf-hero__in { min-height: 680px }
 }
+/* The smallest phones wrap the lead onto one more line, which reached the trail at 320px. */
+@media (max-width: 360px) { .pf-hero__in { min-height: 730px } }
 </style>

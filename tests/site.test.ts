@@ -124,15 +124,25 @@ describe('home page', () => {
   })
   it('shows the school row\'s courses, graduation project and its GitHub link', () => {
     const career = h().match(/<section id="career"[\s\S]*?<\/section>/)![0]
-    for (const s of ['운영 체제, 자료 구조 등의 과목을 수강하였습니다', '졸업 프로젝트로 OpenCV와 Kinfu Camera 기반으로', '표면의 텍스처 디테일을 유지하도록 하는 방안을 연구했습니다'])
+    for (const s of ['운영체제, 자료구조 등 컴퓨터공학의 기초 과목을 공부했습니다', '졸업 프로젝트에서는 OpenCV와 Kinfu로', '멀리서 찍어도 표면 디테일이 유지되도록 하는 방법을 연구했습니다'])
       expect(visibleText(career)).toContain(s)
     expect(linkTo(career, 'https://github.com/oliviarla/Improving-Surface-Accuracy-Using-Kinfu', 'GitHub')).toBe(true)
   })
   it('uses the user\'s About text, stack facts and interest wording', () => {
-    for (const s of ['분산 환경의 캐시 클러스터 운영을 위한 시스템 개발 및 사용성 증진을 위한 라이브러리 개발을 주로 해왔습니다',
-      '근본 원인을 파악하곤 합니다', '불가능한 것은 없다고 세뇌하고', 'Java · Kotlin · Go · Spring', 'Kubernetes · AWS · Kafka', 'DDD와 클린 아키텍처, 확장에 강한 구조 설계'])
+    // Polished for interviewers on 2026-12-20: who, where and what first, the same facts as the user's sentences.
+    for (const s of ['2022년부터 JaM2in에서 분산 캐시 Arcus를 다루며', '캐시 클러스터를 운영하는 시스템과 개발자가 Arcus를 쉽게 쓰도록 돕는 라이브러리를 만들어 왔습니다',
+      '프레임워크 아래 동작 원리까지 내려가 근본 원인을 찾습니다', '해 보지 않은 일에도 먼저 부딪쳐 보는 편이라',
+      'Java · Kotlin · Go · Spring', 'Kubernetes · AWS · Kafka', 'DDD와 클린 아키텍처, 확장에 강한 구조 설계', 'Kafka로 흐르는 데이터의 순서와 정합성'])
       expect(t()).toContain(s)
-    for (const s of ['트래픽이 몰리는 서비스', '변경에 강한 설계', 'Kafka · Kubernetes · AWS']) expect(t()).not.toContain(s)
+    for (const s of ['트래픽이 몰리는 서비스', '변경에 강한 설계', 'Kafka · Kubernetes · AWS', '세뇌', '볼 수 있어요']) expect(t()).not.toContain(s)
+  })
+  it('says who the owner is and what they built before the first scroll, and puts results on the cards', () => {
+    const hero = visibleText(h().match(/<section id="top"[\s\S]*?<\/section>/)![0])
+    expect(hero).toContain('분산 캐시 Arcus의 모니터링 시스템, 세션 라이브러리, SaaS를 만들어 온 서버 개발자입니다')
+    const work = visibleText(h().match(/<section id="work"[\s\S]*?<\/section>/)![0])
+    for (const s of ['설계부터 구현까지 이끌고 있습니다', '세션 인덱스 불일치를 조회 시점에 바로잡도록 설계했습니다', '디스크 사용량을 70% 줄였습니다']) expect(work).toContain(s)
+    const career = visibleText(h().match(/<section id="career"[\s\S]*?<\/section>/)![0])
+    expect(career).toContain('대규모 모니터링 시스템, Spring Session 라이브러리, AWS 기반 SaaS를 설계하고 개발했습니다')
   })
   it('lays out About without a photo: text and links beside the title, the four facts in one row below', () => {
     // The photo area was dropped on 2026-12-20 at the user's request.
@@ -262,51 +272,70 @@ describe('projects', () => {
     expect(t).not.toMatch(/\bTeam\b|팀 구성/) // team size was dropped on 2026-12-18; Role carries "1인 개발" or "리드" when it matters
   })
   it('tells each core project in the user\'s own words', () => {
+    // Polished for interviewers on 2026-12-20: problem and approach separated, results as a list.
     const facts: Record<string, string[]> = {
       'arcus-saas': ['Web Service · 2026/02 — Present', '설계 · 구현 리드', 'Spring Boot · Kotlin · OpenTofu · Next.js · AWS Lambda',
-        '사용자가 캐시 클러스터를 생성 및 관리할 수 있는 SaaS 웹서비스를 개발했습니다', 'Systemd enable로 구동하도록 했습니다',
-        '온프레미스 계약 기반의 상품 제공보다 자유롭고 소규모로 사용할 수 있다는 장점이 있습니다', 'Orca, Claude Code 기반으로 전체적인 설계 및 코드 작성을 진행하였습니다',
-        'OpenTofu를 활용하고 백엔드 서버에서 모든 요청 흐름을 담당하도록 작업 큐와 스레드를 직접 구현했습니다', '사용자 간 VPC를 공유하여 소규모 고객이 많을 때 비용 절감이 되는 플랜을 개발했습니다'],
+        '사용자가 웹에서 직접 Arcus 캐시 클러스터를 만들고 관리하는 SaaS입니다', '필요한 만큼 작게 시작해 자유롭게 쓸 수 있습니다',
+        '사람이 매번 개입하지 않아도 스스로 복구되는 구조가 필요했습니다', 'OpenTofu로 AWS 리소스와 캐시 프로세스 배치를 코드로 관리해',
+        '작업 큐와 스레드를 직접 구현했습니다', 'Systemd(enable)로 띄워', '리전 단위로 EC2 인스턴스 목록을 짧은 주기로 조회해',
+        'Orca와 Claude Code를 활용해', '사용자끼리 VPC를 공유하는 플랜을 만들어, 소규모 고객이 많을 때 인프라 비용을 줄일 수 있게 했습니다'],
       'spring-session-data-arcus': ['Server · 2023/10 — Present', '설계 및 개발', 'Spring Session · Spring Boot · Java',
-        'Arcus를 세션 저장소로 사용할 수 있는 Spring Session 라이브러리를 개발했습니다', '이를 통해 Arcus 캐시 클러스터와 인증 시스템을 쉽게 통합할 수 있습니다',
-        '인덱스 데이터를 조회할 때 실제 없는 세션은 제거하도록 했습니다', '어노테이션 기반 세션 활성화, AutoConfiguration',
-        '세션 인덱스 기능을 구현하면서 데이터 불일치 상황을 Lazy-Consistent하게 처리했으며', 'stale data가 남지 않도록'],
-      // Third round of the template (2026-12-20).
+        'Arcus를 Spring Session의 세션 저장소로 쓸 수 있게 해 주는 라이브러리를 설계하고 개발했습니다',
+        '세션 데이터와 인덱스 데이터 중 하나만 지워지면 둘이 어긋납니다', '어노테이션으로 세션 저장소를 켜고, Spring Boot AutoConfiguration으로 설정을 자동화했습니다',
+        '인덱스를 조회하면서 실제로 없는 세션은 인덱스에서 지웁니다', 'stale data가 남지 않게 했습니다'],
       'monitoring-system': ['Infra · 2022/07 — Present', '기능 설계 · 구현',
-        '폭발적인 디스크 용량 증가로 인해 장기 데이터를 보관하는 것이 어려웠습니다', '샘플 당 용량을 줄이고 실제 운영에서 사용하며 부족한 부분들을 보완했습니다',
-        'Prometheus에서 VictoriaMetrics 기반으로 옮겼', '네이버, 라인플러스의 대규모 데이터도 수집 가능한 것을 직접 운영하면서 확인했습니다',
-        '디스크 사용량을 기존 대비 70% 감소', 'timeout 에러가 발생하던 현상을 해결했습니다',
-        '상황에 맞는 기술을 선택해 시스템을 구성하는 것이 중요하다는 것을 배웠습니다'],
+        '그만큼 디스크 사용량이 빠르게 늘어나 장기 데이터를 보관하기 어려웠습니다', '저장소를 Prometheus에서 VictoriaMetrics로 옮기고',
+        '여러 VictoriaMetrics를 하나처럼 조회합니다', '샘플당 저장 용량을 줄이고',
+        '네이버, 라인플러스 규모의 데이터도 문제없이 수집되는 것을 직접 운영하며 확인했습니다', '디스크 사용량을 기존 대비 70% 줄였습니다',
+        'timeout 오류를 해결했습니다', '여러 시계열 DB를 직접 비교해 지금 구조와 요구에 맞는 것을 고르는 과정이 중요하다는 것을 배웠습니다'],
     }
     for (const [slug, lines] of Object.entries(facts)) {
       const t = visibleText(readPage(`/projects/${slug}`))
       for (const s of lines) expect(t, slug).toContain(s)
     }
     // The card summary shows on the list, not on the case study.
-    expect(visibleText(readPage('/projects/'))).toContain('Arcus 캐시 시스템의 고객사인 네이버, 라인플러스의 대규모 데이터를 안정적으로 수집하는 모니터링 시스템을 설계하고 구현했습니다')
+    expect(visibleText(readPage('/projects/'))).toContain('Arcus 고객사인 네이버, 라인플러스의 대규모 캐시 지표를 수집하는 모니터링 시스템입니다')
     expect(linkTo(readPage('/projects/spring-session-data-arcus'), 'https://github.com/jam2in/spring-session-arcus', 'GitHub')).toBe(true)
     expect(visibleText(readPage('/projects/arcus-saas'))).not.toMatch(/Opentofu|Terraform|5분 이상/)
   })
-  it('shows the monitoring dashboard screenshot on its cards and case study', () => {
+  it('shows the monitoring dashboard whole on its case study', () => {
     const SRC = '/images/projects/monitoring-system/dashboard.png'
     expect(existsSync(join(DIST, SRC))).toBe(true)
     // Case study: an informative image with alt text, linked to the full-size file.
     const cs = readPage('/projects/monitoring-system').match(/<figure class="pf-cs__shot"[\s\S]*?<\/figure>/)?.[0] ?? ''
     expect(cs).toMatch(new RegExp(`<a[^>]*href="${SRC}"`))
     expect(cs).toMatch(new RegExp(`<img[^>]*src="${SRC}"[^>]*alt="[^"]*Grafana[^"]*"`))
-    // Cards: decorative (the card already names the project), and only on the monitoring card.
-    for (const [route, cls] of [['/', 'pf-work__shot'], ['/projects/', 'pf-pl__shot']]) {
-      const imgs = readPage(route).match(new RegExp(`<img[^>]*class="${cls}"[^>]*>`, 'g')) ?? []
-      expect(imgs, route).toHaveLength(1)
-      expect(imgs[0], route).toContain(`src="${SRC}"`)
-      expect(imgs[0], route).toContain('alt=""')
-    }
     expect(readPage('/projects/arcus-saas')).not.toContain('pf-cs__shot')
+    // Cards show the laptop picture instead of the bare screen (2026-12-20).
+    for (const cls of ['pf-work__shot', 'pf-pl__shot']) expect(readPage('/') + readPage('/projects/')).not.toContain(cls)
+  })
+  it('gives every card a 1600×1200 picture of its own, made for the site (2026-12-20)', () => {
+    // Width × height from a JPEG's start-of-frame marker.
+    const jpegSize = (b: Buffer): [number, number] => {
+      for (let i = 2; i + 9 < b.length; ) {
+        if (b[i] !== 0xff) { i++; continue }
+        const m = b[i + 1]
+        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]
+        i += 2 + b.readUInt16BE(i + 2)
+      }
+      return [0, 0]
+    }
+    const covers = (route: string, cls: string) => (readPage(route).match(new RegExp(`<img[^>]*class="${cls}"[^>]*>`, 'g')) ?? []).map((t) => t.match(/src="([^"]+)"/)?.[1])
+    const home = ['arcus-saas', 'spring-session-data-arcus', 'monitoring-system'].map((s) => `/images/projects/${s}/cover.jpg`)
+    expect(covers('/', 'pf-work__cover')).toEqual(home)
+    expect(covers('/projects/', 'pf-pl__cover')).toEqual([...home, '/images/projects/footprint/cover.jpg'])
+    for (const src of [...home, '/images/projects/footprint/cover.jpg']) {
+      const file = join(DIST, src)
+      expect(existsSync(file), src).toBe(true)
+      expect(jpegSize(readFileSync(file)), src).toEqual([1600, 1200])
+      expect(statSync(file).size, src).toBeLessThan(400 * 1024)
+    }
   })
   it('numbers a card without a picture 01, 02… (a Roman "I" is a bare bar in Geist)', () => {
     const nums = (route: string, cls: string) => [...readPage(route).matchAll(new RegExp(`<span class="${cls}"[^>]*>([^<]*)</span>`, 'g'))].map((m) => m[1])
-    expect(nums('/', 'pf-work__num')).toEqual(['01', '02'])
-    expect(nums('/projects/', 'pf-pl__num')).toEqual(['01', '02', '04'])
+    // Every card has a picture since 2026-12-20, so no number shows; cardNumber's own test covers the fallback.
+    expect(nums('/', 'pf-work__num')).toEqual([])
+    expect(nums('/projects/', 'pf-pl__num')).toEqual([])
   })
   it('lets a card screenshot bleed off the card edge without resizing the card', () => {
     const css = builtCss()
@@ -369,11 +398,16 @@ describe('monochrome palette after polar.sh (2026-12-20)', () => {
     // In Geist "Server Engineer" is about 6.9em wide and "Engineer" 4.6em; at 1200px one line ran into the trail.
     expect(builtCss().match(/\.pf-hero__title\[data-v-\w+\]\{([^}]*)\}/)?.[1]).toContain('max-width:5.6em')
   })
-  it('sets everything in Geist, with Geist Mono for labels and no serif face', () => {
+  it('sets the hero title in Bodoni Moda italic and everything else in Geist, with Geist Mono for labels', () => {
+    // The user asked to keep the magazine-like title face of the first design (2026-12-20).
     const css = builtCss()
     expect(css).toMatch(/--pf-sans:\s*"?Geist"?,/)
     expect(css).toMatch(/--pf-mono:\s*"?Geist Mono"?,/)
-    expect(css).not.toMatch(/Bodoni|--pf-serif/)
+    expect(css).toMatch(/--pf-serif:\s*"?Bodoni Moda"?,/)
+    const title = css.match(/\.pf-hero__title\[data-v-\w+\]\{([^}]*)\}/)?.[1] ?? ''
+    expect(title).toContain('font-family:var(--pf-serif)')
+    expect(title).toContain('font-style:italic')
+    expect(css.match(/var\(--pf-serif\)/g)).toHaveLength(1) // the hero title only
     const label = css.match(/\.pf \.pf-label\{([^}]*)\}/)?.[1] ?? ''
     expect(label).toContain('var(--pf-mono)')
     expect(label).not.toContain('uppercase')

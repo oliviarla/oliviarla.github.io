@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=block">
+<link rel="stylesheet" href="base.css">
+<style>
+.con { left: 110px; top: 150px; width: 880px; height: 560px }
+.con__in { padding: 40px 44px }
+.con__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px }
+.con__head b { font-size: 52px; font-weight: 500; letter-spacing: -0.02em }
+.pill { background: #fff; color: #090909; font-size: 32px; font-weight: 500; padding: 18px 30px; border-radius: 999px }
+.row { display: flex; align-items: center; gap: 24px; height: 104px; border-top: 2px solid #242424; font-size: 36px }
+.row .dot { width: 18px; height: 18px; border-radius: 50%; background: #fff }
+.row .dot.off { background: transparent; border: 3px solid #858585 }
+.row span:last-child { margin-left: auto; font-size: 30px; color: #858585 }
+.vpc { left: 470px; top: 780px; width: 1020px; height: 300px; border: 3px dashed #3a3a3a; border-radius: 26px; padding: 26px 34px }
+.vpc > .mono { font-size: 30px; color: #858585 }
+.nodes { display: flex; gap: 26px; margin-top: 22px }
+.node { flex: 1; height: 170px; background: #181818; border: 2px solid #2e2e2e; border-radius: 18px; padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between }
+.node .mono { font-size: 28px; color: #7b7b7b }
+.node b { font-size: 44px; font-weight: 500; letter-spacing: -0.01em }
+</style></head><body>
+<div class="win con">
+  <div class="win__bar"><i></i><i></i><i></i></div>
+  <div class="con__in">
+    <div class="con__head"><b>Clusters</b><span class="pill">Create cluster</span></div>
+    <div class="row mono"><span class="dot"></span><span>cluster-01</span><span>3 nodes · running</span></div>
+    <div class="row mono"><span class="dot"></span><span>cluster-02</span><span>3 nodes · running</span></div>
+    <div class="row mono"><span class="dot off"></span><span>cluster-03</span><span>creating…</span></div>
+  </div>
+</div>
+<div class="chip" style="left:1060px;top:260px">Job queue <small>API server</small></div>
+<div class="chip" style="left:1060px;top:470px">OpenTofu <small>apply</small></div>
+<div class="abs vpc">
+  <div class="mono">AWS · VPC</div>
+  <div class="nodes">
+    <div class="node"><span class="mono">EC2 · systemd</span><b>arcus</b></div>
+    <div class="node"><span class="mono">EC2 · systemd</span><b>arcus</b></div>
+    <div class="node"><span class="mono">EC2 · systemd</span><b>arcus</b></div>
+  </div>
+</div>
+<svg class="wires" width="1600" height="1200">
+  <path d="M 930 245 C 1000 245, 1000 306, 1060 306" /><circle cx="1060" cy="306" r="7" />
+  <path d="M 1250 352 L 1250 470" /><circle cx="1250" cy="470" r="7" />
+  <path d="M 1250 562 L 1250 780" /><circle cx="1250" cy="780" r="7" />
+</svg>
+</body></html>

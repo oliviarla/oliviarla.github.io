@@ -8,5 +8,6 @@ stack: [VitePress, Vue, GitHub Actions]
 summary: VitePress와 GitHub Pages로 직접 만들고 운영하는 개인 기술 문서 사이트입니다. 문서 구조에 맞춰 사이드바를 자동으로 만들어 줍니다.
 links: []
 order: 4
+cover: /images/projects/footprint/cover.jpg # 1600×1200, made from design/covers/footprint.html
 link: /docs/
 ---
