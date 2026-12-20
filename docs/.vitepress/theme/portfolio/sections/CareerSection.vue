@@ -19,7 +19,12 @@ defineProps<{ career: HomeContent['career'] }>()
             <h3 class="pf-career__org">{{ r.org }}</h3>
             <p class="pf-label pf-career__role">{{ r.role }}</p>
           </div>
-          <p class="pf-career__desc">{{ r.desc }}</p>
+          <div class="pf-career__desc">
+            <p v-for="(d, j) in [r.desc].flat()" :key="j">{{ d }}</p>
+            <p v-if="r.links?.length" class="pf-career__links">
+              <a v-for="l in r.links" :key="l.href" class="u" :href="l.href">{{ l.label }}</a>
+            </p>
+          </div>
           <p v-if="r.stack" class="pf-career__stack">{{ r.stack }}</p>
         </li>
       </ol>
@@ -44,7 +49,11 @@ defineProps<{ career: HomeContent['career'] }>()
 .pf-career__period { font-size: 13px; letter-spacing: 0.06em; color: var(--pf-muted) }
 .pf-career__org { margin: 0; font-family: var(--pf-kr); font-weight: 400; font-size: 28px; line-height: 1.2 }
 .pf-career__role { margin: 8px 0 0 }
-.pf-career__desc { margin: 0; font-size: 15px; line-height: 1.8; color: var(--pf-body) }
+.pf-career__desc { font-size: 15px; line-height: 1.8; color: var(--pf-body) }
+.pf-career__desc p { margin: 0 }
+.pf-career__desc p + p { margin-top: 10px }
+.pf-career__links { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 14px }
+.pf-career__links a { color: var(--pf-ink) }
 .pf-career__stack { margin: 0; font-size: 12px; letter-spacing: 0.08em; color: var(--pf-muted); text-align: right }
 @media (max-width: 860px) {
   .pf-career__row { grid-template-columns: 1fr }

@@ -122,6 +122,18 @@ describe('home page', () => {
     expect(h().match(/class="pf-career__row"/g)).toHaveLength(2)
     expect(h().match(/class="pf-career__stack"/g)).toHaveLength(1) // the school row has no stack
   })
+  it('shows the school row\'s courses, graduation project and its GitHub link', () => {
+    const career = h().match(/<section id="career"[\s\S]*?<\/section>/)![0]
+    for (const s of ['운영 체제, 자료 구조 등의 과목을 수강하였습니다', '졸업 프로젝트로 OpenCV와 Kinfu Camera 기반으로', '표면의 텍스처 디테일을 유지하도록 하는 방안을 연구했습니다'])
+      expect(visibleText(career)).toContain(s)
+    expect(linkTo(career, 'https://github.com/oliviarla/Improving-Surface-Accuracy-Using-Kinfu', 'GitHub')).toBe(true)
+  })
+  it('uses the user\'s About text, stack facts and interest wording', () => {
+    for (const s of ['분산 환경의 캐시 클러스터 운영을 위한 시스템 개발 및 사용성 증진을 위한 라이브러리 개발을 주로 해왔습니다',
+      '근본 원인을 파악하곤 합니다', '불가능한 것은 없다고 세뇌하고', 'Java · Kotlin · Go · Spring', 'Kubernetes · AWS · Kafka', 'DDD와 클린 아키텍처, 확장에 강한 구조 설계'])
+      expect(t()).toContain(s)
+    for (const s of ['트래픽이 몰리는 서비스', '변경에 강한 설계', 'Kafka · Kubernetes · AWS']) expect(t()).not.toContain(s)
+  })
   it('keeps year labels out of the hero and footer, and shows only the new name on portfolio pages', () => {
     // Year labels ("Portfolio — 2026", "© 2026") were dropped on 2026-12-16. Career and project periods are dates, not labels.
     const pages = ['/', '/projects/', ...walk(join(DIST, 'projects'), '.html').map((f) => '/' + relative(DIST, f).replace(/\.html$/, '').replace(/index$/, ''))]
@@ -237,10 +249,12 @@ describe('projects', () => {
     const facts: Record<string, string[]> = {
       'arcus-saas': ['Web Service · 2026/02 — Present', '설계 · 구현 리드', 'Spring Boot · Kotlin · OpenTofu · Next.js · AWS Lambda',
         '사용자가 캐시 클러스터를 생성 및 관리할 수 있는 SaaS 웹서비스를 개발했습니다', 'Systemd enable로 구동하도록 했습니다',
-        'OpenTofu를 활용하고 작업 큐와 스레드를 직접 구현했습니다', 'Next.js 기반 프론트엔드', '클러스터 생성 시간을 5분 이상 줄였습니다'],
+        '온프레미스 계약 기반의 상품 제공보다 자유롭고 소규모로 사용할 수 있다는 장점이 있습니다', 'Orca, Claude Code 기반으로 전체적인 설계 및 코드 작성을 진행하였습니다',
+        'OpenTofu를 활용하고 백엔드 서버에서 모든 요청 흐름을 담당하도록 작업 큐와 스레드를 직접 구현했습니다', '사용자 간 VPC를 공유하여 소규모 고객이 많을 때 비용 절감이 되는 플랜을 개발했습니다'],
       'spring-session-data-arcus': ['Server · 2023/10 — Present', '설계 및 개발', 'Spring Session · Spring Boot · Java',
-        'Arcus를 세션 저장소로 사용하는 Spring Session 라이브러리', '인덱스 데이터를 조회할 때 실제 없는 세션은 제거하도록 했습니다',
-        '어노테이션 기반 세션 활성화, AutoConfiguration', 'Lazy-Consistent', 'stale data가 남지 않도록'],
+        'Arcus를 세션 저장소로 사용할 수 있는 Spring Session 라이브러리를 개발했습니다', '이를 통해 Arcus 캐시 클러스터와 인증 시스템을 쉽게 통합할 수 있습니다',
+        '인덱스 데이터를 조회할 때 실제 없는 세션은 제거하도록 했습니다', '어노테이션 기반 세션 활성화, AutoConfiguration',
+        '세션 인덱스 기능을 구현하면서 데이터 불일치 상황에 대해 Lazy-Consistent하게 처리했으며', 'stale data가 남지 않도록'],
       'monitoring-system': ['네이버, 라인플러스의 대규모 데이터도 안정적으로 수집', 'Prometheus에서 VictoriaMetrics 기반으로 옮겼', '디스크 사용량을 기존 대비 70% 감소'],
     }
     for (const [slug, lines] of Object.entries(facts)) {
@@ -248,7 +262,32 @@ describe('projects', () => {
       for (const s of lines) expect(t, slug).toContain(s)
     }
     expect(linkTo(readPage('/projects/spring-session-data-arcus'), 'https://github.com/jam2in/spring-session-arcus', 'GitHub')).toBe(true)
-    expect(visibleText(readPage('/projects/arcus-saas'))).not.toMatch(/Opentofu|Terraform/)
+    expect(visibleText(readPage('/projects/arcus-saas'))).not.toMatch(/Opentofu|Terraform|5분 이상/)
+  })
+  it('shows the monitoring dashboard screenshot on its cards and case study', () => {
+    const SRC = '/images/projects/monitoring-system/dashboard.png'
+    expect(existsSync(join(DIST, SRC))).toBe(true)
+    // Case study: an informative image with alt text, linked to the full-size file.
+    const cs = readPage('/projects/monitoring-system').match(/<figure class="pf-cs__shot"[\s\S]*?<\/figure>/)?.[0] ?? ''
+    expect(cs).toMatch(new RegExp(`<a[^>]*href="${SRC}"`))
+    expect(cs).toMatch(new RegExp(`<img[^>]*src="${SRC}"[^>]*alt="[^"]*Grafana[^"]*"`))
+    // Cards: decorative (the card already names the project), and only on the monitoring card.
+    for (const [route, cls] of [['/', 'pf-work__shot'], ['/projects/', 'pf-pl__shot']]) {
+      const imgs = readPage(route).match(new RegExp(`<img[^>]*class="${cls}"[^>]*>`, 'g')) ?? []
+      expect(imgs, route).toHaveLength(1)
+      expect(imgs[0], route).toContain(`src="${SRC}"`)
+      expect(imgs[0], route).toContain('alt=""')
+    }
+    expect(readPage('/projects/arcus-saas')).not.toContain('pf-cs__shot')
+  })
+  it('lets a card screenshot bleed off the card edge without resizing the card', () => {
+    const css = builtCss()
+    for (const [box, shot] of [['pf-work__img', 'pf-work__shot'], ['pf-pl__img', 'pf-pl__shot']]) {
+      expect(css.match(new RegExp(`\\.${box}\\[[^{]*\\{([^}]*)\\}`))?.[1], box).toContain('overflow:hidden')
+      expect(css.match(new RegExp(`\\.${shot}\\[[^{]*\\{([^}]*)\\}`))?.[1], shot).toContain('position:absolute')
+    }
+    // The case-study panel clips the screen's shadow so it does not smudge the page below the panel.
+    expect(css.match(/\.pf-cs__shot\[[^{]*\{([^}]*)\}/)?.[1]).toContain('overflow:hidden')
   })
   it('keeps portfolio pages out of docs search', () => {
     const chunks = readdirSync(join(DIST, 'assets/chunks')).filter((f) => f.startsWith('@localSearchIndex'))

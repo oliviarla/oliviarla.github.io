@@ -33,6 +33,7 @@ const numeral = (slug: string) => toRoman(projects.findIndex((p) => p.slug === s
       <article v-for="p in shown" :key="p.slug" class="pf-pl__card">
         <div class="pf-pl__img">
           <img v-if="p.cover" class="pf-pl__cover" :src="p.cover" alt="" loading="lazy" />
+          <img v-else-if="p.screenshot" class="pf-pl__shot" :src="p.screenshot.src" alt="" loading="lazy" />
           <span v-else class="pf-pl__num" aria-hidden="true">{{ numeral(p.slug) }}</span>
         </div>
         <div class="pf-label pf-pl__meta">{{ p.category }} · {{ p.period }}</div>
@@ -78,8 +79,10 @@ const numeral = (slug: string) => toRoman(projects.findIndex((p) => p.slug === s
   padding-top: 40px;
 }
 .pf-pl__card { display: flex; flex-direction: column; gap: 18px }
-.pf-pl__img { position: relative; aspect-ratio: 16 / 10; background: var(--pf-stone); display: flex; align-items: center; justify-content: center }
+.pf-pl__img { position: relative; aspect-ratio: 16 / 10; background: var(--pf-stone); display: flex; align-items: center; justify-content: center; overflow: hidden }
 .pf-pl__cover { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover } /* out of flow: the box keeps its 16:10 */
+/* Same window treatment as the home cards: inset top-left, running off the right and bottom edges. */
+.pf-pl__shot { position: absolute; left: 8%; top: 12%; width: 140%; max-width: none; height: auto; border-radius: 8px 0 0 0; box-shadow: 0 28px 56px -28px rgba(56, 60, 35, 0.55), 0 0 0 1px rgba(56, 60, 35, 0.14) }
 .pf-pl__num { font-family: var(--pf-serif); font-style: italic; font-size: 132px; color: rgba(56, 60, 35, 0.14) }
 .pf-pl__name { margin: 0; font-family: var(--pf-kr); font-weight: 400; font-size: 28px; line-height: 1.4 }
 .pf-pl__summary { margin: 0; font-size: 15px; line-height: 1.85; color: var(--pf-body) }

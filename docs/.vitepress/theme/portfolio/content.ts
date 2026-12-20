@@ -10,7 +10,8 @@ export interface ProjectMeta {
   slug: string; title: string; category: ProjectCategory; period: string
   role: string; stack: string[]; summary: string; links: Link[]
   order: number
-  cover?: string     // card image under docs/public, e.g. /images/projects/<slug>/cover.jpg
+  cover?: string     // card photo under docs/public, e.g. /images/projects/<slug>/cover.jpg
+  screenshot?: { src: string; alt: string } // product screen: framed on the cards, shown large on the case study
   href: string      // case-study URL from the loader, or frontmatter `link` for `_` files
   external: boolean // true for `_`-prefixed list-only files
 }
@@ -19,7 +20,7 @@ export interface HomeContent {
   manifesto: { label: string; text: string }
   about: { label: string; title: string; paragraphs: string[]; facts: { label: string; value: string }[]; links: Link[]; portrait?: string; portraitAlt: string }
   interests: { label: string; title: string; intro: string; items: { name: string; desc: string; shape: ShapeKind }[] }
-  career: { label: string; title: string; rows: { period: string; org: string; role: string; desc: string; stack?: string }[]; resumeUrl?: string }
+  career: { label: string; title: string; rows: { period: string; org: string; role: string; desc: string | string[]; stack?: string; links?: Link[] }[]; resumeUrl?: string }
   work: { label: string; title: string; slugs: string[] }
 }
 
@@ -45,12 +46,17 @@ export function toProjects(raw: ContentData[]): ProjectMeta[] {
     if (fm.cover !== undefined && !(typeof fm.cover === 'string' && fm.cover.startsWith('/'))) {
       throw new Error(`${url}: "cover" must be a site path such as /images/projects/<slug>/cover.jpg`)
     }
+    const shot = fm.screenshot
+    if (shot !== undefined && !(typeof shot?.src === 'string' && shot.src.startsWith('/') && typeof shot.alt === 'string' && shot.alt.trim() !== '')) {
+      throw new Error(`${url}: "screenshot" needs src (a site path such as /images/projects/<slug>/dashboard.png) and alt`)
+    }
     list.push({
       slug: name.replace(/^_/, ''),
       title: fm.title, category: fm.category, period: String(fm.period),
       role: fm.role, stack: fm.stack, summary: fm.summary, links: fm.links,
       order: Number(fm.order),
       ...(fm.cover ? { cover: fm.cover } : {}),
+      ...(shot ? { screenshot: { src: shot.src, alt: shot.alt } } : {}),
       href: external ? fm.link : url,
       external,
     })
@@ -80,7 +86,13 @@ export function normalizeHome(fm: Record<string, unknown>): HomeContent {
   ;(at('interests.items') as { shape: string }[]).forEach((it, i) => {
     if (!SHAPES.includes(it.shape as ShapeKind)) throw new Error(`docs/index.md: interests.items.${i}.shape must be one of ${SHAPES.join(', ')}`)
   })
-  each('career.rows', ['period', 'org', 'role', 'desc']) // stack is optional: a school row has none
+  each('career.rows', ['period', 'org', 'role']) // stack and links are optional: a school row has no stack
+  ;(at('career.rows') as { desc?: unknown; links?: unknown }[]).forEach((r, i) => {
+    const d = r.desc
+    const ok = typeof d === 'string' ? d.trim() !== '' : Array.isArray(d) && d.length > 0 && d.every((x) => typeof x === 'string' && x.trim() !== '')
+    if (!ok) throw new Error(`docs/index.md: missing frontmatter "career.rows.${i}.desc" (a sentence, or a list of paragraphs)`)
+    if (r.links !== undefined) each(`career.rows.${i}.links`, ['label', 'href'])
+  })
   need('work.slugs', 'list')
   return fm as unknown as HomeContent
 }

@@ -21,6 +21,9 @@ const meta = computed(() => {
         <p class="pf-label">{{ meta.category }} · {{ meta.period }}</p>
         <RevealTitle tag="h1" class="pf-cs__title" :text="meta.title" />
       </header>
+      <figure v-if="meta.screenshot" class="pf-cs__shot">
+        <a :href="meta.screenshot.src" target="_blank" rel="noopener"><img :src="meta.screenshot.src" :alt="meta.screenshot.alt" /></a>
+      </figure>
       <div class="pf-cs__grid">
         <dl class="pf-cs__meta">
           <div><dt>Period</dt><dd>{{ meta.period }}</dd></div>
@@ -59,6 +62,10 @@ const meta = computed(() => {
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
+/* The screen rises out of a sand panel and sits on its bottom edge, shown whole so it stays readable. */
+.pf-cs__shot { margin: 0; padding: clamp(20px, 4.5vw, 64px) clamp(16px, 4.5vw, 64px) 0; background: var(--pf-sand); overflow: hidden }
+.pf-cs__shot a { display: block }
+.pf-cs__shot img { display: block; width: 100%; max-width: none; height: auto; border-radius: 10px 10px 0 0; box-shadow: 0 28px 56px -28px rgba(56, 60, 35, 0.55), 0 0 0 1px rgba(56, 60, 35, 0.14) }
 .pf-cs__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px 64px; align-items: start }
 .pf-cs__meta { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--pf-ink) }
 .pf-cs__meta div { padding: 18px 0; border-bottom: 1px solid rgba(56, 60, 35, 0.14) }

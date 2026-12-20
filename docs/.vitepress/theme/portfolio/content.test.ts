@@ -67,3 +67,23 @@ it('passes an optional card cover through and rejects one that is not a site pat
   expect(without.cover).toBeUndefined()
   expect(() => toProjects([raw('/projects/x.html', { ...base, cover: 'images/x.jpg' })])).toThrow(/projects\/x\.html.*cover/)
 })
+it('passes an optional screenshot (src and alt) through and rejects an incomplete one', () => {
+  const shot = { src: '/images/projects/a/dashboard.png', alt: 'A 대시보드' }
+  expect(toProjects([raw('/projects/a.html', { ...base, screenshot: shot })])[0].screenshot).toEqual(shot)
+  expect(() => toProjects([raw('/projects/x.html', { ...base, screenshot: { src: '/a.png' } })])).toThrow(/projects\/x\.html.*screenshot/)
+  expect(() => toProjects([raw('/projects/x.html', { ...base, screenshot: { src: 'a.png', alt: 'a' } })])).toThrow(/projects\/x\.html.*screenshot/)
+})
+it('lets a career row hold several paragraphs and links', () => {
+  const fm = {
+    hero: { eyebrow: 'e', kicker: 'k', title: 't', lead: 'l' },
+    manifesto: { label: 'l', text: 't' },
+    about: { label: 'l', title: 't', paragraphs: ['p'], facts: [{ label: 'l', value: 'v' }], links: [{ label: 'l', href: '/' }], portraitAlt: 'a' },
+    interests: { label: 'l', title: 't', intro: 'i', items: [{ name: 'n', desc: 'd', shape: 'sphere' }] },
+    career: { label: 'l', title: 't', rows: [{ period: 'p', org: 'o', role: 'r', desc: ['d1', 'd2'], links: [{ label: 'GitHub', href: 'https://x' }] }] },
+    work: { label: 'l', title: 't', slugs: [] },
+  }
+  expect(() => normalizeHome(fm)).not.toThrow()
+  const bad = (row: object) => ({ ...fm, career: { ...fm.career, rows: [{ period: 'p', org: 'o', role: 'r', ...row }] } })
+  expect(() => normalizeHome(bad({ desc: [] }))).toThrow(/career\.rows\.0\.desc/)
+  expect(() => normalizeHome(bad({ desc: 'd', links: [{ label: 'GitHub' }] }))).toThrow(/career\.rows\.0\.links\.0\.href/)
+})

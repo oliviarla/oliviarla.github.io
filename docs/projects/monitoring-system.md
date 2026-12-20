@@ -13,6 +13,9 @@ stack: [VictoriaMetrics, Promxy, vmalert, Alertmanager, Grafana]
 summary: Arcus를 운영 중인 네이버, 라인플러스의 대규모 데이터도 안정적으로 수집하는 모니터링 시스템을 설계하고 구현했습니다.
 links: []
 order: 3
+screenshot:
+  src: /images/projects/monitoring-system/dashboard.png
+  alt: Arcus와 ZooKeeper 노드 상태, CPU · 네트워크 · 메모리 · 아이템 수 · 연산 수 · 히트율 그래프를 보여 주는 Grafana 대시보드
 ---
 
 ## 01 Context

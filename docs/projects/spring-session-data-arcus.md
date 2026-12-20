@@ -18,7 +18,7 @@ order: 2
 
 ## 01 Context
 
-Arcus를 세션 저장소로 사용하는 Spring Session 라이브러리를 개발했습니다.
+Arcus를 세션 저장소로 사용할 수 있는 Spring Session 라이브러리를 개발했습니다. 이를 통해 Arcus 캐시 클러스터와 인증 시스템을 쉽게 통합할 수 있습니다.
 
 ## 02 Problem
 
@@ -28,7 +28,7 @@ Arcus를 세션 저장소로 사용하는 Spring Session 라이브러리를 개�
 
 어노테이션 기반 세션 활성화, AutoConfiguration 설정 기능을 구현하여 사용자 편의성을 증진시켰습니다.
 
-세션에 인덱스 거는 기능을 제공하기 위해 데이터 불일치 상황을 Lazy-Consistent 하게 처리했으며, 세션이 추가되거나 제거될 때 인덱스 데이터의 만료 시간을 갱신시켜 stale data가 남지 않도록 하였습니다.
+세션 인덱스 기능을 구현하면서 데이터 불일치 상황에 대해 Lazy-Consistent하게 처리했으며, 세션이 추가되거나 제거될 때 인덱스 데이터의 만료 시간을 갱신시켜 stale data가 남지 않도록 하였습니다.
 
 ## 04 Outcome
 
