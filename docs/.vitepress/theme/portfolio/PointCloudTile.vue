@@ -6,7 +6,7 @@ import { makeShape, projectPoints, type ShapeKind } from './pointClouds'
 const props = defineProps<{ kind: ShapeKind }>()
 const canvas = ref<HTMLCanvasElement | null>(null)
 const reduced = usePrefersReducedMotion()
-const INK = '#71774b' // Olive Green, the --pf-dot token
+const INK = '#d8d8d8' // light grey on the black tile, the --pf-dot token
 const BUCKETS = 6
 
 let base: Float32Array | null = null

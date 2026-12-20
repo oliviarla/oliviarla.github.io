@@ -17,6 +17,7 @@ const footer = computed(() => (page.value === 'home' ? 'home' : 'sub'))
 
 <template>
   <div class="pf">
+    <div class="pf-guides" aria-hidden="true"></div>
     <PortfolioHeader />
     <main>
       <HomePage v-if="page === 'home'" />

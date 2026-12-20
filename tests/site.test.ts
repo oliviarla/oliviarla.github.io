@@ -80,15 +80,15 @@ describe('docs home moved to /docs/', () => {
 
 describe('portfolio shell at /', () => {
   const h = () => readPage('/')
-  it('has its own title and a single light theme-color', () => {
+  it('has its own title and a single dark theme-color', () => {
     expect(h()).toContain('<title>Minkyeong Kim — Server Engineer</title>')
     expect(h().match(/name="theme-color"/g)).toHaveLength(1)
-    expect(h()).toContain('content="#f6f4f0"')
+    expect(h()).toContain('content="#090909"')
   })
   it('renders the portfolio header, not the docs chrome', () => {
     expect(h()).toContain('class="pf"')
-    expect(linkTo(h(), '/docs/', 'DOCS')).toBe(true)
-    expect(linkTo(h(), '/', 'MINKYEONG KIM')).toBe(true)
+    expect(linkTo(h(), '/docs/', 'Docs')).toBe(true)
+    expect(linkTo(h(), '/', 'Minkyeong Kim')).toBe(true)
     expect(h()).not.toContain('rag-chat')
     expect(h()).not.toContain('VPNav')
   })
@@ -147,7 +147,7 @@ describe('home page', () => {
       expect(visibleText(footer![0]), route).not.toMatch(/\b20\d\d\b/)
       expect(html, route).not.toContain('Olivia Kim')
       expect(html, route).not.toMatch(/OLIVIA KIM/i)
-      expect(html, route).toContain('MINKYEONG KIM')
+      expect(html, route).toContain('Minkyeong Kim')
     }
   })
   it('keeps the manifesto readable without JS and exposes it once to screen readers', () => {
@@ -235,7 +235,7 @@ describe('projects', () => {
     expect(caseRule('a')).toContain('underline')
     expect(caseRule('pre')).toContain('overflow-x:auto')
     expect(caseRule('\\.line-numbers-wrapper')).toContain('display:none')
-    expect(builtCss()).toMatch(/\.dark \.pf \.vp-code span\{color:var\(--shiki-light/)
+    expect(builtCss()).toMatch(/\.pf \.vp-code span\{color:var\(--shiki-dark/) // the portfolio is always dark, so code uses Shiki's dark colours
   })
   it('lets route changes jump to the top instead of animating the scroll', () => {
     expect(builtCss()).not.toMatch(/html:has\(\.pf\)\{[^}]*scroll-behavior:smooth/)
@@ -254,13 +254,20 @@ describe('projects', () => {
       'spring-session-data-arcus': ['Server · 2023/10 — Present', '설계 및 개발', 'Spring Session · Spring Boot · Java',
         'Arcus를 세션 저장소로 사용할 수 있는 Spring Session 라이브러리를 개발했습니다', '이를 통해 Arcus 캐시 클러스터와 인증 시스템을 쉽게 통합할 수 있습니다',
         '인덱스 데이터를 조회할 때 실제 없는 세션은 제거하도록 했습니다', '어노테이션 기반 세션 활성화, AutoConfiguration',
-        '세션 인덱스 기능을 구현하면서 데이터 불일치 상황에 대해 Lazy-Consistent하게 처리했으며', 'stale data가 남지 않도록'],
-      'monitoring-system': ['네이버, 라인플러스의 대규모 데이터도 안정적으로 수집', 'Prometheus에서 VictoriaMetrics 기반으로 옮겼', '디스크 사용량을 기존 대비 70% 감소'],
+        '세션 인덱스 기능을 구현하면서 데이터 불일치 상황을 Lazy-Consistent하게 처리했으며', 'stale data가 남지 않도록'],
+      // Third round of the template (2026-12-20).
+      'monitoring-system': ['Infra · 2022/07 — Present', '기능 설계 · 구현',
+        '폭발적인 디스크 용량 증가로 인해 장기 데이터를 보관하는 것이 어려웠습니다', '샘플 당 용량을 줄이고 실제 운영에서 사용하며 부족한 부분들을 보완했습니다',
+        'Prometheus에서 VictoriaMetrics 기반으로 옮겼', '네이버, 라인플러스의 대규모 데이터도 수집 가능한 것을 직접 운영하면서 확인했습니다',
+        '디스크 사용량을 기존 대비 70% 감소', 'timeout 에러가 발생하던 현상을 해결했습니다',
+        '상황에 맞는 기술을 선택해 시스템을 구성하는 것이 중요하다는 것을 배웠습니다'],
     }
     for (const [slug, lines] of Object.entries(facts)) {
       const t = visibleText(readPage(`/projects/${slug}`))
       for (const s of lines) expect(t, slug).toContain(s)
     }
+    // The card summary shows on the list, not on the case study.
+    expect(visibleText(readPage('/projects/'))).toContain('Arcus 캐시 시스템의 고객사인 네이버, 라인플러스의 대규모 데이터를 안정적으로 수집하는 모니터링 시스템을 설계하고 구현했습니다')
     expect(linkTo(readPage('/projects/spring-session-data-arcus'), 'https://github.com/jam2in/spring-session-arcus', 'GitHub')).toBe(true)
     expect(visibleText(readPage('/projects/arcus-saas'))).not.toMatch(/Opentofu|Terraform|5분 이상/)
   })
@@ -279,6 +286,11 @@ describe('projects', () => {
       expect(imgs[0], route).toContain('alt=""')
     }
     expect(readPage('/projects/arcus-saas')).not.toContain('pf-cs__shot')
+  })
+  it('numbers a card without a picture 01, 02… (a Roman "I" is a bare bar in Geist)', () => {
+    const nums = (route: string, cls: string) => [...readPage(route).matchAll(new RegExp(`<span class="${cls}"[^>]*>([^<]*)</span>`, 'g'))].map((m) => m[1])
+    expect(nums('/', 'pf-work__num')).toEqual(['01', '02'])
+    expect(nums('/projects/', 'pf-pl__num')).toEqual(['01', '02', '04'])
   })
   it('lets a card screenshot bleed off the card edge without resizing the card', () => {
     const css = builtCss()
@@ -300,10 +312,11 @@ describe('projects', () => {
   })
 })
 
-describe('forest palette', () => {
-  // Linen background, Pastel Earth surfaces, Green Kelp text, Olive Green decoration, Dark Burgundy accent.
-  const HEX = ['#f6f4f0', '#e6dfd4', '#d7cab7', '#383c23', '#55593f', '#71774b', '#3e0911']
-  const RGBA = [/^rgba\(56, 60, 35, 0?\.\d+\)$/, /^rgba\(246, 244, 240, 0?\.\d+\)$/] // Kelp and Linen with alpha
+describe('monochrome palette after polar.sh (2026-12-20)', () => {
+  // Measured on polar.sh: page #090909, panels #111/#181818, hairlines #212121/#2a2a2a, white text,
+  // greys #858585 (second lines, descriptions), #9e9e9e (long text), #7b7b7b (labels), #d8d8d8 (point clouds).
+  const HEX = ['#090909', '#111111', '#181818', '#212121', '#2a2a2a', '#ffffff', '#858585', '#9e9e9e', '#7b7b7b', '#d8d8d8']
+  const RGBA = [/^rgba\(255, 255, 255, 0?\.\d+\)$/, /^rgba\(9, 9, 9, 0?\.\d+\)$/, /^rgba\(0, 0, 0, 0?\.\d+\)$/] // white, page black and shadow with alpha
   it('uses only palette colours in portfolio code', () => {
     const files = [...walk('docs/.vitepress/theme/portfolio', '.vue'), ...walk('docs/.vitepress/theme/portfolio', '.css'),
       ...walk('docs/.vitepress/theme/portfolio', '.ts').filter((f) => !f.endsWith('.test.ts'))]
@@ -324,12 +337,29 @@ describe('forest palette', () => {
     expect(title).toBe('var(--pf-ink)')
     expect(colour(rule('\\.pf-paw\\[data-v-\\w+\\]'))).toBe(title)
   })
-  it('paints the footer name and the chosen filter in Dark Burgundy', () => {
+  it('is black with white ink, and the chosen filter is a white pill', () => {
     const css = builtCss()
-    expect(css).toMatch(/--pf-accent:\s*#3e0911/i)
-    for (const sel of ['\\.pf-ftr__mark', "\\.pf-pl__filters button\\[aria-pressed=(?:'|\")?true(?:'|\")?\\]"]) {
-      const rule = css.match(new RegExp(`${sel}\\[data-v-\\w+\\](?:\\[[^\\]]*\\])*\\{([^}]*)\\}`))?.[1] ?? ''
-      expect(rule, sel).toContain('var(--pf-accent)')
-    }
+    expect(css).toMatch(/--pf-bg:\s*#090909/i)
+    expect(css).toMatch(/--pf-ink:\s*#f{3}(?:f{3})?\b/i)
+    expect(css).toMatch(/html:has\(\.pf\) body\{[^}]*background:#090909/)
+    const rule = css.match(/\.pf-pl__filters button\[aria-pressed=(?:'|")?true(?:'|")?\]\[data-v-\w+\]\{([^}]*)\}/)?.[1] ?? ''
+    expect(rule).toContain('background:var(--pf-ink)')
+    expect(rule).toContain('color:var(--pf-bg)')
+  })
+  it('keeps Korean words whole at line ends', () => {
+    expect(builtCss().match(/\.pf\{([^}]*)\}/)?.[1]).toContain('word-break:keep-all')
+  })
+  it('always breaks the hero title after "Server", so the paws keep the upper right', () => {
+    // In Geist "Server Engineer" is about 6.9em wide and "Engineer" 4.6em; at 1200px one line ran into the trail.
+    expect(builtCss().match(/\.pf-hero__title\[data-v-\w+\]\{([^}]*)\}/)?.[1]).toContain('max-width:5.6em')
+  })
+  it('sets everything in Geist, with Geist Mono for labels and no serif face', () => {
+    const css = builtCss()
+    expect(css).toMatch(/--pf-sans:\s*"?Geist"?,/)
+    expect(css).toMatch(/--pf-mono:\s*"?Geist Mono"?,/)
+    expect(css).not.toMatch(/Bodoni|--pf-serif/)
+    const label = css.match(/\.pf \.pf-label\{([^}]*)\}/)?.[1] ?? ''
+    expect(label).toContain('var(--pf-mono)')
+    expect(label).not.toContain('uppercase')
   })
 })

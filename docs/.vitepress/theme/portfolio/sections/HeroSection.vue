@@ -28,7 +28,8 @@ defineProps<{ hero: HomeContent['hero'] }>()
 </template>
 
 <style scoped>
-.pf-hero { position: relative; height: 615px; background: var(--pf-stone); overflow: hidden }
+/* Black like the rest of the page; the text stays at the bottom left so the paws keep the upper right. */
+.pf-hero { position: relative; height: 615px; overflow: hidden; border-bottom: 1px solid var(--pf-line) }
 /* Decoration layer behind the text; it clips so nothing in it can cause horizontal scroll. */
 .pf-hero__art { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
 .pf-hero__in {
@@ -47,25 +48,17 @@ defineProps<{ hero: HomeContent['hero'] }>()
 .pf-hero__copy { max-width: 600px }
 .pf-hero__title {
   margin: 0;
-  font-family: var(--pf-serif);
+  max-width: 5.6em; /* two lines at every width: "Server Engineer" is ~6.9em in Geist, so one line would run into the paws */
+  color: var(--pf-ink);
   font-weight: 400;
-  font-style: italic;
-  font-size: clamp(52px, 7.6vw, 112px);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
+  font-size: clamp(48px, 7.2vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.04em;
 }
-.pf-hero__lead { margin: 20px 0 0; font-size: 15px; line-height: 1.75; color: var(--pf-body); max-width: 460px }
-.pf-hero__scroll {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--pf-muted);
-}
-.pf-hero__line { display: block; width: 1px; height: 64px; background: rgba(56, 60, 35, 0.15); position: relative; overflow: hidden }
+/* polar.sh's two-tone heading: the line under the white title is the same family in grey. */
+.pf-hero__lead { margin: 24px 0 0; font-size: clamp(16px, 1.25vw + 12px, 22px); line-height: 1.5; letter-spacing: -0.01em; color: var(--pf-sub); max-width: 480px }
+.pf-hero__scroll { display: flex; flex-direction: column; align-items: center; gap: 14px; font-family: var(--pf-mono); font-size: 13px; color: var(--pf-muted) }
+.pf-hero__line { display: block; width: 1px; height: 64px; background: var(--pf-line-strong); position: relative; overflow: hidden }
 .pf-hero__drop { position: absolute; inset: 0; background: var(--pf-ink); animation: pf-drop 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite }
 @keyframes pf-drop {
   0% { transform: scaleY(0); transform-origin: top }

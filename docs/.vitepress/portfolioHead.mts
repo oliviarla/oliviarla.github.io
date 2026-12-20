@@ -1,10 +1,10 @@
 import type { HeadConfig, PageData } from 'vitepress'
 
 const DOCS_THEME_COLOR = '#438bffff'
-const PORTFOLIO_THEME_COLOR = '#f6f4f0'
-/** Latin faces: Bodoni Moda for display, Inter for text. */
+const PORTFOLIO_THEME_COLOR = '#090909' // polar.sh black
+/** Latin faces (after polar.sh): Geist for everything, Geist Mono for labels and numbers. */
 export const PORTFOLIO_FONTS =
-  'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap'
+  'https://fonts.googleapis.com/css2?family=Geist:wght@300..500&family=Geist+Mono:wght@400&display=swap'
 /** Hangul face: Wanted Sans (OFL), split by unicode-range so a page fetches only the glyphs it shows. */
 export const KOREAN_FONT = 'https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css'
 const JSDELIVR = 'https://cdn.jsdelivr.net'

@@ -1,46 +1,51 @@
 /* Portfolio pages only. Everything is scoped under .pf and never reads --vp-* variables,
    so docs dark mode and docs styles stay out. */
-html:has(.pf) { color-scheme: light }
-html:has(.pf) body { background: #f6f4f0; background-image: none; color-scheme: light; letter-spacing: normal }
-/* Portfolio pages stay light even when the docs are in dark mode: keep Shiki's light token colours. */
-html.dark .pf .vp-code span { color: var(--shiki-light, inherit) }
+html:has(.pf) { color-scheme: dark }
+html:has(.pf) body { background: #090909; background-image: none; color-scheme: dark; letter-spacing: normal }
+/* The portfolio is always dark, even when the docs are in light mode: use Shiki's dark token colours. */
+.pf .vp-code span { color: var(--shiki-dark, inherit) }
 
 .pf {
-  /* Forest palette: Linen, Pastel Earth, Green Kelp, Olive Green, Dark Burgundy. */
-  --pf-bg: #f6f4f0; /* Linen: page background */
-  --pf-stone: #e6dfd4; /* Pastel Earth softened with Linen: wide surfaces (hero, footer, case study) */
-  --pf-sand: #d7cab7; /* Pastel Earth: image and code placeholders */
-  --pf-ink: #383c23; /* Green Kelp: headings, logo, text */
-  --pf-body: #383c23;
-  --pf-muted: #55593f; /* between Kelp and Olive: small labels (6.6:1 on Linen) */
-  --pf-line: rgba(56, 60, 35, 0.12);
-  --pf-dot: #71774b; /* Olive Green: decoration only, too light for small text */
-  --pf-accent: #3e0911; /* Dark Burgundy: paws, footer name, chosen filter */
+  /* Monochrome palette measured on polar.sh (2026-12-20): one black, two panel greys, two hairlines,
+     white ink and three greys for text. Paws and point clouds use the same greys, nothing else. */
+  --pf-bg: #090909; /* page */
+  --pf-panel: #111111; /* panels: portrait, card images, screenshots, interest tiles */
+  --pf-raise: #181818; /* code and hover surfaces */
+  --pf-line: #212121; /* hairlines */
+  --pf-line-strong: #2a2a2a; /* rules above lists, pill borders */
+  --pf-ink: #ffffff; /* headings, links, paws */
+  --pf-sub: #858585; /* the grey second line of a heading, card descriptions */
+  --pf-body: #9e9e9e; /* long text (7.6:1 on the page) */
+  --pf-muted: #7b7b7b; /* small mono labels (4.7:1) */
+  --pf-dot: #d8d8d8; /* point clouds */
   /* Hangul is always Wanted Sans: every stack names it before its generic family,
      because a generic family maps to the system's Korean face and would win. */
-  --pf-serif: 'Bodoni Moda', 'Wanted Sans Variable', serif; /* Latin display; stray Hangul in Wanted Sans */
-  --pf-sans: 'Inter', 'Wanted Sans Variable', system-ui, sans-serif; /* body: Latin in Inter, Hangul in Wanted Sans */
-  --pf-kr: 'Wanted Sans Variable', sans-serif; /* Korean-led headings: one face for both scripts */
+  --pf-sans: 'Geist', 'Wanted Sans Variable', system-ui, sans-serif; /* everything Latin; Hangul in Wanted Sans */
+  --pf-mono: 'Geist Mono', 'Wanted Sans Variable', ui-monospace, monospace; /* labels, numbers, periods */
+  --pf-kr: 'Wanted Sans Variable', sans-serif; /* Korean-led text: one face for both scripts */
   --pf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --pf-radius: 8px;
   min-height: 100vh;
   background: var(--pf-bg);
   color: var(--pf-ink);
   font-family: var(--pf-sans);
   font-size: 16px;
   line-height: 1.5;
-  letter-spacing: normal;
+  letter-spacing: 0.015em;
+  word-break: keep-all; /* Korean breaks between words, as in print; Latin is unaffected */
+  overflow-wrap: break-word; /* a word longer than its line may still break instead of overflowing */
   -webkit-font-smoothing: antialiased;
 }
 
 .pf a { color: var(--pf-ink); text-decoration: none }
-.pf a:hover { color: var(--pf-muted) }
+.pf a:hover { color: var(--pf-sub) }
 
 /* underline that grows on hover */
 .pf .u {
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 0% 1px;
   background-repeat: no-repeat;
-  background-position: 0 85%;
+  background-position: 0 92%;
   transition: background-size 0.5s var(--pf-ease);
 }
 .pf .u:hover { background-size: 100% 1px }
@@ -51,7 +56,49 @@ html.dark .pf .vp-code span { color: var(--shiki-light, inherit) }
 
 .pf .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
 
-.pf .pf-label { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pf-muted) }
+/* Small labels and numbers: Geist Mono in grey, as polar.sh numbers its cards. */
+.pf .pf-label { font-family: var(--pf-mono); font-size: 13px; letter-spacing: 0; color: var(--pf-muted) }
+
+/* White pill, polar.sh's main button. */
+.pf .pf-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--pf-ink);
+  color: var(--pf-bg);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.pf .pf-pill:hover { background: var(--pf-dot); color: var(--pf-bg) }
+
+/* Text link with an arrow, polar.sh's "Learn more →". */
+.pf .pf-more { font-family: var(--pf-sans); font-size: 16px; letter-spacing: 0.015em; color: var(--pf-ink) }
 
 .pf .pf-wrap { max-width: 1440px; margin: 0 auto; padding-left: 40px; padding-right: 40px }
+@media (min-width: 1200px) { .pf .pf-wrap { padding-left: 80px; padding-right: 80px } }
 @media (max-width: 640px) { .pf .pf-wrap { padding-left: 20px; padding-right: 20px } }
+
+/* polar.sh's thin full-height grid lines, 40px outside the text column. Wide screens only: on narrower
+   ones the margin is too small for a line to sit beside the text. Fixed, so it never adds scroll. */
+.pf .pf-guides { display: none }
+@media (min-width: 1200px) {
+  .pf .pf-guides {
+    display: block;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 40px;
+    right: 40px;
+    max-width: 1360px;
+    margin: 0 auto;
+    border-left: 1px solid var(--pf-line);
+    border-right: 1px solid var(--pf-line);
+    pointer-events: none;
+    z-index: 0;
+  }
+}

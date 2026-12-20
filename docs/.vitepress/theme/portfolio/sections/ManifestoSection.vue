@@ -17,6 +17,7 @@ defineProps<{ manifesto: HomeContent['manifesto'] }>()
 <style scoped>
 .pf-mf__in { padding-top: 180px; padding-bottom: 200px; display: flex; flex-wrap: wrap; gap: 32px 40px }
 .pf-mf__label { margin: 0; flex: 0 0 200px; padding-top: 14px }
+/* White on black; the scroll reveal fades unread words, which reads as polar.sh's grey second tone. */
 .pf-mf__text {
   margin: 0;
   flex: 1 1 640px;
@@ -25,7 +26,7 @@ defineProps<{ manifesto: HomeContent['manifesto'] }>()
   font-family: var(--pf-kr);
   font-weight: 400;
   font-size: clamp(28px, 3.3vw, 48px);
-  line-height: 1.6;
+  line-height: 1.55;
   letter-spacing: -0.02em;
 }
 @media (max-width: 640px) { .pf-mf__in { padding-top: 120px; padding-bottom: 140px } }

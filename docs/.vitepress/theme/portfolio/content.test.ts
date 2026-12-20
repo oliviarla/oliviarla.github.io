@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { filterProjects, normalizeHome, pickProjects, toProjects, toRoman } from './content'
+import { filterProjects, normalizeHome, pickProjects, toProjects, cardNumber } from './content'
 
 const raw = (url: string, fm: Record<string, unknown>) => ({ url, frontmatter: fm } as any)
 const base = { title: 'T', category: 'Server', period: 'P', role: 'R', stack: ['Java'], summary: 'S', links: [], order: 1 } // no team: dropped 2026-12-18
@@ -45,7 +45,7 @@ it('picks projects by slug in the given order and rejects unknown slugs', () => 
 it('normalizeHome names the missing key', () => {
   expect(() => normalizeHome({ hero: {} })).toThrow(/hero\.eyebrow/)
 })
-it('toRoman', () => expect([1, 2, 3, 4].map(toRoman)).toEqual(['I', 'II', 'III', 'IV']))
+it('cardNumber', () => expect([1, 2, 10].map(cardNumber)).toEqual(['01', '02', '10']))
 it('lets a career row leave out the stack (a school row has none)', () => {
   const fm = {
     hero: { eyebrow: 'e', kicker: 'k', title: 't', lead: 'l' },

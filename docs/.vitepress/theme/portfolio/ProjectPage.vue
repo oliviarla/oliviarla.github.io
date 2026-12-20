@@ -41,7 +41,7 @@ const meta = computed(() => {
         </dl>
         <Content class="pf-case" />
       </div>
-      <nav class="pf-label pf-cs__back" aria-label="프로젝트 이동">
+      <nav class="pf-cs__back" aria-label="프로젝트 이동">
         <a class="u" href="/projects/">← All projects</a>
         <a class="u" href="/">← Back to home</a>
       </nav>
@@ -50,71 +50,74 @@ const meta = computed(() => {
 </template>
 
 <style scoped>
-.pf-cs { background: var(--pf-stone) }
 .pf-cs__in { padding-top: 140px; padding-bottom: 140px; display: flex; flex-direction: column; gap: 64px }
-.pf-cs__head { display: flex; flex-direction: column; gap: 28px }
+.pf-cs__head { display: flex; flex-direction: column; gap: 24px }
 .pf-cs__head .pf-label { margin: 0 }
-.pf-cs__title {
+.pf-cs__title { margin: 0; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 1.05; letter-spacing: -0.04em }
+/* After polar.sh: the screen rises out of a framed near-black panel and sits on its bottom edge, shown whole. */
+.pf-cs__shot {
   margin: 0;
-  font-family: var(--pf-kr);
-  font-weight: 400;
-  font-size: clamp(40px, 5.2vw, 80px);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  padding: clamp(20px, 4.5vw, 64px) clamp(16px, 4.5vw, 64px) 0;
+  background: var(--pf-panel);
+  border: 1px solid var(--pf-line);
+  border-radius: 12px;
+  overflow: hidden;
 }
-/* The screen rises out of a sand panel and sits on its bottom edge, shown whole so it stays readable. */
-.pf-cs__shot { margin: 0; padding: clamp(20px, 4.5vw, 64px) clamp(16px, 4.5vw, 64px) 0; background: var(--pf-sand); overflow: hidden }
 .pf-cs__shot a { display: block }
-.pf-cs__shot img { display: block; width: 100%; max-width: none; height: auto; border-radius: 10px 10px 0 0; box-shadow: 0 28px 56px -28px rgba(56, 60, 35, 0.55), 0 0 0 1px rgba(56, 60, 35, 0.14) }
+.pf-cs__shot img { display: block; width: 100%; max-width: none; height: auto; border-radius: 8px 8px 0 0; box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.1) }
 .pf-cs__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px 64px; align-items: start }
-.pf-cs__meta { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--pf-ink) }
-.pf-cs__meta div { padding: 18px 0; border-bottom: 1px solid rgba(56, 60, 35, 0.14) }
-.pf-cs__meta dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pf-muted) }
-.pf-cs__meta dd { margin: 6px 0 0; font-size: 15px; display: flex; flex-wrap: wrap; gap: 4px 16px }
+.pf-cs__meta { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--pf-line-strong) }
+.pf-cs__meta div { padding: 18px 0; border-bottom: 1px solid var(--pf-line) }
+.pf-cs__meta dt { font-family: var(--pf-mono); font-size: 13px; color: var(--pf-muted) }
+.pf-cs__meta dd { margin: 6px 0 0; font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 16px }
 /* Markdown body: each "## 0N Heading" sits in the left column, its text in the right. */
-.pf-case { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-top: 1px solid var(--pf-ink) }
+.pf-case { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-top: 1px solid var(--pf-line-strong) }
 /* <Content> wraps the markdown in its own <div>; let its children join this grid. */
 .pf-case :deep(> div) { display: contents }
 .pf-case :deep(h2) {
   grid-column: 1;
   margin: 0;
-  padding: 32px 40px 32px 0;
-  border-top: 1px solid rgba(56, 60, 35, 0.14);
-  font-family: var(--pf-serif);
+  padding: 30px 40px 30px 0;
+  border-top: 1px solid var(--pf-line);
+  font-family: var(--pf-sans);
   font-weight: 400;
-  font-size: 26px;
-  line-height: 1.2;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 .pf-case :deep(h2:first-child), .pf-case :deep(h2:first-child + *) { border-top: 0 }
-.pf-case :deep(> div > :not(h2)) { grid-column: 2; margin: 0; padding-bottom: 16px; font-size: 15px; line-height: 1.85; color: var(--pf-body) }
-.pf-case :deep(h2 + *) { padding-top: 32px; border-top: 1px solid rgba(56, 60, 35, 0.14) }
+.pf-case :deep(> div > :not(h2)) { grid-column: 2; margin: 0; padding-bottom: 16px; font-size: 17px; line-height: 1.8; color: var(--pf-body) }
+.pf-case :deep(h2 + *) { padding-top: 32px; border-top: 1px solid var(--pf-line) }
 .pf-case :deep(.header-anchor) { display: none }
 /* Ordinary markdown inside a section: lists, links, code, images, tables, quotes. */
 .pf-case :deep(ul), .pf-case :deep(ol) { padding-left: 1.25em }
 .pf-case :deep(ul) { list-style: disc }
 .pf-case :deep(ol) { list-style: decimal }
 .pf-case :deep(li + li) { margin-top: 4px }
+.pf-case :deep(li::marker) { color: var(--pf-muted) }
 .pf-case :deep(a) { color: var(--pf-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
-.pf-case :deep(strong) { color: var(--pf-ink); font-weight: 600 }
+.pf-case :deep(strong) { color: var(--pf-ink); font-weight: 500 }
 .pf-case :deep(code) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Wanted Sans Variable', monospace;
-  font-size: 0.88em;
+  font-family: var(--pf-mono);
+  font-size: 0.86em;
   padding: 0.12em 0.38em;
-  border-radius: 3px;
-  background: var(--pf-sand);
+  border-radius: 4px;
+  background: var(--pf-raise);
+  color: var(--pf-dot);
 }
-.pf-case :deep(div[class*='language-']) { position: relative; background: var(--pf-sand); border-radius: 4px }
+.pf-case :deep(div[class*='language-']) { position: relative; background: var(--pf-panel); border: 1px solid var(--pf-line); border-radius: var(--pf-radius) }
 /* Space below a code block goes outside its background. */
 .pf-case :deep(> div > div[class*='language-']) { padding-bottom: 0; margin-bottom: 16px }
 .pf-case :deep(pre) { margin: 0; padding: 18px 22px; overflow-x: auto; font-size: 13px; line-height: 1.7 }
-.pf-case :deep(pre code) { padding: 0; background: none; font-size: inherit }
+.pf-case :deep(pre code) { padding: 0; background: none; font-size: inherit; color: inherit }
 .pf-case :deep(.line-numbers-wrapper), .pf-case :deep(.lang), .pf-case :deep(button.copy) { display: none }
-.pf-case :deep(img) { display: block; max-width: 100%; height: auto }
+.pf-case :deep(img) { display: block; max-width: 100%; height: auto; border-radius: var(--pf-radius) }
 .pf-case :deep(table) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse }
-.pf-case :deep(th), .pf-case :deep(td) { padding: 8px 16px 8px 0; border-bottom: 1px solid rgba(56, 60, 35, 0.14); text-align: left }
-.pf-case :deep(blockquote) { border-left: 1px solid var(--pf-ink); padding-left: 18px; color: var(--pf-muted) }
-.pf-cs__back { display: flex; flex-wrap: wrap; gap: 8px 32px }
-.pf-cs__back a { padding: 15px 0; color: var(--pf-ink) }
+.pf-case :deep(th), .pf-case :deep(td) { padding: 8px 16px 8px 0; border-bottom: 1px solid var(--pf-line); text-align: left }
+.pf-case :deep(th) { color: var(--pf-ink); font-weight: 500 }
+.pf-case :deep(blockquote) { border-left: 1px solid var(--pf-line-strong); padding-left: 18px; color: var(--pf-sub) }
+.pf-cs__back { display: flex; flex-wrap: wrap; gap: 8px 32px; font-family: var(--pf-sans); font-size: 16px }
+.pf-cs__back a { padding: 12px 0; color: var(--pf-ink) }
 @media (max-width: 860px) {
   .pf-cs__grid, .pf-case { grid-template-columns: minmax(0, 1fr) }
   .pf-case :deep(> div > :not(h2)) { grid-column: 1 }

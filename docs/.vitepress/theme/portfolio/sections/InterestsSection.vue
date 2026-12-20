@@ -33,13 +33,13 @@ defineProps<{ interests: HomeContent['interests'] }>()
 .pf-int { border-top: 1px solid var(--pf-line) }
 .pf-int__in { padding-top: 140px; padding-bottom: 140px }
 .pf-int__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 64px }
-.pf-int__intro { margin: 0; max-width: 380px; font-size: 15px; line-height: 1.8; color: var(--pf-body) }
+.pf-int__intro { margin: 0; max-width: 400px; font-size: 16px; line-height: 1.7; color: var(--pf-sub) }
 .pf-int__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 40px 16px }
-.pf-int__tile { display: flex; flex-direction: column; gap: 18px }
-.pf-int__art { position: relative; aspect-ratio: 3 / 4; background: var(--pf-stone); overflow: hidden }
-.pf-int__num { position: absolute; top: 16px; left: 18px; font-family: var(--pf-serif); font-size: 22px }
+.pf-int__tile { display: flex; flex-direction: column; gap: 20px }
+.pf-int__art { position: relative; aspect-ratio: 3 / 4; background: var(--pf-panel); border: 1px solid var(--pf-line); border-radius: var(--pf-radius); overflow: hidden }
+.pf-int__num { position: absolute; top: 16px; left: 18px; font-family: var(--pf-mono); font-size: 13px; color: var(--pf-muted) }
 .pf-int__text { display: flex; flex-direction: column; gap: 8px }
-.pf-int__name { margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.5 }
-.pf-int__desc { margin: 0; font-size: 14px; line-height: 1.7; color: var(--pf-muted) }
+.pf-int__name { margin: 0; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.35 }
+.pf-int__desc { margin: 0; font-size: 15px; line-height: 1.65; color: var(--pf-sub) }
 @media (max-width: 640px) { .pf-int__in { padding-top: 96px; padding-bottom: 96px } }
 </style>

@@ -110,9 +110,7 @@ export function pickProjects(list: ProjectMeta[], slugs: string[]): ProjectMeta[
   })
 }
 
-const ROMAN: [number, string][] = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]
-export function toRoman(n: number): string {
-  let out = ''
-  for (const [v, s] of ROMAN) while (n >= v) { out += s; n -= v }
-  return out
+/** A card's number when it has no picture: 1 → "01", as polar.sh numbers its cards. */
+export function cardNumber(n: number): string {
+  return String(n).padStart(2, '0')
 }

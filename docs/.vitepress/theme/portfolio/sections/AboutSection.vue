@@ -39,10 +39,17 @@ defineProps<{ about: HomeContent['about'] }>()
   gap: 64px;
   align-items: start;
 }
-.pf-about__portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--pf-sand) }
+.pf-about__portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--pf-panel);
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius);
+}
 .pf-about__body { display: flex; flex-direction: column; gap: 36px; padding-top: 4px }
-.pf-about__head :deep(.pf-sh__title) { font-size: clamp(48px, 5.6vw, 84px) }
-.pf-about__text { display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 1.9; color: var(--pf-body); max-width: 620px }
+.pf-about__text { display: flex; flex-direction: column; gap: 18px; font-size: 17px; line-height: 1.8; color: var(--pf-body); max-width: 620px }
 .pf-about__text p { margin: 0 }
 .pf-about__facts {
   margin: 0;
@@ -53,10 +60,10 @@ defineProps<{ about: HomeContent['about'] }>()
   border-top: 1px solid var(--pf-line);
 }
 .pf-about__facts div { padding: 18px 0; border-bottom: 1px solid var(--pf-line) }
-.pf-about__facts dt { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pf-muted) }
-.pf-about__facts dd { margin: 6px 0 0; font-size: 15px }
-.pf-about__links { display: flex; flex-wrap: wrap; gap: 0 32px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase }
-.pf-about__links a { padding: 15px 0 }
+.pf-about__facts dt { font-family: var(--pf-mono); font-size: 13px; color: var(--pf-muted) }
+.pf-about__facts dd { margin: 6px 0 0; font-size: 16px }
+.pf-about__links { display: flex; flex-wrap: wrap; gap: 0 32px; font-size: 16px }
+.pf-about__links a { padding: 12px 0 }
 @media (max-width: 860px) { .pf-about__in { grid-template-columns: 1fr } }
 @media (max-width: 640px) { .pf-about__in { padding-top: 96px; padding-bottom: 96px } }
 </style>

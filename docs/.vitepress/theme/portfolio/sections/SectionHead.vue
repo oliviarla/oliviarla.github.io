@@ -13,15 +13,8 @@ defineProps<{ label: string; title: string; intro?: string }>()
 </template>
 
 <style scoped>
-.pf-sh { display: flex; flex-direction: column; gap: 28px }
+.pf-sh { display: flex; flex-direction: column; gap: 20px }
 .pf-sh__label { margin: 0 }
-.pf-sh__title {
-  margin: 0;
-  font-family: var(--pf-serif);
-  font-weight: 400;
-  font-size: clamp(44px, 5.2vw, 80px);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
-}
-.pf-sh__intro { margin: 0; font-size: 15px; line-height: 1.8; color: var(--pf-body); max-width: 520px }
+.pf-sh__title { margin: 0; font-weight: 400; font-size: clamp(36px, 3.4vw, 52px); line-height: 1.1; letter-spacing: -0.03em }
+.pf-sh__intro { margin: 0; font-size: 18px; line-height: 1.6; color: var(--pf-sub); max-width: 520px }
 </style>
