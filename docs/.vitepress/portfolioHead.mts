@@ -1,7 +1,7 @@
 import type { HeadConfig, PageData } from 'vitepress'
 
-const DOCS_THEME_COLOR = '#438bffff'
-const PORTFOLIO_THEME_COLOR = '#090909' // polar.sh black
+import { THEME_COLORS } from './theme/appearance'
+
 /** Latin faces (after polar.sh): Geist for everything, Geist Mono for labels and numbers,
  *  and Bodoni Moda for titles: italic for the hero's "Server Engineer" only, upright elsewhere (user, 2026-12-21). */
 export const PORTFOLIO_FONTS =
@@ -22,12 +22,13 @@ function isOwned([tag, attrs]: HeadConfig): boolean {
   return false
 }
 
-/** VitePress transformPageData hook: per-page theme-color, and fonts + og tags on portfolio pages. */
+/** VitePress transformPageData hook: theme-color on every page, and fonts + og tags on portfolio pages. */
 export function withPortfolioHead(pageData: PageData): void {
   const fm = pageData.frontmatter
   const head: HeadConfig[] = ((fm.head ?? []) as HeadConfig[]).filter((h) => !isOwned(h))
   const portfolio = fm.layout === 'portfolio'
-  head.push(['meta', { name: 'theme-color', content: portfolio ? PORTFOLIO_THEME_COLOR : DOCS_THEME_COLOR }])
+  // Every page starts dark (#090909); the mode script retints it when the visitor chose light.
+  head.push(['meta', { name: 'theme-color', content: THEME_COLORS.dark }])
   if (portfolio) {
     head.push(
       ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],

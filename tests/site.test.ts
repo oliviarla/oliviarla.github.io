@@ -106,11 +106,35 @@ describe('docs home moved to /docs/', () => {
   })
 })
 
+describe('one remembered mode for the whole site (2026-12-21)', () => {
+  const hex = (v: string) => { const m = v.trim().toLowerCase(); return /^#[0-9a-f]{3}$/.test(m) ? '#' + [...m.slice(1)].map((c) => c + c).join('') : m }
+  const tokens = (selector: string) => {
+    const rules = [...builtCss().matchAll(/([^{}]+)\{([^{}]*--pf-bg:[^{}]*)\}/g)].filter((m) => m[1].trim() === selector)
+    expect(rules, selector).toHaveLength(1)
+    return Object.fromEntries([...rules[0][2].matchAll(/--pf-([\w-]+):([^;]+)/g)].map((m) => [m[1], hex(m[2])]))
+  }
+  it('starts every page dark from its own head script, not VitePress\'s', () => {
+    for (const route of ['/', '/backend/', '/projects/arcus-saas']) {
+      const html = readPage(route)
+      expect(html, route).toContain('mk-appearance')
+      expect(html, route).not.toContain('id="check-dark-mode"')
+      expect(html.match(/<meta[^>]*name="theme-color"/g), route).toHaveLength(1) // the head script names it too, so count tags
+      expect(html, route).toContain('content="#090909"')
+    }
+  })
+  it('defines the light palette on :root and the dark palette on html.dark', () => {
+    expect(tokens(':root')).toMatchObject({ bg: '#ffffff', panel: '#f5f5f5', raise: '#eeeeee', line: '#e8e8e8', 'line-strong': '#dddddd',
+      ink: '#090909', sub: '#6b6b6b', body: '#575757', muted: '#707070', dot: '#2a2a2a' })
+    expect(tokens('html.dark')).toMatchObject({ bg: '#090909', panel: '#111111', raise: '#181818', line: '#212121', 'line-strong': '#2a2a2a',
+      ink: '#ffffff', sub: '#858585', body: '#9e9e9e', muted: '#7b7b7b', dot: '#d8d8d8' })
+  })
+})
+
 describe('portfolio shell at /', () => {
   const h = () => readPage('/')
   it('has its own title and a single dark theme-color', () => {
     expect(h()).toContain('<title>Minkyeong Kim — Server Engineer</title>')
-    expect(h().match(/name="theme-color"/g)).toHaveLength(1)
+    expect(h().match(/<meta[^>]*name="theme-color"/g)).toHaveLength(1) // the mode script names it too, so count tags
     expect(h()).toContain('content="#090909"')
   })
   it('renders the portfolio header, not the docs chrome', () => {
@@ -315,7 +339,8 @@ describe('projects', () => {
     expect(caseRule('a')).toContain('underline')
     expect(caseRule('pre')).toContain('overflow-x:auto')
     expect(caseRule('\\.line-numbers-wrapper')).toContain('display:none')
-    expect(builtCss()).toMatch(/\.pf \.vp-code span\{color:var\(--shiki-dark/) // the portfolio is always dark, so code uses Shiki's dark colours
+    // Since light mode (2026-12-21) code follows html.dark like the docs, so the old always-dark override is gone.
+    expect(builtCss()).not.toMatch(/\.pf \.vp-code span\{color:var\(--shiki-dark/)
   })
   it('lets route changes jump to the top instead of animating the scroll', () => {
     expect(builtCss()).not.toMatch(/html:has\(\.pf\)\{[^}]*scroll-behavior:smooth/)
@@ -490,7 +515,7 @@ describe('monochrome palette after polar.sh (2026-12-20)', () => {
     const css = builtCss()
     expect(css).toMatch(/--pf-bg:\s*#090909/i)
     expect(css).toMatch(/--pf-ink:\s*#f{3}(?:f{3})?\b/i)
-    expect(css).toMatch(/html:has\(\.pf\) body\{[^}]*background:#090909/)
+    expect(css).toMatch(/html:has\(\.pf\) body\{[^}]*background:var\(--pf-bg\)/) // #090909 in dark, see the token test
     const rule = css.match(/\.pf-pl__filters button\[aria-pressed=(?:'|")?true(?:'|")?\]\[data-v-\w+\]\{([^}]*)\}/)?.[1] ?? ''
     expect(rule).toContain('background:var(--pf-ink)')
     expect(rule).toContain('color:var(--pf-bg)')

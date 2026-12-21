@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
 import { createSidebars } from './navigation.mjs'
 import { withPortfolioHead } from './portfolioHead.mjs'
+import { APPEARANCE_SCRIPT } from './theme/appearance'
 
 export default defineConfig({
   lang: 'ko-KR',
@@ -10,10 +11,14 @@ export default defineConfig({
   lastUpdated: true,
   // `_` project files are list-only cards (see theme/portfolio/projects.data.ts)
   srcExclude: ['projects/_*.md'],
+  // One site-wide mode that starts dark and keeps the visitor's pick; VitePress's own switch would store
+  // "auto" and follow the device (user, 2026-12-21). See theme/appearance.ts.
+  appearance: false,
   head: [
-    ['meta', { property: 'og:locale', content: 'ko_KR' }]
+    ['meta', { property: 'og:locale', content: 'ko_KR' }],
+    ['script', {}, APPEARANCE_SCRIPT]
   ],
-  // theme-color differs per page (light on portfolio pages), so it lives in portfolioHead.mts
+  // theme-color and the portfolio's fonts and og tags are added per page in portfolioHead.mts
   transformPageData: withPortfolioHead,
   markdown: {
     lineNumbers: true

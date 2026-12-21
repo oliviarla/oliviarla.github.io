@@ -27,10 +27,10 @@ it('loads Wanted Sans for Hangul and no Noto face on portfolio pages', () => {
   expect(head).toContainEqual(['link', { rel: 'preconnect', href: 'https://cdn.jsdelivr.net', crossorigin: '' }])
 })
 
-it('keeps docs pages on the docs theme-color with no extra tags', () => {
+it('gives docs pages the same dark theme-color as the portfolio, which the mode script retints in light', () => {
   const pd: any = { frontmatter: {} }
   withPortfolioHead(pd)
-  expect(pd.frontmatter.head).toEqual([['meta', { name: 'theme-color', content: '#438bffff' }]])
+  expect(metas(pd.frontmatter.head, 'theme-color')).toEqual([['meta', { name: 'theme-color', content: '#090909' }]])
 })
 
 it('is idempotent', () => {

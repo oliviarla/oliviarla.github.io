@@ -1,0 +1,39 @@
+/* Site-wide design tokens, shared by the portfolio (.pf) and the docs (mapped onto --vp-* in custom.css).
+   Two palettes on <html>: light here, dark on html.dark. appearance.ts puts the class on before the
+   first paint; the site starts dark and keeps the visitor's choice (user, 2026-12-21).
+   Monochrome after polar.sh (2026-12-20): one page colour, two panel greys, two hairlines, ink and three
+   greys for text. Light mirrors dark with the same contrast: long text 7:1 or more, small labels 4.5:1 or more. */
+:root {
+  color-scheme: light;
+  --pf-bg: #ffffff; /* page */
+  --pf-panel: #f5f5f5; /* panels: card images, screenshots, interest tiles, code */
+  --pf-raise: #eeeeee; /* code and hover surfaces */
+  --pf-line: #e8e8e8; /* hairlines */
+  --pf-line-strong: #dddddd; /* rules above lists, pill and toggle borders */
+  --pf-ink: #090909; /* headings, links, paws */
+  --pf-sub: #6b6b6b; /* the grey second line of a heading, card descriptions (5.3:1) */
+  --pf-body: #575757; /* long text (7.2:1) */
+  --pf-muted: #707070; /* small mono labels (4.9:1) */
+  --pf-dot: #2a2a2a; /* point clouds */
+  /* Hangul is always Wanted Sans: every stack names it before its generic family,
+     because a generic family maps to the system's Korean face and would win. */
+  --pf-sans: 'Geist', 'Wanted Sans Variable', system-ui, sans-serif; /* everything Latin; Hangul in Wanted Sans */
+  --pf-mono: 'Geist Mono', 'Wanted Sans Variable', ui-monospace, monospace; /* labels, numbers, periods, code */
+  --pf-kr: 'Wanted Sans Variable', sans-serif; /* Korean-led text: one face for both scripts */
+  --pf-serif: 'Bodoni Moda', 'Wanted Sans Variable', serif; /* hero, section and page titles: the first design's magazine-like face (user, 2026-12-20); italic on the hero only (2026-12-21) */
+  --pf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --pf-radius: 8px;
+}
+html.dark {
+  color-scheme: dark;
+  --pf-bg: #090909;
+  --pf-panel: #111111;
+  --pf-raise: #181818;
+  --pf-line: #212121;
+  --pf-line-strong: #2a2a2a;
+  --pf-ink: #ffffff;
+  --pf-sub: #858585;
+  --pf-body: #9e9e9e; /* 7.6:1 on the page */
+  --pf-muted: #7b7b7b; /* 4.7:1 */
+  --pf-dot: #d8d8d8;
+}
