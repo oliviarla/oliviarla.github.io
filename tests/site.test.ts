@@ -155,6 +155,29 @@ describe('docs on the portfolio design (2026-12-21)', () => {
   })
 })
 
+describe('one site-wide head, the same on every page (final review, 2026-12-22)', () => {
+  const ROUTES = ['/', '/backend/', '/projects/arcus-saas', '/404']
+  const geist = (h: string) => [...h.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="(https:\/\/fonts\.googleapis\.com\/css2\?family=Geist[^"]*)"/g)].map((m) => m[1])
+  it('puts theme-color above the mode script, so the script can retint it before the first paint', () => {
+    for (const route of ROUTES) {
+      const h = readPage(route)
+      const meta = h.search(/<meta[^>]*name="theme-color"/), script = h.indexOf('mk-appearance') // VitePress minifies the inline script, so match the key alone
+      expect(meta, route).toBeGreaterThan(-1)
+      expect(script, route).toBeGreaterThan(meta)
+    }
+  })
+  it('links the same Geist stylesheet everywhere, so moving between portfolio and docs never swaps it', () => {
+    const links = ROUTES.map((r) => geist(readPage(r)))
+    for (const [i, l] of links.entries()) expect(l, ROUTES[i]).toHaveLength(1)
+    expect(new Set(links.flat()).size).toBe(1)
+    for (const r of ROUTES) expect(readPage(r), r).toContain('WantedSansVariable.css')
+  })
+  it('adds Bodoni as its own stylesheet on portfolio pages only', () => {
+    expect(readPage('/')).toMatch(/<link[^>]*rel="stylesheet"[^>]*href="https:\/\/fonts\.googleapis\.com\/css2\?family=Bodoni\+Moda/)
+    expect(readPage('/backend/')).not.toContain('Bodoni')
+  })
+})
+
 describe('a paw favicon on every page (2026-12-21)', () => {
   it('links the SVG, the ICO and the Apple touch icon from the portfolio and the docs', () => {
     for (const route of ['/', '/backend/']) {

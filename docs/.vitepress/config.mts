@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitepress'
 import { createSidebars } from './navigation.mjs'
-import { withPortfolioHead } from './portfolioHead.mjs'
-import { APPEARANCE_SCRIPT } from './theme/appearance'
+import { SITE_FONT_HEAD, withPortfolioHead } from './portfolioHead.mjs'
+import { APPEARANCE_SCRIPT, THEME_COLORS } from './theme/appearance'
 
 export default defineConfig({
   lang: 'ko-KR',
@@ -16,13 +16,18 @@ export default defineConfig({
   appearance: false,
   head: [
     ['meta', { property: 'og:locale', content: 'ko_KR' }],
+    // Site-level head is rendered once and left alone on client navigation (a page's own head is diffed and
+    // re-created), so the tags every page shares live here. theme-color comes first: the mode script below
+    // retints it at once for a light visitor, and the toggle's retint survives navigation.
+    ['meta', { name: 'theme-color', content: THEME_COLORS.dark }],
+    ['script', {}, APPEARANCE_SCRIPT],
     // A white paw on black (design/favicon/render.mjs makes the ICO and the touch icon from the SVG)
     ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
     ['link', { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }],
     ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
-    ['script', {}, APPEARANCE_SCRIPT]
+    ...SITE_FONT_HEAD
   ],
-  // theme-color and the portfolio's fonts and og tags are added per page in portfolioHead.mts
+  // Bodoni and the og tags are added to portfolio pages in portfolioHead.mts
   transformPageData: withPortfolioHead,
   markdown: {
     lineNumbers: true

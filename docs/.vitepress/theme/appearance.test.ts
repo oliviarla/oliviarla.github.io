@@ -36,12 +36,11 @@ describe('the head script', () => {
     runScript(d.doc, fakeStorage())
     expect(d.classes.has('dark')).toBe(true)
   })
-  it("stays light only for 'light'", () => {
+  it("stays light only for 'light', and retints the browser bar at once (the meta sits above the script)", () => {
     const d = fakeDoc()
     runScript(d.doc, fakeStorage({ [APPEARANCE_KEY]: 'light' }))
     expect(d.classes.has('dark')).toBe(false)
-    d.fire('DOMContentLoaded')
-    expect(d.meta.content).toBe('#ffffff')
+    expect(d.meta.content).toBe('#ffffff') // no DOMContentLoaded: that waits for every module script, a black bar until then
   })
   it('ignores the old VitePress setting', () => {
     for (const old of ['light', 'auto']) {
