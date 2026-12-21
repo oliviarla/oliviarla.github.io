@@ -120,6 +120,41 @@ describe('docs home moved to /docs/', () => {
   })
 })
 
+describe('docs on the portfolio design (2026-12-21)', () => {
+  const nav = () => readPage('/backend/').match(/<header class="VPNav"[\s\S]*?<\/header>/)?.[0] ?? ''
+  it('puts the mode toggle and a "Minkyeong Kim" pill in the docs header', () => {
+    expect(nav()).toContain('class="mk-toggle"')
+    expect(linkTo(nav(), '/', 'Minkyeong Kim')).toBe(true)
+  })
+  it('titles the docs "Footprint" with no emoji', () => {
+    const title = nav().match(/<span[^>]*>([^<]*Footprint[^<]*)<\/span>/)?.[1]
+    expect(title?.trim()).toBe('Footprint')
+    expect(readPage('/backend/')).not.toContain('🐾')
+  })
+  it('drops the social icons and VitePress\'s own mode switch', () => {
+    const h = readPage('/backend/')
+    for (const c of ['VPSocialLink', 'VPNavBarAppearance', 'VPSwitchAppearance']) expect(h, c).not.toContain(c)
+  })
+  it('leaves none of the old green and orange, and no Noto face, in the built CSS', () => {
+    const css = builtCss().toLowerCase()
+    const old = ['#176b5b', '#23816f', '#0f584b', '#62c5af', '#82d7c4', '#45a993', '#e56b36', '#c9572e', '#f19a71', '#438bff', '#fbfaf6', '#111916']
+    expect(old.filter((c) => css.includes(c))).toEqual([])
+    // The dropped face was Noto Sans KR. VitePress's own default stack (overridden by --pf-sans) still names "Noto Color Emoji".
+    expect(css.includes('noto sans')).toBe(false)
+  })
+  it('maps VitePress\'s colours and fonts onto the portfolio tokens', () => {
+    const css = builtCss()
+    expect(css).toMatch(/--vp-c-brand-1:\s*var\(--pf-ink\)/) // the minifier keeps the space in custom properties
+    expect(css).toMatch(/--vp-font-family-base:\s*var\(--pf-sans\)/)
+  })
+  it('always underlines links in doc text and sets bold at 600', () => {
+    const css = builtCss()
+    const rule = (sel: string) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, s]) => s.split(',').some((x) => x.trim() === sel)).map(([, , b]) => b).join(';')
+    expect(rule('.vp-doc a')).toMatch(/text-decoration(?:-line)?:underline/)
+    expect(rule('.vp-doc strong')).toContain('font-weight:600')
+  })
+})
+
 describe('one remembered mode for the whole site (2026-12-21)', () => {
   const hex = (v: string) => { const m = v.trim().toLowerCase(); return /^#[0-9a-f]{3}$/.test(m) ? '#' + [...m.slice(1)].map((c) => c + c).join('') : m }
   const tokens = (selector: string) => {

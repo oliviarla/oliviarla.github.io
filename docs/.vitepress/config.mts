@@ -24,9 +24,10 @@ export default defineConfig({
     lineNumbers: true
   },
   themeConfig: {
-    siteTitle: '🐾 Footprint',
+    // The header follows the portfolio's (user, 2026-12-21): the title, search, then the mode toggle and a
+    // "Minkyeong Kim →" pill from FootprintLayout's nav-bar-content-after slot. No nav items or social icons.
+    siteTitle: 'Footprint',
     logoLink: '/docs/',
-    nav: [{ text: 'Minkyeong Kim', link: '/' }],
     sidebar: createSidebars(),
     outline: {
       level: [2, 3],
@@ -52,10 +53,6 @@ export default defineConfig({
         }
       }
     },
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/oliviarla' },
-      { icon: 'linkedin', link: 'https://www.linkedin.com/in/imoliviarla/' }
-    ],
     lastUpdated: {
       text: '마지막 수정'
     },
@@ -64,9 +61,6 @@ export default defineConfig({
       next: '다음 문서'
     },
     returnToTopLabel: '맨 위로',
-    sidebarMenuLabel: '메뉴',
-    darkModeSwitchLabel: '테마',
-    lightModeSwitchTitle: '라이트 모드로 전환',
-    darkModeSwitchTitle: '다크 모드로 전환'
+    sidebarMenuLabel: '메뉴'
   }
 })

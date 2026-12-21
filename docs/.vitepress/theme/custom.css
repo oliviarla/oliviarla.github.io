@@ -1,72 +1,446 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap');
+/* The docs on the portfolio's design (user, 2026-12-21: "docs 디자인시스템 전부 폐기하고 현재 포트폴리오를 따라").
+   VitePress's default theme stays (search, sidebar, outline, prev/next); its --vp-* variables point at the
+   site tokens in tokens.css, so both modes follow html.dark. Monochrome only: code keeps Shiki's syntax
+   colours, and pictures inside posts keep theirs. Spec: design/2026-12-21-light-mode-and-docs-design.md §6.3. */
 
-:root {
-  --vp-font-family-base: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
-  --vp-font-family-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  --vp-c-brand-1: #176b5b;
-  --vp-c-brand-2: #23816f;
-  --vp-c-brand-3: #0f584b;
-  --vp-c-brand-soft: rgba(23, 107, 91, 0.12);
-  --vp-c-bg: #fbfaf6;
-  --vp-c-bg-alt: #f3f1e9;
-  --vp-c-bg-elv: #fffefa;
-  --vp-c-bg-soft: #f2f0e8;
-  --vp-c-text-1: #1d2925;
-  --vp-c-text-2: #58645f;
-  --vp-c-text-3: #7a857f;
-  --vp-c-divider: rgba(29, 41, 37, 0.12);
-  --vp-c-gutter: rgba(29, 41, 37, 0.08);
-  --vp-code-color: #c9572e;
-  --vp-code-bg: #eeece4;
-  --vp-home-hero-name-color: #176b5b;
-  --vp-home-hero-image-background-image: radial-gradient(circle at 50% 50%, rgba(229, 107, 54, 0.24), transparent 64%);
-  --vp-home-hero-image-filter: blur(32px);
-}
-
+/* ---- Variables. On both :root and .dark, so VitePress's own .dark block (same specificity, earlier) loses. */
+:root,
 .dark {
-  --vp-c-brand-1: #62c5af;
-  --vp-c-brand-2: #82d7c4;
-  --vp-c-brand-3: #45a993;
-  --vp-c-brand-soft: rgba(98, 197, 175, 0.13);
-  --vp-c-bg: #111916;
-  --vp-c-bg-alt: #17211d;
-  --vp-c-bg-elv: #1d2924;
-  --vp-c-bg-soft: #1a2521;
-  --vp-c-text-1: #edf3ef;
-  --vp-c-text-2: #b6c3bd;
-  --vp-c-text-3: #83928b;
-  --vp-c-divider: rgba(237, 243, 239, 0.11);
-  --vp-c-gutter: rgba(237, 243, 239, 0.07);
-  --vp-code-color: #f19a71;
-  --vp-code-bg: #202b27;
-  --vp-home-hero-name-color: #82d7c4;
+  --vp-font-family-base: var(--pf-sans);
+  --vp-font-family-mono: var(--pf-mono);
+
+  --vp-c-bg: var(--pf-bg);
+  --vp-c-bg-alt: var(--pf-bg);
+  --vp-c-bg-elv: var(--pf-panel);
+  --vp-c-bg-soft: var(--pf-panel);
+  --vp-c-border: var(--pf-line-strong);
+  --vp-c-divider: var(--pf-line);
+  --vp-c-gutter: var(--pf-line);
+  --vp-c-text-1: var(--pf-ink);
+  --vp-c-text-2: var(--pf-body);
+  --vp-c-text-3: var(--pf-muted);
+
+  --vp-c-brand-1: var(--pf-ink);
+  --vp-c-brand-2: var(--pf-ink);
+  --vp-c-brand-3: var(--pf-ink);
+  --vp-c-brand-soft: var(--pf-raise);
+
+  /* VitePress's accent palette: every family becomes the same greys, so tip, note, info, important,
+     warning, caution, danger and success (all built from these) carry no colour. */
+  --vp-c-gray-1: var(--pf-line-strong);
+  --vp-c-gray-2: var(--pf-line);
+  --vp-c-gray-3: var(--pf-raise);
+  --vp-c-gray-soft: var(--pf-raise);
+  --vp-c-indigo-1: var(--pf-ink);
+  --vp-c-indigo-2: var(--pf-ink);
+  --vp-c-indigo-3: var(--pf-ink);
+  --vp-c-indigo-soft: var(--pf-raise);
+  --vp-c-purple-1: var(--pf-ink);
+  --vp-c-purple-2: var(--pf-ink);
+  --vp-c-purple-3: var(--pf-ink);
+  --vp-c-purple-soft: var(--pf-raise);
+  --vp-c-green-1: var(--pf-ink);
+  --vp-c-green-2: var(--pf-ink);
+  --vp-c-green-3: var(--pf-ink);
+  --vp-c-green-soft: var(--pf-raise);
+  --vp-c-yellow-1: var(--pf-ink);
+  --vp-c-yellow-2: var(--pf-ink);
+  --vp-c-yellow-3: var(--pf-ink);
+  --vp-c-yellow-soft: var(--pf-raise);
+  --vp-c-red-1: var(--pf-ink);
+  --vp-c-red-2: var(--pf-ink);
+  --vp-c-red-3: var(--pf-ink);
+  --vp-c-red-soft: var(--pf-raise);
+  --vp-c-tip-1: var(--pf-ink);
+  --vp-c-tip-2: var(--pf-ink);
+  --vp-c-tip-3: var(--pf-ink);
+  --vp-c-tip-soft: var(--pf-panel);
+  --vp-c-warning-1: var(--pf-ink);
+  --vp-c-warning-2: var(--pf-ink);
+  --vp-c-warning-3: var(--pf-ink);
+  --vp-c-warning-soft: var(--pf-panel);
+  --vp-c-danger-1: var(--pf-ink);
+  --vp-c-danger-2: var(--pf-ink);
+  --vp-c-danger-3: var(--pf-ink);
+  --vp-c-danger-soft: var(--pf-panel);
+
+  /* Containers (::: info / tip / warning / danger / details): one grey panel with a hairline. */
+  --vp-custom-block-info-border: var(--pf-line);
+  --vp-custom-block-info-text: var(--pf-ink);
+  --vp-custom-block-info-bg: var(--pf-panel);
+  --vp-custom-block-info-code-bg: var(--pf-raise);
+  --vp-custom-block-note-border: var(--pf-line);
+  --vp-custom-block-note-text: var(--pf-ink);
+  --vp-custom-block-note-bg: var(--pf-panel);
+  --vp-custom-block-note-code-bg: var(--pf-raise);
+  --vp-custom-block-tip-border: var(--pf-line);
+  --vp-custom-block-tip-text: var(--pf-ink);
+  --vp-custom-block-tip-bg: var(--pf-panel);
+  --vp-custom-block-tip-code-bg: var(--pf-raise);
+  --vp-custom-block-important-border: var(--pf-line);
+  --vp-custom-block-important-text: var(--pf-ink);
+  --vp-custom-block-important-bg: var(--pf-panel);
+  --vp-custom-block-important-code-bg: var(--pf-raise);
+  --vp-custom-block-warning-border: var(--pf-line);
+  --vp-custom-block-warning-text: var(--pf-ink);
+  --vp-custom-block-warning-bg: var(--pf-panel);
+  --vp-custom-block-warning-code-bg: var(--pf-raise);
+  --vp-custom-block-caution-border: var(--pf-line);
+  --vp-custom-block-caution-text: var(--pf-ink);
+  --vp-custom-block-caution-bg: var(--pf-panel);
+  --vp-custom-block-caution-code-bg: var(--pf-raise);
+  --vp-custom-block-danger-border: var(--pf-line);
+  --vp-custom-block-danger-text: var(--pf-ink);
+  --vp-custom-block-danger-bg: var(--pf-panel);
+  --vp-custom-block-danger-code-bg: var(--pf-raise);
+  --vp-custom-block-details-border: var(--pf-line);
+  --vp-custom-block-details-text: var(--pf-ink);
+  --vp-custom-block-details-bg: var(--pf-panel);
+  --vp-custom-block-details-code-bg: var(--pf-raise);
+
+  /* Code: Shiki keeps its syntax colours; panels, inline code and chrome are greys. */
+  --vp-code-color: var(--pf-ink);
+  --vp-code-bg: var(--pf-raise);
+  --vp-code-block-bg: var(--pf-panel);
+  --vp-code-block-divider-color: var(--pf-line);
+  --vp-code-lang-color: var(--pf-muted);
+  --vp-code-line-number-color: var(--pf-muted);
+  --vp-code-line-highlight-color: var(--pf-raise);
+  --vp-code-copy-code-bg: var(--pf-panel);
+  --vp-code-copy-code-border-color: var(--pf-line-strong);
+  --vp-code-copy-code-hover-bg: var(--pf-raise);
+  --vp-code-copy-code-hover-border-color: var(--pf-line-strong);
+  --vp-code-copy-code-active-text: var(--pf-sub);
+  --vp-code-tab-divider: var(--pf-line);
+  --vp-code-tab-text-color: var(--pf-muted);
+  --vp-code-tab-bg: var(--pf-panel);
+  --vp-code-tab-hover-text-color: var(--pf-ink);
+  --vp-code-tab-active-text-color: var(--pf-ink);
+  --vp-code-tab-active-bar-color: var(--pf-ink);
+
+  /* Brand buttons (ink on the page colour, like the pills) and badges. */
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: var(--pf-bg);
+  --vp-button-brand-bg: var(--pf-ink);
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: var(--pf-bg);
+  --vp-button-brand-hover-bg: var(--pf-dot);
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: var(--pf-bg);
+  --vp-button-brand-active-bg: var(--pf-dot);
+  --vp-badge-info-border: var(--pf-line-strong);
+  --vp-badge-tip-border: var(--pf-line-strong);
+  --vp-badge-warning-border: var(--pf-line-strong);
+  --vp-badge-danger-border: var(--pf-line-strong);
+
+  /* Bars and overlays in the page colour, divided by hairlines. */
+  --vp-nav-bg-color: var(--pf-bg);
+  --vp-nav-screen-bg-color: var(--pf-bg);
+  --vp-local-nav-bg-color: var(--pf-bg);
+  --vp-sidebar-bg-color: var(--pf-bg);
+  --vp-local-search-bg: var(--pf-bg);
+  --vp-local-search-result-bg: var(--pf-panel);
+  --vp-local-search-result-border: var(--pf-line);
+  --vp-local-search-result-selected-bg: var(--pf-raise);
+  --vp-local-search-result-selected-border: var(--pf-ink);
+  --vp-local-search-highlight-bg: var(--pf-ink);
+  --vp-local-search-highlight-text: var(--pf-bg);
 }
 
-body {
-  letter-spacing: -0.012em;
-  background-image: radial-gradient(rgba(23, 107, 91, 0.045) 0.7px, transparent 0.7px);
-  background-size: 18px 18px;
-}
-
-.VPNavBar {
-  border-top: 3px solid var(--vp-c-brand-1);
-  background: color-mix(in srgb, var(--vp-c-bg) 88%, transparent) !important;
-  backdrop-filter: blur(16px);
-}
-
+/* ---- Header: like the portfolio's. "Footprint" in the portfolio logo's face, search, toggle, ink pill. */
 .VPNavBarTitle .title {
-  font-family: var(--vp-font-family-base);
-  font-size: 1.15rem;
-  letter-spacing: -0.03em;
+  font-family: var(--pf-sans);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--pf-ink);
 }
 
+/* A rounded field from tablets up; on phones VitePress shows a bare search icon. */
 @media (min-width: 768px) {
-  .VPNavBarSearch #local-search,
-  .VPNavBarSearch #docsearch {
+  .VPNavBarSearch #local-search {
     width: clamp(260px, 32vw, 440px);
+  }
+
+  .VPNavBarSearch .DocSearch-Button {
+    border: 1px solid var(--pf-line);
+    border-radius: 999px;
+    background: var(--pf-panel);
+  }
+
+  .VPNavBarSearch .DocSearch-Button:hover {
+    border-color: var(--pf-line-strong);
   }
 }
 
+@media (max-width: 767px) {
+  .VPNavBarSearch .DocSearch-Button {
+    background: transparent;
+  }
+}
+
+/* No nav items, translations or social links are left, so the mobile menu would open empty. */
+.VPNavBar .hamburger {
+  display: none;
+}
+
+.mk-nav-end {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 12px;
+  margin-right: 16px;
+}
+
+@media (min-width: 768px) {
+  .mk-nav-end {
+    margin-right: 0;
+  }
+}
+
+/* The portfolio's .pf-pill, outside .pf: ink on the page colour in both modes. */
+.mk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--pf-ink);
+  color: var(--pf-bg);
+  font-family: var(--pf-sans);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 160ms var(--pf-ease);
+}
+
+.mk-pill:hover {
+  background: var(--pf-dot);
+  color: var(--pf-bg);
+}
+
+.mk-pill:focus-visible {
+  outline: 2px solid var(--pf-ink);
+  outline-offset: 2px;
+}
+
+/* Narrow phones: "Footprint", the search icon, the toggle and the full pill do not fit below about 400px.
+   The pill keeps its label and loses the arrow and some size; the gaps tighten. */
+@media (max-width: 419px) {
+  .mk-nav-end {
+    gap: 6px;
+    margin-left: 4px;
+    margin-right: 8px;
+  }
+
+  .mk-pill {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .mk-pill svg {
+    display: none;
+  }
+}
+
+/* ---- Sidebar: the page colour, a hairline on its edge, group names in ink at 500. */
+@media (min-width: 960px) {
+  .VPSidebar {
+    border-right: 1px solid var(--pf-line);
+  }
+}
+
+.VPSidebarItem.level-0 > .item > .text {
+  color: var(--pf-ink);
+  font-weight: 500;
+}
+
+.VPSidebarItem.is-active > .item .link > .text {
+  color: var(--pf-ink);
+  font-weight: 500;
+}
+
+/* ---- Doc text: Geist and Wanted Sans, titles at 400–500 sized for hierarchy, bold at 600. */
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  font-family: var(--pf-sans);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.vp-doc h1 {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  line-height: 1.25;
+}
+
+.vp-doc strong {
+  font-weight: 600;
+}
+
+/* Links are always underlined: in long text, colour alone does not tell a link apart. */
+.vp-doc a {
+  color: var(--pf-ink);
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.vp-doc a:hover {
+  color: var(--pf-sub);
+}
+
+.vp-doc img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-right: auto;
+  margin-left: auto;
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius);
+}
+
+.vp-doc figure {
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+.vp-doc figcaption {
+  margin-top: 8px;
+  color: var(--pf-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.vp-doc mark {
+  padding: 0.08em 0.24em;
+  border-radius: 4px;
+  background: var(--pf-line-strong);
+  color: inherit;
+}
+
+.vp-doc div[class*='language-'] {
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius);
+}
+
+/* Tables: hairlines, a panel header row with mono labels, no zebra colour beyond the panel grey. */
+.vp-doc th {
+  font-family: var(--pf-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--pf-muted);
+}
+
+/* Containers: all the same grey panel; the mono title ("INFO", "TIP", "WARNING" …) names the kind. */
+.vp-doc .custom-block {
+  border-radius: var(--pf-radius);
+}
+
+.vp-doc .custom-block .custom-block-title {
+  font-family: var(--pf-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--pf-muted);
+}
+
+.vp-doc .custom-block a {
+  color: var(--pf-ink);
+}
+
+/* ---- Doc directory cards (index pages). */
+.doc-directory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 32px;
+}
+
+.vp-doc .doc-directory a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 17px 18px;
+  border: 1px solid var(--pf-line);
+  border-radius: var(--pf-radius);
+  background: var(--pf-panel);
+  color: var(--pf-ink);
+  text-decoration: none;
+  transition: border-color 160ms var(--pf-ease), background-color 160ms var(--pf-ease);
+}
+
+.vp-doc .doc-directory a::after {
+  position: absolute;
+  top: 15px;
+  right: 16px;
+  color: var(--pf-muted);
+  content: '↗';
+  font-size: 13px;
+}
+
+.vp-doc .doc-directory a:hover {
+  border-color: var(--pf-line-strong);
+  background: var(--pf-raise);
+  color: var(--pf-ink);
+}
+
+.vp-doc .doc-directory strong {
+  padding-right: 22px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.vp-doc .doc-directory span {
+  color: var(--pf-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* ---- Post info above the title (DocMeta): mono labels in outlined pills. */
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 28px;
+  color: var(--pf-muted);
+  font-family: var(--pf-mono);
+  font-size: 12px;
+}
+
+.doc-meta__category,
+.doc-meta__tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.doc-meta__category {
+  border: 1px solid var(--pf-line-strong);
+  color: var(--pf-ink);
+}
+
+.doc-meta__tag {
+  border: 1px solid var(--pf-line);
+}
+
+.doc-meta__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ---- Sidebar fold button (wide screens): a small outlined circle, like the mode toggle. */
 .sidebar-fold-button {
   display: none;
 }
@@ -87,25 +461,22 @@ body {
     width: 30px;
     height: 30px;
     place-items: center;
-    border: 1px solid var(--vp-c-divider);
+    border: 1px solid var(--pf-line-strong);
     border-radius: 50%;
-    background: var(--vp-c-bg-elv);
-    color: var(--vp-c-text-2);
-    box-shadow: 0 5px 16px rgba(29, 41, 37, 0.12);
+    background: var(--pf-bg);
+    color: var(--pf-sub);
     cursor: pointer;
-    transition: left 240ms ease, border-color 160ms ease, color 160ms ease,
-      box-shadow 160ms ease;
+    transition: left 240ms ease, border-color 160ms ease, color 160ms ease, background-color 160ms ease;
   }
 
   .sidebar-fold-button:hover {
-    border-color: var(--vp-c-brand-1);
-    color: var(--vp-c-brand-1);
-    box-shadow: 0 7px 20px rgba(29, 41, 37, 0.16);
+    background: var(--pf-raise);
+    color: var(--pf-ink);
   }
 
   .sidebar-fold-button:focus-visible {
-    outline: 3px solid var(--vp-c-brand-soft);
-    outline-offset: 3px;
+    outline: 2px solid var(--pf-ink);
+    outline-offset: 2px;
   }
 
   .sidebar-fold-button svg {
@@ -156,168 +527,7 @@ body {
   }
 }
 
-.VPNavBarMenuLink,
-.VPNavBarMenuGroup .text {
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.VPSidebarItem.level-0 > .item > .text {
-  color: var(--vp-c-text-1);
-  font-weight: 700;
-}
-
-.VPSidebarItem.is-active > .item .link > .text {
-  color: var(--vp-c-brand-1);
-}
-
-.vp-doc h1,
-.vp-doc h2,
-.vp-doc h3 {
-  font-family: var(--vp-font-family-base);
-  letter-spacing: -0.035em;
-}
-
-.vp-doc h1 {
-  font-size: clamp(2rem, 4vw, 2.65rem);
-  line-height: 1.28;
-}
-
-.vp-doc h2 {
-  border-top: 0;
-}
-
-.vp-doc a {
-  text-underline-offset: 3px;
-}
-
-.vp-doc img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin-right: auto;
-  margin-left: auto;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  box-shadow: 0 14px 40px rgba(29, 41, 37, 0.08);
-}
-
-.vp-doc figure {
-  margin-right: auto;
-  margin-left: auto;
-  text-align: center;
-}
-
-.vp-doc figcaption {
-  margin-top: 8px;
-  color: var(--vp-c-text-3);
-  font-size: 13px;
-  text-align: center;
-}
-
-.vp-doc mark {
-  padding: 0.08em 0.24em;
-  border-radius: 4px;
-  background: var(--vp-c-brand-soft);
-  color: inherit;
-}
-
-.vp-doc div[class*='language-'] {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  box-shadow: 0 10px 32px rgba(29, 41, 37, 0.06);
-}
-
-.rag-chat__eyebrow {
-  color: var(--vp-c-brand-1);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-}
-
-.doc-directory {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 16px 0 32px;
-}
-
-.vp-doc .doc-directory a {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 17px 18px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--vp-c-bg-elv) 88%, transparent);
-  color: var(--vp-c-text-1);
-  text-decoration: none;
-  box-shadow: 0 8px 24px rgba(29, 41, 37, 0.035);
-  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-}
-
-.vp-doc .doc-directory a::after {
-  position: absolute;
-  top: 15px;
-  right: 16px;
-  color: var(--vp-c-brand-1);
-  content: '↗';
-  font-size: 13px;
-}
-
-.vp-doc .doc-directory a:hover {
-  border-color: color-mix(in srgb, var(--vp-c-brand-1) 45%, transparent);
-  box-shadow: 0 12px 30px rgba(29, 41, 37, 0.075);
-  transform: translateY(-2px);
-}
-
-.vp-doc .doc-directory strong {
-  padding-right: 22px;
-  font-size: 14px;
-}
-
-.vp-doc .doc-directory span {
-  color: var(--vp-c-text-3);
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-.doc-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  margin-bottom: 28px;
-  color: var(--vp-c-text-3);
-  font-size: 12px;
-}
-
-.doc-meta__category,
-.doc-meta__tag {
-  display: inline-flex;
-  align-items: center;
-  min-height: 25px;
-  padding: 2px 9px;
-  border-radius: 999px;
-}
-
-.doc-meta__category {
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  font-weight: 700;
-}
-
-.doc-meta__tag {
-  border: 1px solid var(--vp-c-divider);
-}
-
-.doc-meta__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
+/* ---- Chatbot (coming soon): an ink circle and a grey panel. */
 .rag-chat {
   position: fixed;
   right: max(22px, env(safe-area-inset-right));
@@ -335,21 +545,20 @@ body {
   height: 52px;
   place-items: center;
   border: 0;
-  border-radius: 18px 18px 6px 18px;
-  background: var(--vp-c-brand-1);
-  color: white;
-  box-shadow: 0 16px 32px rgba(15, 88, 75, 0.28);
+  border-radius: 50%;
+  background: var(--pf-ink);
+  color: var(--pf-bg);
+  box-shadow: var(--pf-shot-shadow);
   cursor: pointer;
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  transition: background-color 160ms var(--pf-ease);
 }
 
 .rag-chat__button:hover {
-  box-shadow: 0 19px 38px rgba(15, 88, 75, 0.34);
-  transform: translateY(-2px);
+  background: var(--pf-dot);
 }
 
 .rag-chat__button:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--vp-c-brand-1) 30%, transparent);
+  outline: 2px solid var(--pf-ink);
   outline-offset: 3px;
 }
 
@@ -371,22 +580,30 @@ body {
 .rag-chat__panel {
   width: min(350px, calc(100vw - 44px));
   padding: 22px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 20px 20px 4px 20px;
-  background: color-mix(in srgb, var(--vp-c-bg-elv) 94%, transparent);
-  box-shadow: 0 22px 60px rgba(29, 41, 37, 0.18);
-  backdrop-filter: blur(18px);
+  border: 1px solid var(--pf-line);
+  border-radius: 12px;
+  background: var(--pf-panel);
+  box-shadow: var(--pf-shot-shadow);
+}
+
+.rag-chat__eyebrow {
+  color: var(--pf-muted);
+  font-family: var(--pf-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
 }
 
 .rag-chat__panel h2 {
   margin: 8px 0 6px;
-  font-family: var(--vp-font-family-base);
+  color: var(--pf-ink);
+  font-family: var(--pf-sans);
   font-size: 20px;
+  font-weight: 500;
 }
 
 .rag-chat__panel p {
   margin: 0;
-  color: var(--vp-c-text-2);
+  color: var(--pf-body);
   font-size: 13px;
   line-height: 1.7;
 }
@@ -397,9 +614,9 @@ body {
   gap: 12px;
   margin: 18px 0 14px;
   padding: 11px 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-  color: var(--vp-c-text-3);
+  border: 1px solid var(--pf-line-strong);
+  border-radius: var(--pf-radius);
+  color: var(--pf-muted);
   font-size: 12px;
 }
 
@@ -407,7 +624,8 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--vp-c-text-3);
+  color: var(--pf-muted);
+  font-family: var(--pf-mono);
   font-size: 11px;
 }
 
@@ -415,7 +633,7 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #e56b36;
+  background: var(--pf-sub);
 }
 
 .chat-panel-enter-active,

@@ -33,9 +33,33 @@ it('gives docs pages the same dark theme-color as the portfolio, which the mode 
   expect(metas(pd.frontmatter.head, 'theme-color')).toEqual([['meta', { name: 'theme-color', content: '#090909' }]])
 })
 
+it('gives docs pages the portfolio fonts too: Geist to 600 for bold, Geist Mono and Wanted Sans, but no Bodoni (2026-12-21)', () => {
+  const pd: any = { frontmatter: {} }
+  withPortfolioHead(pd)
+  const sheets = pd.frontmatter.head.filter(([t, a]: any) => t === 'link' && a.rel === 'stylesheet').map(([, a]: any) => a.href)
+  const geist = sheets.find((h: string) => h.startsWith('https://fonts.googleapis.com/css2?family=Geist'))
+  expect(geist).toContain('family=Geist:wght@300..600')
+  expect(geist).toContain('Geist+Mono')
+  expect(geist).not.toContain('Bodoni')
+  expect(sheets).toContain('https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css')
+  expect(JSON.stringify(pd.frontmatter.head)).not.toContain('og:type') // og tags stay portfolio-only
+})
+
+it('still gives the portfolio Bodoni, with Geist to 600', () => {
+  const pd: any = { frontmatter: { layout: 'portfolio', title: 't', description: 'd' } }
+  withPortfolioHead(pd)
+  const s = JSON.stringify(pd.frontmatter.head)
+  expect(s).toContain('family=Geist:wght@300..600')
+  expect(s).toContain('Bodoni+Moda')
+})
+
 it('is idempotent', () => {
   const pd: any = { frontmatter: { layout: 'portfolio', title: 't', description: 'd' } }
   withPortfolioHead(pd); const once = JSON.stringify(pd.frontmatter.head)
   withPortfolioHead(pd)
   expect(JSON.stringify(pd.frontmatter.head)).toBe(once)
+  const doc: any = { frontmatter: {} }
+  withPortfolioHead(doc); const docOnce = JSON.stringify(doc.frontmatter.head)
+  withPortfolioHead(doc)
+  expect(JSON.stringify(doc.frontmatter.head)).toBe(docOnce)
 })
