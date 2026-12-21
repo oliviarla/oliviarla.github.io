@@ -144,6 +144,7 @@
 - **문서 사이트 제목:** "Footprint"를 누르면 `/docs/`로 간다(`themeConfig.logoLink`). 2026-12-21부터 🐾 없이 "Footprint"이고, 문서 머리글과 디자인 전체가 포트폴리오를 따른다(`design/2026-12-21-light-mode-and-docs-design.md`).
 - **포트폴리오로 돌아가는 링크:** 문서 상단 메뉴에 `Olivia Kim` → `/` 링크 하나를 추가한다.
 - **문서 검색:** 포트폴리오 페이지는 문서 검색 결과에서 뺀다(앞부분 설정 `search: false`).
+- **favicon (2026-12-21):** 모든 페이지가 검은 둥근 사각형 위 흰 발자국(`docs/public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`)을 쓴다. 옛 초록·주황 로고 `logo.svg`는 지웠다.
 - **포트폴리오 페이지의 브라우저 제목:** "| Develop Footprint"가 붙지 않게 한다.
   - 예: "Olivia Kim — Server Engineer"
   - 설명(description)과 공유 미리보기(og) 태그도 포트폴리오에 맞게 둔다.

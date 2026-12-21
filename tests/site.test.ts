@@ -155,6 +155,35 @@ describe('docs on the portfolio design (2026-12-21)', () => {
   })
 })
 
+describe('a paw favicon on every page (2026-12-21)', () => {
+  it('links the SVG, the ICO and the Apple touch icon from the portfolio and the docs', () => {
+    for (const route of ['/', '/backend/']) {
+      const h = readPage(route)
+      expect(h, route).toMatch(/<link[^>]*rel="icon"[^>]*href="\/favicon\.svg"[^>]*type="image\/svg\+xml"/)
+      expect(h, route).toMatch(/<link[^>]*rel="icon"[^>]*href="\/favicon\.ico"[^>]*sizes="32x32"/)
+      expect(h, route).toMatch(/<link[^>]*rel="apple-touch-icon"[^>]*href="\/apple-touch-icon\.png"/)
+    }
+  })
+  it('draws the SVG on the black of the dark page', () => {
+    const svg = readFileSync(join(DIST, 'favicon.svg'), 'utf8')
+    expect(svg.trimStart().startsWith('<svg')).toBe(true)
+    expect(svg).toContain('fill="#090909"')
+  })
+  it('packs a 16 and a 32 px picture into the ICO', () => {
+    const ico = readFileSync(join(DIST, 'favicon.ico'))
+    expect([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)]).toEqual([0, 1, 2]) // reserved, type icon, two images
+    expect([ico[6], ico[6 + 16]]).toEqual([16, 32])
+  })
+  it('makes the Apple touch icon 180×180', () => {
+    const png = readFileSync(join(DIST, 'apple-touch-icon.png'))
+    expect(png.subarray(12, 16).toString('latin1')).toBe('IHDR')
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180])
+  })
+  it('drops the old green logo', () => {
+    expect(existsSync(join(DIST, 'logo.svg'))).toBe(false)
+  })
+})
+
 describe('one remembered mode for the whole site (2026-12-21)', () => {
   const hex = (v: string) => { const m = v.trim().toLowerCase(); return /^#[0-9a-f]{3}$/.test(m) ? '#' + [...m.slice(1)].map((c) => c + c).join('') : m }
   const tokens = (selector: string) => {
