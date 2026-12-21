@@ -447,9 +447,15 @@ describe('projects', () => {
       expect(rule, cls).toContain('object-fit:cover')
     }
   })
-  it('keeps a lone filtered card one column wide (grid keeps empty tracks)', () => {
-    const rule = builtCss().match(/\.pf-pl__grid\[[^{]*\{([^}]*)\}/)
-    expect(rule?.[1]).toContain('repeat(auto-fill,')
+  it('lists the projects one per row, picture left and text right from 1100px (2026-12-22)', () => {
+    // Three cards in a two-column grid left the last one alone; one per row has no orphan, filtered or not.
+    const css = builtCss()
+    expect(css.match(/\.pf-pl__grid\[[^{]*\{([^}]*)\}/)?.[1]).toMatch(/grid-template-columns:\s*minmax\(0,\s*1fr\)/)
+    const wide = [...css.matchAll(/@media \(min-width:\s*1100px\)\{((?:[^{}]*\{[^}]*\})*)\}/g)].map((m) => m[1]).join('')
+    const rule = (cls: string) => wide.match(new RegExp(`\\.${cls}\\[[^{]*\\{([^}]*)\\}`))?.[1] ?? ''
+    expect(rule('pf-pl__card')).toContain('flex-direction:row')
+    expect(rule('pf-pl__img')).toContain('border-right:1px solid')
+    expect(rule('pf-pl__img')).toContain('border-bottom:0')
   })
   it('keeps real spaces between the words of split titles', () => {
     expect(h1Text(readPage('/'))).toBe('Server Engineer')

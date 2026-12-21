@@ -80,7 +80,8 @@ const numeral = (slug: string) => cardNumber(projects.findIndex((p) => p.slug ==
 /* The chosen filter is polar.sh's white pill. */
 .pf-pl__filters button[aria-pressed='true'] { background: var(--pf-ink); border-color: var(--pf-ink); color: var(--pf-bg) }
 .pf-pl__list { padding-bottom: 140px }
-.pf-pl__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 16px }
+/* One card per row: three cards in two columns left the last one alone. */
+.pf-pl__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px }
 .pf-pl__card { display: flex; flex-direction: column; background: var(--pf-panel); border: 1px solid var(--pf-line); border-radius: 12px; overflow: hidden }
 .pf-pl__img { position: relative; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--pf-line) }
 .pf-pl__cover { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover } /* out of flow: the box keeps its 16:10 */
@@ -95,5 +96,12 @@ const numeral = (slug: string) => cardNumber(projects.findIndex((p) => p.slug ==
 .pf-pl__facts dt { font-family: var(--pf-mono); font-size: 13px; color: var(--pf-muted) }
 .pf-pl__facts dd { margin: 0; color: var(--pf-body) }
 .pf-pl__cta { align-self: flex-start; margin-top: auto; padding: 12px 0 }
+/* Wide screens: picture on the left, text on the right. Below 1100px the text runs taller than the picture and the laptop cover loses its sides. */
+@media (min-width: 1100px) {
+  .pf-pl__card { flex-direction: row }
+  .pf-pl__img { flex: 0 0 48%; border-bottom: 0; border-right: 1px solid var(--pf-line) }
+  .pf-pl__body { justify-content: center; padding: 40px 44px 28px }
+  .pf-pl__cta { margin-top: 8px }
+}
 @media (max-width: 640px) { .pf-pl__top { padding-top: 96px } .pf-pl__list { padding-bottom: 96px } .pf-pl__body { padding: 24px 20px 16px } }
 </style>
