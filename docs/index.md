@@ -39,7 +39,7 @@ interests:
   items:
     - { name: Distributed Systems, desc: "복제, 합의, 장애 격리처럼 오래 버티는 시스템의 구조", shape: sphere }
     - { name: JVM & Concurrency, desc: "스레드와 메모리 모델, Netty 이벤트 루프의 동작 원리", shape: torus }
-    - { name: Event Streaming, desc: "Kafka로 흐르는 데이터의 순서와 정합성", shape: wave }
+    - { name: Sustainable DB Operations, desc: "캐시 클러스터를 직접 운영하며 마주한 장애 복구, 지표 관측, 데이터 정합성", shape: wave }
     - { name: Software Architecture, desc: "DDD와 클린 아키텍처, 확장에 강한 구조 설계", shape: lattice }
 
 career:

@@ -244,7 +244,7 @@ polar.sh에서 잰 흑백 팔레트(2026-12-20). 이 표 밖의 색은 쓰지 �
 - 타일 4개가 있고, 각 타일에 점으로 된 3D 도형이 천천히 돈다.
   - 01 Distributed Systems: 구
   - 02 JVM & Concurrency: 도넛
-  - 03 Event Streaming: 물결
+  - 03 Sustainable DB Operations: 물결. 2026-12-21 사용자 요청으로 Event Streaming을 대신했다. 캐시를 직접 운영해 본 경험과 그 관점에서 어려웠던 점을 면접에서 꺼낼 자리다.
   - 04 Software Architecture: 격자
 - Canvas 2D로 그린다. three.js가 필요 없다.
 
@@ -272,7 +272,8 @@ polar.sh에서 잰 흑백 팔레트(2026-12-20). 이 표 밖의 색은 쓰지 �
 
 **푸터**
 
-- 위에 얇은 선, 왼쪽에 큰 "Minkyeong Kim" 글자, 아래에 회색 "© Minkyeong Kim" 줄.
+- 위에 얇은 선, 그 아래 회색 "© Minkyeong Kim" 줄. 케이스 스터디 같은 하위 페이지는 "← Back to home"과 "Docs →" 링크만 둔다.
+- 큰 "Minkyeong Kim" 글자는 2026-12-21 사용자 요청("footer에 내 이름은 지워줘")으로 뺐다. 이름은 머리글에 이미 있다.
 
 ### 7.3 프로젝트 목록 `/projects/`
 

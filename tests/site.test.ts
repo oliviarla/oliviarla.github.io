@@ -160,9 +160,9 @@ describe('home page', () => {
     // Polished for interviewers on 2026-12-20: who, where and what first, the same facts as the user's sentences.
     for (const s of ['2022년부터 JaM2in에서 분산 캐시 Arcus를 다루며', '캐시 클러스터를 운영하는 시스템과 개발자가 Arcus를 쉽게 쓰도록 돕는 라이브러리를 만들어 왔습니다',
       '프레임워크 아래 동작 원리까지 내려가 근본 원인을 찾습니다', '해 보지 않은 일에도 먼저 부딪쳐 보는 편이라',
-      'Java · Kotlin · Go · Spring', 'Kubernetes · AWS · Kafka', 'DDD와 클린 아키텍처, 확장에 강한 구조 설계', 'Kafka로 흐르는 데이터의 순서와 정합성'])
+      'Java · Kotlin · Go · Spring', 'Kubernetes · AWS · Kafka', 'DDD와 클린 아키텍처, 확장에 강한 구조 설계', '캐시 클러스터를 직접 운영하며 마주한 장애 복구, 지표 관측, 데이터 정합성'])
       expect(t()).toContain(s)
-    for (const s of ['트래픽이 몰리는 서비스', '변경에 강한 설계', 'Kafka · Kubernetes · AWS', '세뇌', '볼 수 있어요']) expect(t()).not.toContain(s)
+    for (const s of ['트래픽이 몰리는 서비스', '변경에 강한 설계', 'Kafka · Kubernetes · AWS', '세뇌', '볼 수 있어요', 'Kafka로 흐르는']) expect(t()).not.toContain(s)
   })
   it('says who the owner is and what they built before the first scroll, and puts results on the cards', () => {
     const hero = visibleText(h().match(/<section id="top"[\s\S]*?<\/section>/)![0])
@@ -204,6 +204,14 @@ describe('home page', () => {
       expect(html, route).toContain('Minkyeong Kim')
     }
   })
+  it('leaves the large name out of the footer; only the small copyright line on the home page names the owner', () => {
+    // The user dropped the footer name (2026-12-21); the header already shows it on every page.
+    for (const route of ['/', '/projects/', '/projects/arcus-saas']) {
+      const footer = readPage(route).match(/<footer[\s\S]*?<\/footer>/)![0]
+      expect(footer, route).not.toContain('pf-ftr__mark')
+      expect(visibleText(footer).split('Minkyeong Kim').length - 1, route).toBe(route === '/' ? 2 : 0)
+    }
+  })
   it('keeps the manifesto readable without JS and exposes it once to screen readers', () => {
     // Plan ruling (Task 3): the sentence is exposed through one visually hidden span, not aria-label on <p>.
     const sentence = '보이지 않는 곳에서 오래 버티는 시스템부터 고객이 직접 쓰는 제품까지 만듭니다.'
@@ -223,7 +231,9 @@ describe('home page', () => {
     expect(linkTo(h(), '/projects/', 'View all projects')).toBe(true)
   })
   it('shows the four interests, each with one hidden point-cloud canvas', () => {
-    for (const s of ['Distributed Systems', 'JVM & Concurrency', 'Event Streaming', 'Software Architecture']) expect(t()).toContain(s)
+    // Sustainable DB Operations replaced Event Streaming (user, 2026-12-21): it carries the cache-operations experience.
+    for (const s of ['Distributed Systems', 'JVM & Concurrency', 'Sustainable DB Operations', 'Software Architecture']) expect(t()).toContain(s)
+    expect(t()).not.toContain('Event Streaming')
     const canvases = h().match(/<canvas\b[^>]*>/g) ?? []
     expect(canvases).toHaveLength(4)
     for (const c of canvases) expect(c).toContain('aria-hidden="true"')

@@ -312,5 +312,5 @@ VictoriaMetrics를 처음부터 정답으로 두기보다, 여러 시계열 DB�
 - Interests (네 개, 이름과 한 줄 설명):
   - Distributed Systems: 복제, 합의, 장애 격리처럼 오래 버티는 시스템의 구조
   - JVM & Concurrency: 스레드와 메모리 모델, Netty 이벤트 루프의 동작 원리
-  - Event Streaming: Kafka로 흐르는 데이터의 순서와 정합성
+  - Sustainable DB Operations: 캐시 클러스터를 직접 운영하며 마주한 장애 복구, 지표 관측, 데이터 정합성 (2026-12-21 Event Streaming 대신. 설명은 제 초안이니 면접에서 꺼낼 어려움으로 고쳐 주세요)
   - Software Architecture: DDD와 클린 아키텍처, 확장에 강한 구조 설계
