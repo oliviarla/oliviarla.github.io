@@ -76,6 +76,18 @@ it('passes an optional light cover through and rejects one that is not a site pa
   expect(without.coverLight).toBeUndefined()
   expect(() => toProjects([raw('/projects/x.html', { ...base, coverLight: 'images/x.jpg' })])).toThrow(/projects\/x\.html.*coverLight/)
 })
+it('needs a cover for a light cover, which would otherwise never show (2026-12-22)', () => {
+  expect(() => toProjects([raw('/projects/x.html', { ...base, coverLight: '/images/projects/x/cover-light.jpg' })])).toThrow(/projects\/x\.html.*"coverLight" needs "cover"/)
+})
+it('passes an optional case-study diagram (src, light twin, alt) through and rejects an incomplete one (2026-12-22)', () => {
+  const diagram = { src: '/images/projects/a/diagram.jpg', srcLight: '/images/projects/a/diagram-light.jpg', alt: 'A의 구성도' }
+  expect(toProjects([raw('/projects/a.html', { ...base, diagram })])[0].diagram).toEqual(diagram)
+  expect(toProjects([raw('/projects/a.html', { ...base })])[0].diagram).toBeUndefined()
+  for (const bad of [{ src: '/d.jpg' }, { src: 'd.jpg', alt: 'a' }, { src: '/d.jpg', alt: ' ' }, { src: '/d.jpg', alt: 'a', srcLight: 'd.jpg' }])
+    expect(() => toProjects([raw('/projects/x.html', { ...base, diagram: bad })]), JSON.stringify(bad)).toThrow(/projects\/x\.html.*diagram/)
+  const shot = { src: '/images/projects/a/dashboard.png', alt: 'A 대시보드' }
+  expect(() => toProjects([raw('/projects/x.html', { ...base, diagram, screenshot: shot })])).toThrow(/projects\/x\.html.*one picture/)
+})
 it('passes an optional screenshot (src and alt) through and rejects an incomplete one', () => {
   const shot = { src: '/images/projects/a/dashboard.png', alt: 'A 대시보드' }
   expect(toProjects([raw('/projects/a.html', { ...base, screenshot: shot })])[0].screenshot).toEqual(shot)

@@ -14,6 +14,7 @@ summary: Arcus 고객사인 네이버, 라인플러스의 대규모 캐시 지�
 links: []
 order: 3
 cover: /images/projects/monitoring-system/cover.jpg # 1600×1200, made from design/covers/monitoring-system.html
+coverLight: /images/projects/monitoring-system/cover-light.jpg # silver laptop on the light panel; the screen stays the real dashboard
 screenshot:
   src: /images/projects/monitoring-system/dashboard.png
   alt: Arcus와 ZooKeeper 노드 상태, CPU · 네트워크 · 메모리 · 아이템 수 · 연산 수 · 히트율 그래프를 보여 주는 Grafana 대시보드

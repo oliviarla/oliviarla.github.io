@@ -24,6 +24,12 @@ const meta = computed(() => {
       <figure v-if="meta.screenshot" class="pf-cs__shot">
         <a :href="meta.screenshot.src" target="_blank" rel="noopener"><img :src="meta.screenshot.src" :alt="meta.screenshot.alt" /></a>
       </figure>
+      <!-- Or the card's diagram drawn wide, in the mode's colours (user, 2026-12-22). Both imgs carry the
+           description; CSS on html.dark shows one (portfolio.css). -->
+      <figure v-else-if="meta.diagram" class="pf-cs__figure">
+        <img :class="{ 'pf-cover-dark': meta.diagram.srcLight }" :src="meta.diagram.src" :alt="meta.diagram.alt" width="2400" height="1200" />
+        <img v-if="meta.diagram.srcLight" class="pf-cover-light" :src="meta.diagram.srcLight" :alt="meta.diagram.alt" width="2400" height="1200" />
+      </figure>
       <div class="pf-cs__grid">
         <dl class="pf-cs__meta">
           <div><dt>Period</dt><dd>{{ meta.period }}</dd></div>
@@ -63,6 +69,10 @@ const meta = computed(() => {
   overflow: hidden;
 }
 .pf-cs__shot a { display: block }
+/* The drawn diagram, 2:1, fills a panel as wide as the dashboard's and about as tall. A grid lays the imgs out as
+   blocks without a display rule of its own, which would tie with portfolio.css's .pf img.pf-cover-light { display: none }. */
+.pf-cs__figure { margin: 0; display: grid; background: var(--pf-panel); border: 1px solid var(--pf-line); border-radius: 12px; overflow: hidden }
+.pf-cs__figure img { width: 100%; max-width: none; height: auto }
 .pf-cs__shot img { display: block; width: 100%; max-width: none; height: auto; border-radius: 8px 8px 0 0; box-shadow: var(--pf-shot-shadow), 0 0 0 1px var(--pf-line-strong) }
 .pf-cs__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px 64px; align-items: start }
 .pf-cs__meta { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--pf-line-strong) }
@@ -158,5 +168,9 @@ const meta = computed(() => {
   .pf-case :deep(h2 + *) { padding-top: 0; border-top: 0 }
   .pf-case :deep(> div > h2 + h3) { padding-top: 8px; border-top: 0 }
 }
-@media (max-width: 640px) { .pf-cs__in { padding-top: 96px; padding-bottom: 96px } }
+@media (max-width: 640px) {
+  .pf-cs__in { padding-top: 96px; padding-bottom: 96px }
+  /* The drawing fills the middle ~58% of the 2:1 picture; cut the empty sides so its text stays readable. */
+  .pf-cs__figure img { aspect-ratio: 4 / 3; object-fit: cover }
+}
 </style>

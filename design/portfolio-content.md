@@ -59,6 +59,7 @@
 - 카드 이미지 (적용됨): `docs/public/images/projects/arcus-saas/cover.jpg`
   > 2026-12-20에 제가 만들어 넣은 그림입니다(원본: `design/covers/`). 직접 만든 이미지로 바꾸려면 같은 위치에 같은 이름으로 넣어 주세요.
   > 라이트 모드에서는 같은 그림의 밝은 버전 `cover-light.jpg`가 보입니다(2026-12-21, frontmatter `coverLight`). 그림을 바꾸면 밝은 버전도 함께 바꾸거나, `coverLight` 줄을 지우면 두 모드 모두 `cover.jpg`가 보입니다.
+  > 케이스 스터디 제목 아래에는 같은 구성도를 가로로 넓게 그린 `diagram.jpg`(밝은 버전 `diagram-light.jpg`, 2400×1200)가 보입니다(2026-12-22, frontmatter `diagram`). 휴대폰에서는 양옆 여백을 잘라 4:3으로 보여 줍니다. 직접 만든 그림으로 바꾸려면 가운데 4:3 안에 내용을 넣어 주세요.
 
 ### Context
 
@@ -138,6 +139,7 @@
 - 카드 이미지 (적용됨): `docs/public/images/projects/spring-session-data-arcus/cover.jpg`
   > 2026-12-20에 제가 만들어 넣은 그림입니다(원본: `design/covers/`). 직접 만든 이미지로 바꾸려면 같은 위치에 같은 이름으로 넣어 주세요.
   > 라이트 모드에서는 같은 그림의 밝은 버전 `cover-light.jpg`가 보입니다(2026-12-21, frontmatter `coverLight`). 그림을 바꾸면 밝은 버전도 함께 바꾸거나, `coverLight` 줄을 지우면 두 모드 모두 `cover.jpg`가 보입니다.
+  > 케이스 스터디 제목 아래에는 같은 구성도를 가로로 넓게 그린 `diagram.jpg`(밝은 버전 `diagram-light.jpg`, 2400×1200)가 보입니다(2026-12-22, frontmatter `diagram`). 휴대폰에서는 양옆 여백을 잘라 4:3으로 보여 줍니다. 직접 만든 그림으로 바꾸려면 가운데 4:3 안에 내용을 넣어 주세요.
 
 ### Context
 
@@ -201,6 +203,7 @@ Spring Session을 쓰던 서비스가 코드를 거의 고치지 않고 저장�
 - 카드 한 줄 요약: Arcus 고객사인 네이버, 라인플러스의 대규모 캐시 지표를 수집하는 모니터링 시스템입니다. 저장소를 VictoriaMetrics로 옮겨 디스크 사용량을 70% 줄였습니다.
 - 카드 이미지 (적용됨): `docs/public/images/projects/monitoring-system/cover.jpg`
   > 2026-12-20에 대시보드 캡처(`dashboard.png`)를 노트북 화면에 넣어 만들었습니다(원본: `design/covers/`). 케이스 스터디에는 캡처 원본이 그대로 보입니다.
+  > 라이트 모드에서는 밝은 배경에 은색 노트북을 그린 `cover-light.jpg`가 보입니다(2026-12-22, frontmatter `coverLight`). 화면 속 대시보드는 실제 캡처라 두 모드 모두 어둡습니다.
 
 ### Context
 

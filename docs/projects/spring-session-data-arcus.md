@@ -16,6 +16,10 @@ links:
 order: 2
 cover: /images/projects/spring-session-data-arcus/cover.jpg # 1600×1200, made from design/covers/spring-session-data-arcus.html
 coverLight: /images/projects/spring-session-data-arcus/cover-light.jpg # the same diagram in light colours (render.mjs)
+diagram: # shown under the case-study title, 2400×1200, made from design/covers/spring-session-data-arcus.html (render.mjs)
+  src: /images/projects/spring-session-data-arcus/diagram.jpg
+  srcLight: /images/projects/spring-session-data-arcus/diagram-light.jpg
+  alt: Spring Boot 앱이 Spring Session으로 Arcus 캐시 클러스터에 세션을 저장하고 찾으며, 캐시에서 지워진 세션은 조회할 때 사용자 인덱스에서도 지워지는 구성도
 ---
 
 ## Context

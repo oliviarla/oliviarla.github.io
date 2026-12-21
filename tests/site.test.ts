@@ -591,9 +591,9 @@ describe('projects', () => {
       expect(statSync(file).size, src).toBeLessThan(400 * 1024)
     }
   })
-  it('swaps in light pictures for the two drawn diagrams in light mode (2026-12-21)', () => {
-    // Monitoring keeps its dark laptop: it is a real dashboard screen.
-    const lightSrc = ['arcus-saas', 'spring-session-data-arcus'].map((s) => `/images/projects/${s}/cover-light.jpg`)
+  it('swaps in light pictures for every card in light mode (2026-12-21, monitoring 2026-12-22)', () => {
+    // Monitoring's light twin is a silver laptop on a light panel; its screen stays the real (dark) dashboard.
+    const lightSrc = CASE_STUDIES.map((s) => `/images/projects/${s}/cover-light.jpg`)
     for (const [route, cls] of [['/', 'pf-work__cover'], ['/projects/', 'pf-pl__cover']]) {
       const imgs = cardImgs(route, cls)
       expect(imgs.filter((t) => t.includes('pf-cover-light')).map(srcOf), route).toEqual(lightSrc)
@@ -611,6 +611,31 @@ describe('projects', () => {
     expect(css).toMatch(/(?:^|[},])\.pf img\.pf-cover-light\{display:none\}/)
     expect(css).toMatch(/html:not\(\.dark\) \.pf img\.pf-cover-light\{display:block\}/)
     expect(css).toMatch(/html:not\(\.dark\) \.pf img\.pf-cover-dark\{display:none\}/)
+  })
+  it('puts a wide drawing of the diagram under the SaaS and Spring titles in the mode\'s colours; monitoring keeps its dashboard (user, 2026-12-22)', () => {
+    for (const slug of ['arcus-saas', 'spring-session-data-arcus']) {
+      const fig = readPage(`/projects/${slug}`).match(/<figure class="pf-cs__figure"[\s\S]*?<\/figure>/)?.[0] ?? ''
+      const imgs = fig.match(/<img[^>]*>/g) ?? []
+      const srcs = [`/images/projects/${slug}/diagram.jpg`, `/images/projects/${slug}/diagram-light.jpg`]
+      expect(imgs.map(srcOf), slug).toEqual(srcs)
+      expect(imgs[0], slug).toContain('pf-cover-dark')
+      expect(imgs[1], slug).toContain('pf-cover-light')
+      for (const t of imgs) expect(t, slug).toMatch(/alt="[^"]{10,}"/) // both carry the description; only one is shown
+      expect(readPage(`/projects/${slug}`), slug).not.toContain('pf-cs__shot')
+      for (const src of srcs) {
+        const file = join(DIST, src)
+        expect(jpegSize(readFileSync(file)), src).toEqual([2400, 1200]) // 2:1, about as tall as the dashboard panel
+        expect(statSync(file).size, src).toBeLessThan(400 * 1024)
+      }
+    }
+    expect(readPage('/projects/monitoring-system')).not.toContain('pf-cs__figure')
+  })
+  it('crops the empty sides of the diagram on a phone so its text stays readable (2026-12-22)', () => {
+    // The drawing sits in the middle ~58% of the 2:1 picture; 4:3 keeps all of it.
+    const phone = [...builtCss().matchAll(/@media \(max-width:\s*640px\)\{((?:[^{}]*\{[^}]*\})*)\}/g)].map((m) => m[1]).join('')
+    const rule = phone.match(/\.pf-cs__figure img\[[^{]*\{([^}]*)\}/)?.[1] ?? ''
+    expect(rule).toMatch(/aspect-ratio:\s*4\s*\/\s*3/)
+    expect(rule).toContain('object-fit:cover')
   })
   it('numbers a card without a picture 01, 02… (a Roman "I" is a bare bar in Geist)', () => {
     const nums = (route: string, cls: string) => [...readPage(route).matchAll(new RegExp(`<span class="${cls}"[^>]*>([^<]*)</span>`, 'g'))].map((m) => m[1])

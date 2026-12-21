@@ -11,8 +11,9 @@ export interface ProjectMeta {
   role: string; stack: string[]; summary: string; links: Link[]
   order: number
   cover?: string     // card photo under docs/public, e.g. /images/projects/<slug>/cover.jpg
-  coverLight?: string // its light-mode twin, e.g. /images/projects/<slug>/cover-light.jpg (drawn diagrams only)
+  coverLight?: string // its light-mode twin, e.g. /images/projects/<slug>/cover-light.jpg
   screenshot?: { src: string; alt: string } // product screen: framed on the cards, shown large on the case study
+  diagram?: { src: string; srcLight?: string; alt: string } // drawn diagram shown under the case-study title (no screenshot), 2400×1200
   href: string      // case-study URL from the loader, or frontmatter `link` for `_` files
   external: boolean // true for `_`-prefixed list-only files
 }
@@ -50,10 +51,19 @@ export function toProjects(raw: ContentData[]): ProjectMeta[] {
     if (fm.coverLight !== undefined && !(typeof fm.coverLight === 'string' && fm.coverLight.startsWith('/'))) {
       throw new Error(`${url}: "coverLight" must be a site path such as /images/projects/<slug>/cover-light.jpg`)
     }
+    if (fm.coverLight !== undefined && fm.cover === undefined) {
+      throw new Error(`${url}: "coverLight" needs "cover" (it is the cover's light-mode twin)`)
+    }
     const shot = fm.screenshot
     if (shot !== undefined && !(typeof shot?.src === 'string' && shot.src.startsWith('/') && typeof shot.alt === 'string' && shot.alt.trim() !== '')) {
       throw new Error(`${url}: "screenshot" needs src (a site path such as /images/projects/<slug>/dashboard.png) and alt`)
     }
+    const sitePath = (v: unknown) => typeof v === 'string' && v.startsWith('/')
+    const dg = fm.diagram
+    if (dg !== undefined && !(sitePath(dg?.src) && typeof dg.alt === 'string' && dg.alt.trim() !== '' && (dg.srcLight === undefined || sitePath(dg.srcLight)))) {
+      throw new Error(`${url}: "diagram" needs src (a site path such as /images/projects/<slug>/diagram.jpg) and alt; srcLight is optional`)
+    }
+    if (dg !== undefined && shot !== undefined) throw new Error(`${url}: a case study shows one picture: "screenshot" or "diagram", not both`)
     list.push({
       slug: name.replace(/^_/, ''),
       title: fm.title, category: fm.category, period: String(fm.period),
@@ -61,6 +71,7 @@ export function toProjects(raw: ContentData[]): ProjectMeta[] {
       order: Number(fm.order),
       ...(fm.cover ? { cover: fm.cover } : {}),
       ...(fm.coverLight ? { coverLight: fm.coverLight } : {}),
+      ...(dg ? { diagram: { src: dg.src, ...(dg.srcLight ? { srcLight: dg.srcLight } : {}), alt: dg.alt } } : {}),
       ...(shot ? { screenshot: { src: shot.src, alt: shot.alt } } : {}),
       href: external ? fm.link : url,
       external,

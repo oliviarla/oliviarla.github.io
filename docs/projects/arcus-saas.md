@@ -15,6 +15,10 @@ links: []
 order: 1
 cover: /images/projects/arcus-saas/cover.jpg # 1600×1200, made from design/covers/arcus-saas.html
 coverLight: /images/projects/arcus-saas/cover-light.jpg # the same diagram in light colours (render.mjs)
+diagram: # shown under the case-study title, 2400×1200, made from design/covers/arcus-saas.html (render.mjs)
+  src: /images/projects/arcus-saas/diagram.jpg
+  srcLight: /images/projects/arcus-saas/diagram-light.jpg
+  alt: 웹 콘솔에서 클러스터를 만들면 작업 큐(API 서버)와 OpenTofu apply를 거쳐 AWS VPC 안의 EC2 세 대에 Arcus가 올라가는 구성도
 ---
 
 ## Context
