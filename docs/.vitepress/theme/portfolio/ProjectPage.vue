@@ -63,7 +63,7 @@ const meta = computed(() => {
   overflow: hidden;
 }
 .pf-cs__shot a { display: block }
-.pf-cs__shot img { display: block; width: 100%; max-width: none; height: auto; border-radius: 8px 8px 0 0; box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.1) }
+.pf-cs__shot img { display: block; width: 100%; max-width: none; height: auto; border-radius: 8px 8px 0 0; box-shadow: var(--pf-shot-shadow), 0 0 0 1px var(--pf-line-strong) }
 .pf-cs__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px 64px; align-items: start }
 .pf-cs__meta { margin: 0; display: flex; flex-direction: column; border-top: 1px solid var(--pf-line-strong) }
 .pf-cs__meta div { padding: 18px 0; border-bottom: 1px solid var(--pf-line) }

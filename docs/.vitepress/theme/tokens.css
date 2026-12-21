@@ -15,6 +15,7 @@
   --pf-body: #575757; /* long text (7.2:1) */
   --pf-muted: #707070; /* small mono labels (4.9:1) */
   --pf-dot: #2a2a2a; /* point clouds */
+  --pf-shot-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.22); /* under screenshots: a soft lift on white */
   /* Hangul is always Wanted Sans: every stack names it before its generic family,
      because a generic family maps to the system's Korean face and would win. */
   --pf-sans: 'Geist', 'Wanted Sans Variable', system-ui, sans-serif; /* everything Latin; Hangul in Wanted Sans */
@@ -36,4 +37,5 @@ html.dark {
   --pf-body: #9e9e9e; /* 7.6:1 on the page */
   --pf-muted: #7b7b7b; /* 4.7:1 */
   --pf-dot: #d8d8d8;
+  --pf-shot-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.9);
 }

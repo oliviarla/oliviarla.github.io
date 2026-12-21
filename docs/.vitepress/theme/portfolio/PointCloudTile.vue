@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { APPEARANCE_EVENT } from '../appearance'
 import { usePrefersReducedMotion, useVisibleRaf } from './motion'
 import { makeShape, projectPoints, type ShapeKind } from './pointClouds'
 
 const props = defineProps<{ kind: ShapeKind }>()
 const canvas = ref<HTMLCanvasElement | null>(null)
 const reduced = usePrefersReducedMotion()
-const INK = '#d8d8d8' // light grey on the black tile, the --pf-dot token
+// The --pf-dot token: light grey on the black tile in dark, near-black on the light tile. Read again on a mode change.
+let ink = 'gray'
+function readInk() { if (canvas.value) ink = getComputedStyle(canvas.value).getPropertyValue('--pf-dot').trim() || ink }
 const BUCKETS = 6
 
 let base: Float32Array | null = null
@@ -39,7 +42,7 @@ function draw(t: number) {
     const d = out[j + 2]
     buckets[(d * BUCKETS) | 0].push(ox + out[j] * scale, oy + out[j + 1] * scale, (0.45 + d * 1.5) * 0.85)
   }
-  ctx.fillStyle = INK
+  ctx.fillStyle = ink
   buckets.forEach((arr, b) => {
     if (!arr.length) return
     ctx.globalAlpha = 0.12 + ((b + 0.5) / BUCKETS) * 0.8 // nearer points are darker
@@ -53,7 +56,11 @@ function draw(t: number) {
   ctx.globalAlpha = 1
 }
 
+function onAppearance() { readInk(); draw(reduced.value ? 0 : (performance.now() - t0) / 1000) }
+
 onMounted(() => {
+  readInk()
+  window.addEventListener(APPEARANCE_EVENT, onAppearance)
   base = makeShape(props.kind)
   out = new Float32Array(base.length)
   t0 = performance.now()
@@ -62,7 +69,7 @@ onMounted(() => {
   ro = new ResizeObserver(() => { resize(); if (reduced.value) draw(0) })
   if (canvas.value) ro.observe(canvas.value)
 })
-onBeforeUnmount(() => ro?.disconnect())
+onBeforeUnmount(() => { ro?.disconnect(); window.removeEventListener(APPEARANCE_EVENT, onAppearance) })
 
 // Under reduced motion the tile keeps the single frame drawn at t = 0.
 useVisibleRaf(canvas, (now) => { if (!reduced.value) draw((now - t0) / 1000) })

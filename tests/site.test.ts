@@ -130,6 +130,36 @@ describe('one remembered mode for the whole site (2026-12-21)', () => {
   })
 })
 
+describe('the light/dark toggle and the portfolio in both modes (2026-12-21)', () => {
+  it('puts a round toggle before the Docs pill, labelled for both directions', () => {
+    const hdr = readPage('/').match(/<header class="pf-hdr"[\s\S]*?<\/header>/)?.[0] ?? ''
+    const toggle = hdr.indexOf('class="mk-toggle"'), docs = hdr.indexOf('href="/docs/"')
+    expect(toggle).toBeGreaterThan(-1)
+    expect(toggle).toBeLessThan(docs)
+    expect(visibleText(hdr)).toContain('라이트 모드로 전환')
+    expect(visibleText(hdr)).toContain('다크 모드로 전환')
+    const rule = builtCss().match(/\.mk-toggle\[data-v-\w+\]\{([^}]*)\}/)?.[1] ?? ''
+    expect(rule).toContain('width:34px')
+    expect(rule).toContain('border-radius:50%')
+  })
+  it('never hides the page itself (a scoped :global() once compiled to html.dark{display:none})', () => {
+    const hiding = [...builtCss().matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter(([, sel, body]) => /display:none/.test(body) && sel.split(',').some((s) => /^\s*(html|:root|body)(\.dark|:not\(\.dark\))?\s*$/.test(s)))
+      .map(([, sel]) => sel.trim())
+    expect(hiding).toEqual([])
+  })
+  it('leaves no dark-only colour in the portfolio styles', () => {
+    const css = builtCss()
+    expect(css).not.toContain('#090909cc') // the header's black bar, now from --pf-bg
+    expect(css).not.toContain('#ffffff1a') // the white ring around screenshots, now --pf-line-strong
+  })
+  it('asks the point clouds to repaint on a mode change', () => {
+    const js = walk(join(DIST, 'assets'), '.js').map((f) => readFileSync(f, 'utf8')).join('\n')
+    expect(js.includes('mk-appearance-change')).toBe(true) // booleans: a failing toContain would print the whole bundle
+    expect(js.includes('#d8d8d8')).toBe(false) // the dot colour comes from --pf-dot
+  })
+})
+
 describe('portfolio shell at /', () => {
   const h = () => readPage('/')
   it('has its own title and a single dark theme-color', () => {

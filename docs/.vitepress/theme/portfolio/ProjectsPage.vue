@@ -82,7 +82,7 @@ const numeral = (slug: string) => cardNumber(projects.findIndex((p) => p.slug ==
 .pf-pl__img { position: relative; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--pf-line) }
 .pf-pl__cover { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover } /* out of flow: the box keeps its 16:10 */
 /* Same window treatment as the home cards: inset top-left, running off the right and bottom edges. */
-.pf-pl__shot { position: absolute; left: 8%; top: 12%; width: 140%; max-width: none; height: auto; border-radius: 8px 0 0 0; box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.1) }
+.pf-pl__shot { position: absolute; left: 8%; top: 12%; width: 140%; max-width: none; height: auto; border-radius: 8px 0 0 0; box-shadow: var(--pf-shot-shadow), 0 0 0 1px var(--pf-line-strong) }
 .pf-pl__num { font-family: var(--pf-mono); font-size: 112px; letter-spacing: -0.06em; color: var(--pf-line-strong) }
 .pf-pl__body { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 28px 28px 20px }
 .pf-pl__name { margin: 4px 0 0; font-weight: 400; font-size: 24px; line-height: 1.3; letter-spacing: -0.02em }

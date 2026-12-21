@@ -51,7 +51,7 @@ defineProps<{ work: HomeContent['work']; projects: ProjectMeta[] }>()
 .pf-work__img { position: relative; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--pf-line) }
 .pf-work__cover { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover } /* out of flow: the box keeps its 4:3 */
 /* A product screen sits inset like a window and runs off the right and bottom edges (after polar.sh). */
-.pf-work__shot { position: absolute; left: 9%; top: 12%; width: 150%; max-width: none; height: auto; border-radius: 8px 0 0 0; box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.1) }
+.pf-work__shot { position: absolute; left: 9%; top: 12%; width: 150%; max-width: none; height: auto; border-radius: 8px 0 0 0; box-shadow: var(--pf-shot-shadow), 0 0 0 1px var(--pf-line-strong) }
 .pf-work__num { font-family: var(--pf-mono); font-size: 96px; letter-spacing: -0.06em; color: var(--pf-line-strong) }
 .pf-work__body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px 24px 28px }
 .pf-work__meta { display: flex; justify-content: space-between; gap: 16px }
