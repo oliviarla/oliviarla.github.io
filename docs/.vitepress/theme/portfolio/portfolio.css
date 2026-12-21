@@ -23,7 +23,7 @@ html:has(.pf) body { background: #090909; background-image: none; color-scheme: 
   --pf-sans: 'Geist', 'Wanted Sans Variable', system-ui, sans-serif; /* everything Latin; Hangul in Wanted Sans */
   --pf-mono: 'Geist Mono', 'Wanted Sans Variable', ui-monospace, monospace; /* labels, numbers, periods */
   --pf-kr: 'Wanted Sans Variable', sans-serif; /* Korean-led text: one face for both scripts */
-  --pf-serif: 'Bodoni Moda', 'Wanted Sans Variable', serif; /* hero, section and page titles: the first design's magazine-like face (user, 2026-12-20) */
+  --pf-serif: 'Bodoni Moda', 'Wanted Sans Variable', serif; /* hero, section and page titles: the first design's magazine-like face (user, 2026-12-20); italic on the hero only (2026-12-21) */
   --pf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --pf-radius: 8px;
   min-height: 100vh;

@@ -54,7 +54,7 @@ const numeral = (slug: string) => cardNumber(projects.findIndex((p) => p.slug ==
 <style scoped>
 .pf-pl__top { padding-top: 140px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 28px }
 .pf-pl__top .pf-label { margin: 0 }
-.pf-pl__title { margin: 0; font-family: var(--pf-serif); font-style: italic; font-weight: 400; font-size: clamp(52px, 6.4vw, 96px); line-height: 1.05; letter-spacing: -0.02em }
+.pf-pl__title { margin: 0; font-family: var(--pf-serif); font-weight: 400; font-size: clamp(52px, 6.4vw, 96px); line-height: 1.05; letter-spacing: -0.02em }
 .pf-pl__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 48px }
 .pf-pl__intro { margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: var(--pf-sub) }
 .pf-pl__filters { display: flex; flex-wrap: wrap; gap: 8px }

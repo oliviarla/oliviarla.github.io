@@ -53,7 +53,7 @@ const meta = computed(() => {
 .pf-cs__in { padding-top: 140px; padding-bottom: 140px; display: flex; flex-direction: column; gap: 64px }
 .pf-cs__head { display: flex; flex-direction: column; gap: 24px }
 .pf-cs__head .pf-label { margin: 0 }
-.pf-cs__title { margin: 0; font-family: var(--pf-serif); font-style: italic; font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 1.05; letter-spacing: -0.02em }
+.pf-cs__title { margin: 0; font-family: var(--pf-serif); font-weight: 400; font-size: clamp(44px, 5.6vw, 84px); line-height: 1.05; letter-spacing: -0.02em }
 /* After polar.sh: the screen rises out of a framed near-black panel and sits on its bottom edge, shown whole. */
 .pf-cs__shot {
   margin: 0;
@@ -80,7 +80,6 @@ const meta = computed(() => {
   padding: 30px 40px 30px 0;
   border-top: 1px solid var(--pf-line);
   font-family: var(--pf-serif);
-  font-style: italic;
   font-weight: 400;
   font-size: 26px;
   line-height: 1.2;

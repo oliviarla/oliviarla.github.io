@@ -470,9 +470,9 @@ describe('monochrome palette after polar.sh (2026-12-20)', () => {
     // In Geist "Server Engineer" is about 6.9em wide and "Engineer" 4.6em; at 1200px one line ran into the trail.
     expect(builtCss().match(/\.pf-hero__title\[data-v-\w+\]\{([^}]*)\}/)?.[1]).toContain('max-width:5.6em')
   })
-  it('sets the hero, section and page titles in Bodoni Moda italic and everything else in Geist, with Geist Mono for labels', () => {
-    // The user kept the magazine-like hero face of the first design, then asked for it on section titles too (2026-12-20).
-    // Names of things (cards, challenges, career) stay in Geist / Wanted Sans.
+  it('sets the hero, section and page titles in Bodoni Moda, italic only for the hero, and everything else in Geist, with Geist Mono for labels', () => {
+    // The user kept the magazine-like hero face of the first design, then asked for it on section titles too (2026-12-20),
+    // then kept the italic for "Server Engineer" alone (2026-12-21). Names of things (cards, challenges, career) stay in Geist / Wanted Sans.
     const css = builtCss()
     expect(css).toMatch(/--pf-sans:\s*"?Geist"?,/)
     expect(css).toMatch(/--pf-mono:\s*"?Geist Mono"?,/)
@@ -480,12 +480,13 @@ describe('monochrome palette after polar.sh (2026-12-20)', () => {
     const serif = [...css.matchAll(/([^{}]+)\{([^}]*var\(--pf-serif\)[^}]*)\}/g)]
     expect(serif.map((m) => m[1].replace(/\[data-v-\w+\]/g, '').trim()).sort()).toEqual(
       ['.pf-case h2', '.pf-cs__title', '.pf-hero__title', '.pf-pl__title', '.pf-sh__title'])
-    for (const m of serif) expect(m[2], m[1]).toContain('font-style:italic')
+    const italic = serif.filter((m) => m[2].includes('font-style:italic')).map((m) => m[1].replace(/\[data-v-\w+\]/g, '').trim())
+    expect(italic).toEqual(['.pf-hero__title'])
     const label = css.match(/\.pf \.pf-label\{([^}]*)\}/)?.[1] ?? ''
     expect(label).toContain('var(--pf-mono)')
     expect(label).not.toContain('uppercase')
   })
-  it('keeps Hangul out of the italic titles, which have no Korean italic to draw it with', () => {
+  it('keeps Hangul out of the Bodoni titles, which have no Hangul and would switch face mid-title', () => {
     const titles = (html: string, cls: string) =>
       [...html.matchAll(new RegExp(`<(h[1-3])\\b[^>]*class="[^"]*${cls}[^"]*"[^>]*>([\\s\\S]*?)</\\1>`, 'g'))].map((m) => visibleText(m[2]))
     const found = [

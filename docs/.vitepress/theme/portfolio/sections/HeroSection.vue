@@ -50,7 +50,7 @@ defineProps<{ hero: HomeContent['hero'] }>()
   margin: 0;
   max-width: 5.6em; /* two lines at every width, so the paws keep the upper right */
   color: var(--pf-ink);
-  font-family: var(--pf-serif); /* magazine-like Bodoni italic, kept from the first design (user, 2026-12-20) */
+  font-family: var(--pf-serif); /* magazine-like Bodoni italic, kept from the first design; the only italic title (user, 2026-12-21) */
   font-style: italic;
   font-weight: 400;
   font-size: clamp(52px, 7vw, 112px); /* 7vw, not 7.6: at 1199px the taller serif reached the first paw */

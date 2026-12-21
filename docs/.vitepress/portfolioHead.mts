@@ -3,9 +3,9 @@ import type { HeadConfig, PageData } from 'vitepress'
 const DOCS_THEME_COLOR = '#438bffff'
 const PORTFOLIO_THEME_COLOR = '#090909' // polar.sh black
 /** Latin faces (after polar.sh): Geist for everything, Geist Mono for labels and numbers,
- *  and Bodoni Moda italic for the hero title only, the magazine-like face the user kept. */
+ *  and Bodoni Moda for titles: italic for the hero's "Server Engineer" only, upright elsewhere (user, 2026-12-21). */
 export const PORTFOLIO_FONTS =
-  'https://fonts.googleapis.com/css2?family=Geist:wght@300..500&family=Geist+Mono:wght@400&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400&display=swap'
+  'https://fonts.googleapis.com/css2?family=Geist:wght@300..500&family=Geist+Mono:wght@400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap'
 /** Hangul face: Wanted Sans (OFL), split by unicode-range so a page fetches only the glyphs it shows. */
 export const KOREAN_FONT = 'https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css'
 const JSDELIVR = 'https://cdn.jsdelivr.net'

@@ -61,7 +61,7 @@
   - GitHub: oliviarla
   - LinkedIn: imoliviarla
   - Email: imoliviarla@gmail.com
-- **폰트:** 영문은 Google Fonts의 Geist와 Geist Mono(OFL), 히어로·섹션·페이지 제목은 Bodoni Moda 기울임꼴(OFL), 한글은 Wanted Sans(OFL, jsDelivr의 `wanted-sans` npm 패키지)다. polar.sh가 쓰는 PP Neue Montreal은 유료라서 비슷한 Geist로 대신한다.
+- **폰트:** 영문은 Google Fonts의 Geist와 Geist Mono(OFL), 히어로·섹션·페이지 제목은 Bodoni Moda(OFL, 기울임꼴은 히어로만), 한글은 Wanted Sans(OFL, jsDelivr의 `wanted-sans` npm 패키지)다. polar.sh가 쓰는 PP Neue Montreal은 유료라서 비슷한 Geist로 대신한다.
 - **화면 검증 도구:** Playwright는 프로젝트 의존성에 넣지 않고 작업용 임시 폴더에만 설치한다(사용자 허락 받음).
 
 ## 4. 접근 방식
@@ -175,10 +175,11 @@ polar.sh에서 잰 흑백 팔레트(2026-12-20). 이 표 밖의 색은 쓰지 �
 
 - **한글:** 어디서든 Wanted Sans Variable(굵기 400–1000)로 그린다. 모든 글꼴 목록에서 Wanted Sans가 `sans-serif`, `monospace` 같은 일반 글꼴보다 앞에 온다.
 - **영문:** 본문, 버튼, 이름(카드 제목, 과제 제목, 경력 기관명) 모두 Geist(굵기 300–500)다.
-- **제목은 Bodoni:** 처음 디자인의 Bodoni Moda 기울임꼴 400을 쓴다. 2026-12-20 사용자 요청으로 히어로 제목("매거진스러운 이전 메인 타이틀 폰트 유지")에 먼저 되돌렸고, 같은 날 섹션 제목에도 넓혔다("섹션 제목에도 Bodoni 적용").
+- **제목은 Bodoni:** 처음 디자인의 Bodoni Moda 400을 쓴다. 2026-12-20 사용자 요청으로 히어로 제목("매거진스러운 이전 메인 타이틀 폰트 유지")에 먼저 되돌렸고, 같은 날 섹션 제목에도 넓혔다("섹션 제목에도 Bodoni 적용").
+  - 기울임꼴은 히어로의 "Server Engineer"에만 쓰고, 나머지 제목은 바로 세운다(2026-12-21 사용자 요청: "기울임은 server engineer에만"). 그래서 기울임꼴과 바로 선 글꼴 두 벌을 불러온다.
   - 쓰는 곳: 히어로 제목, 첫 화면 섹션 제목(About, Fields of Curiosity, Experience, Selected Work), 프로젝트 목록 제목, 케이스 스터디 제목과 그 안의 Context·Challenges·Outcome·Learnings.
   - 자간은 -0.02em이다. Bodoni는 x높이가 작아서 첫 화면 섹션 제목은 `clamp(40px, 3.9vw, 60px)`로 한 단계 키웠다.
-  - 한국어에는 기울임꼴이 없어서 브라우저가 Wanted Sans를 억지로 기울인다. 그래서 이 제목들에는 한글을 넣지 않는다(테스트가 막는다).
+  - Bodoni Moda에는 한글이 없어 한글만 Wanted Sans로 바뀌고, 기울임 제목에서는 브라우저가 Wanted Sans를 억지로 기울인다. 그래서 이 제목들에는 한글을 넣지 않는다(테스트가 막는다).
 - **라벨과 숫자:** Geist Mono 13px, 회색, 대소문자 그대로. polar.sh가 카드 번호를 적는 방식이다.
 - **한국어가 중심인 글:** Manifesto, 경력의 기관명은 영문까지 Wanted Sans 한 가지로 쓴다.
 - **줄바꿈:** 한국어는 단어 중간에서 줄을 바꾸지 않는다(`word-break: keep-all`).
@@ -294,7 +295,7 @@ polar.sh에서 잰 흑백 팔레트(2026-12-20). 이 표 밖의 색은 쓰지 �
 
 **제목 글자 올리기**
 
-- 글자마다 아래(150%)에서 제자리(0%)로 올라온다. 단어 밖은 가려서 보이지 않는다. 가리는 틀은 사방으로 0.25em 넉넉하게 잡아, Bodoni 기울임꼴의 f, y 꼬리와 높은 글자 끝이 잘리지 않는다(2026-12-20 측정).
+- 글자마다 아래(150%)에서 제자리(0%)로 올라온다. 단어 밖은 가려서 보이지 않는다. 가리는 틀은 사방으로 0.25em 넉넉하게 잡아, 히어로 기울임꼴의 f, y 꼬리와 높은 글자 끝이 잘리지 않는다(2026-12-20 측정).
 - 글자마다 조금씩 늦게 시작한다.
 - 화면에 들어오면 한 번 실행된다.
 
