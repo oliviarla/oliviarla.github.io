@@ -294,9 +294,18 @@ describe('project pages', () => {
 describe('home page', () => {
   const h = () => readPage('/'); const t = () => visibleText(h())
   it('renders every section from frontmatter', () => {
-    for (const s of ['( Portfolio )', '( 01 ) Manifesto', '( 02 ) About', '( 04 ) Career', '( 05 ) Projects', '© Minkyeong Kim', '서버 개발자 김민경입니다'])
+    for (const s of ['( Portfolio )', '( 01 ) Manifesto', '( 02 ) About', '( 04 ) Career', '( 05 ) Projects', '서버 개발자 김민경입니다'])
       expect(t()).toContain(s)
     expect(h()).toContain('aria-label="Server Engineer"')
+  })
+  it('ends with the projects: no copyright line and no footer on the home page (user, 2026-12-22)', () => {
+    expect(h()).not.toContain('<footer')
+    expect(t()).not.toContain('©')
+    expect(t()).not.toContain('Designed & built')
+  })
+  it('drops the "notes are in the Docs" line from the interests intro (user, 2026-12-22)', () => {
+    expect(t()).not.toContain('공부한 내용은 Docs에 정리해 두었습니다')
+    expect(t()).toContain('요즘 가장 오래 붙잡고 있는 주제들입니다.')
   })
   it('lists the real career: JaM2in and Kyung Hee University, with no placeholder rows', () => {
     const c = visibleText(h().match(/<section id="career"[\s\S]*?<\/section>/)![0])
@@ -351,7 +360,7 @@ describe('home page', () => {
     expect(visibleText(hero![0])).not.toMatch(/\b20\d\d\b/)
     for (const route of pages) {
       const html = readPage(route)
-      const footer = html.match(/<footer[\s\S]*?<\/footer>/)
+      const footer = route === '/' ? ['<footer></footer>'] : html.match(/<footer[\s\S]*?<\/footer>/) // the home page has none (2026-12-22)
       expect(footer, route).toBeTruthy()
       expect(visibleText(footer![0]), route).not.toMatch(/\b20\d\d\b/)
       expect(html, route).not.toContain('Olivia Kim')
@@ -359,12 +368,12 @@ describe('home page', () => {
       expect(html, route).toContain('Minkyeong Kim')
     }
   })
-  it('leaves the large name out of the footer; only the small copyright line on the home page names the owner', () => {
-    // The user dropped the footer name (2026-12-21); the header already shows it on every page.
-    for (const route of ['/', '/projects/', '/projects/arcus-saas']) {
+  it('leaves the owner\'s name out of the footer; the header already shows it on every page', () => {
+    // The user dropped the large footer name (2026-12-21), then the small copyright line (2026-12-22).
+    for (const route of ['/projects/', '/projects/arcus-saas']) {
       const footer = readPage(route).match(/<footer[\s\S]*?<\/footer>/)![0]
       expect(footer, route).not.toContain('pf-ftr__mark')
-      expect(visibleText(footer).split('Minkyeong Kim').length - 1, route).toBe(route === '/' ? 2 : 0)
+      expect(visibleText(footer), route).not.toContain('Minkyeong Kim')
     }
   })
   it('keeps the manifesto readable without JS and exposes it once to screen readers', () => {

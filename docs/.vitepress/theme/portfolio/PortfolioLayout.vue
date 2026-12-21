@@ -12,7 +12,6 @@ type PortfolioPage = 'home' | 'projects' | 'project'
 
 const { frontmatter } = useData()
 const page = computed(() => frontmatter.value.page as PortfolioPage)
-const footer = computed(() => (page.value === 'home' ? 'home' : 'sub'))
 </script>
 
 <template>
@@ -24,6 +23,6 @@ const footer = computed(() => (page.value === 'home' ? 'home' : 'sub'))
       <ProjectsPage v-else-if="page === 'projects'" />
       <ProjectPage v-else-if="page === 'project'" />
     </main>
-    <PortfolioFooter :variant="footer" />
+    <PortfolioFooter v-if="page !== 'home'" />
   </div>
 </template>

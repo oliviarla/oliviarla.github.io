@@ -35,7 +35,7 @@ about:
 interests:
   label: "( 03 ) Interests"
   title: Fields of Curiosity
-  intro: 요즘 가장 오래 붙잡고 있는 주제들입니다. 공부한 내용은 Docs에 정리해 두었습니다.
+  intro: 요즘 가장 오래 붙잡고 있는 주제들입니다.
   items:
     - { name: Distributed Systems, desc: "복제, 합의, 장애 격리처럼 오래 버티는 시스템의 구조", shape: sphere }
     - { name: JVM & Concurrency, desc: "스레드와 메모리 모델, Netty 이벤트 루프의 동작 원리", shape: torus }
