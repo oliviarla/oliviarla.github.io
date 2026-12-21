@@ -43,11 +43,3 @@ Spring Session을 쓰던 서비스가 코드를 거의 고치지 않고 저장�
 #### Approach
 
 어노테이션으로 세션 저장소를 켜고, Spring Boot AutoConfiguration으로 설정을 자동화했습니다.
-
-## Outcome
-
-[결과와 변화. 예: 사용처, 배포 형태, 측정한 수치.]
-
-## Learnings
-
-[다시 한다면 다르게 할 점, 그리고 관련해서 정리한 문서 링크.]

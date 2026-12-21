@@ -309,18 +309,21 @@ describe('projects', () => {
     for (const s of ['Period', 'Role', 'Stack', '← All projects']) expect(t).toContain(s)
     expect(t).not.toMatch(/\bTeam\b|팀 구성/) // team size was dropped on 2026-12-18; Role carries "1인 개발" or "리드" when it matters
   })
-  it('tells every case study as Context, Challenges, Outcome and Learnings', () => {
+  it('tells every case study as Context and Challenges, with no placeholder left', () => {
     // A project holds several problems, each with its own approach (user, 2026-12-20), so one
     // Problem section and one Approach section could not show which answer went with which problem.
+    // Outcome and Learnings were dropped (user, 2026-12-21): the challenges already carry them.
     for (const slug of CASE_STUDIES) {
-      const o = caseOutline(readPage(`/projects/${slug}`))
-      expect(o.filter((h) => h.level === 2).map((h) => h.title), slug).toEqual(['Context', 'Challenges', 'Outcome', 'Learnings'])
+      const html = readPage(`/projects/${slug}`)
+      const o = caseOutline(html)
+      expect(o.filter((h) => h.level === 2).map((h) => h.title), slug).toEqual(['Context', 'Challenges'])
+      expect(visibleText(html), slug).not.toMatch(/\[[^\]\n]{4,}\]/)
       const cs = challenges(o)
       expect(cs.length, slug).toBeGreaterThan(0)
       for (const c of cs) expect(['Problem,Approach', 'Problem,Approach,Result'], `${slug}: ${c.title}`).toContain(c.labels.join(','))
       // Headings below Challenges belong to it: no h3 or h4 anywhere else.
-      const from = o.findIndex((h) => h.title === 'Challenges'), to = o.findIndex((h) => h.title === 'Outcome')
-      expect(o.filter((h, i) => h.level > 2 && (i < from || i > to)), slug).toEqual([])
+      const from = o.findIndex((h) => h.title === 'Challenges')
+      expect(o.filter((h, i) => h.level > 2 && i < from), slug).toEqual([])
     }
   })
   it('puts each approach under the problem it answers', () => {
@@ -329,13 +332,16 @@ describe('projects', () => {
       'arcus-saas': [
         ['스스로 복구되는 구조가 필요했습니다', 'Systemd(enable)로 띄워', '리전 단위로 EC2 인스턴스 목록을 짧은 주기로 조회해'],
         ['사람 손을 거치지 않고', 'OpenTofu로 AWS 리소스와 캐시 프로세스 배치를 코드로 관리해', '작업 큐와 스레드를 직접 구현했습니다'],
+        ['고객마다 VPC를 따로 두면', '사용자끼리 VPC를 공유하는 플랜을 만들어, 소규모 고객이 많을 때 인프라 비용을 줄일 수 있게 했습니다'],
       ],
       'spring-session-data-arcus': [
         ['세션 데이터와 인덱스 데이터 중 하나만 지워지면 둘이 어긋납니다', '인덱스를 조회하면서 실제로 없는 세션은 인덱스에서 지웁니다', 'stale data가 남지 않게 했습니다'],
         ['저장소만 Arcus로 바꿀 수 있어야 했습니다', 'Spring Boot AutoConfiguration으로 설정을 자동화했습니다'],
       ],
       'monitoring-system': [
-        ['Prometheus 단일 서버', '저장소를 Prometheus에서 VictoriaMetrics로 옮겼습니다', '디스크 사용량을 기존 대비 70% 줄였습니다', 'timeout 오류를 해결했습니다'],
+        ['Prometheus 단일 서버', '여러 시계열 DB를 직접 비교한 뒤', '저장소를 Prometheus에서 VictoriaMetrics로 옮겼습니다',
+          '많은 기업이 쓰는 기술보다 지금 구조와 요구에 맞는 기술을 기준으로 골랐습니다',
+          '디스크 사용량을 기존 대비 70% 줄였습니다', 'timeout 오류를 해결했습니다', '네이버, 라인플러스 규모의 데이터도 문제없이 수집되는 것을 직접 운영하며 확인했습니다'],
       ],
     }
     for (const [slug, list] of Object.entries(pairs)) {
@@ -369,7 +375,7 @@ describe('projects', () => {
         '디스크 사용량이 빠르게 늘어나 장기 데이터를 보관하기 어려웠고', '저장소를 Prometheus에서 VictoriaMetrics로 옮겼습니다',
         '여러 VictoriaMetrics를 하나처럼 조회합니다', '샘플당 저장 용량도 줄였습니다',
         '네이버, 라인플러스 규모의 데이터도 문제없이 수집되는 것을 직접 운영하며 확인했습니다', '디스크 사용량을 기존 대비 70% 줄였습니다',
-        'timeout 오류를 해결했습니다', '여러 시계열 DB를 직접 비교해 지금 구조와 요구에 맞는 것을 고르는 과정이 중요하다는 것을 배웠습니다'],
+        'timeout 오류를 해결했습니다', '많은 기업이 쓰는 기술보다 지금 구조와 요구에 맞는 기술을 기준으로 골랐습니다'],
     }
     for (const [slug, lines] of Object.entries(facts)) {
       const t = visibleText(readPage(`/projects/${slug}`))
@@ -505,7 +511,7 @@ describe('monochrome palette after polar.sh (2026-12-20)', () => {
       ...CASE_STUDIES.flatMap((s) => [...titles(readPage(`/projects/${s}`), 'pf-cs__title'),
         ...caseOutline(readPage(`/projects/${s}`)).filter((h) => h.level === 2).map((h) => h.title)]),
     ]
-    expect(found.length).toBeGreaterThanOrEqual(5 + 1 + 3 * 5)
+    expect(found.length).toBeGreaterThanOrEqual(5 + 1 + 3 * 3)
     expect(found.filter((t) => /[가-힣]/.test(t))).toEqual([])
   })
 })

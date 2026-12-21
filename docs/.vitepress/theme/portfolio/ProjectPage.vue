@@ -70,7 +70,7 @@ const meta = computed(() => {
 .pf-cs__meta div { padding: 18px 0; border-bottom: 1px solid var(--pf-line) }
 .pf-cs__meta dt { font-family: var(--pf-mono); font-size: 13px; color: var(--pf-muted) }
 .pf-cs__meta dd { margin: 6px 0 0; font-size: 16px; display: flex; flex-wrap: wrap; gap: 4px 16px }
-/* Markdown body: each "## Heading" (Context, Challenges, Outcome, Learnings) sits in the left column, its text in the right. */
+/* Markdown body: each "## Heading" (Context, Challenges) sits in the left column, its text in the right. */
 .pf-case { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-top: 1px solid var(--pf-line-strong); counter-reset: pf-challenge }
 /* <Content> wraps the markdown in its own <div>; let its children join this grid. */
 .pf-case :deep(> div) { display: contents }

@@ -120,14 +120,14 @@
 - **프로젝트:** 파일 하나가 프로젝트 하나다.
   - 앞부분 설정에 분류(Server, Web Service, Infra, Side), 기간, 역할, 스택, 링크, 한 줄 요약을 둔다.
   - 팀 인원은 두지 않는다(2026-12-18 사용자 결정). 혼자 했거나 이끈 프로젝트는 역할에 "1인 개발", "리드"처럼 적는다.
-  - 본문은 `## Context`, `## Challenges`, `## Outcome`, `## Learnings`로 쓴다(2026-12-20부터. 그 전에는 01 Context–05 Learnings였다).
+  - 본문은 `## Context`, `## Challenges` 두 부분이다(2026-12-21부터. 2026-12-20에는 Outcome, Learnings까지 네 부분이었고, 그 전에는 01 Context–05 Learnings였다).
   - `## Challenges` 아래에는 과제마다 `### 과제 제목`을 두고, 그 아래에 `#### Problem`, `#### Approach`, 그 과제만의 결과가 있으면 `#### Result`를 둔다. 과제는 몇 개든 된다. 사이트가 과제에 01, 02 번호를 붙인다.
 - **프로젝트 (2026-12-17 사용자 제공):** 핵심 프로젝트 3개와 Footprint다. 사이드 프로젝트는 사용자가 나중에 더한다.
   - SaaS for Arcus Cache with AWS (`arcus-saas`, Web Service)
   - Spring Session Data Arcus (`spring-session-data-arcus`, Server)
   - Monitoring System (`monitoring-system`, Infra)
   - Footprint 기술 문서 공간 (`_footprint`, Side)
-  - 본문은 사용자가 준 문장을 Context, 과제, Outcome, Learnings에 나눠 담았다. 받지 못한 내용(기간, Learnings 등)은 `[ ]` 임시 문구로 남긴다.
+  - 본문은 사용자가 준 문장을 Context와 과제에 나눠 담았다. 받지 못한 내용(Footprint 기간 등)은 `[ ]` 임시 문구로 남긴다. 케이스 스터디 본문에는 임시 문구가 없다(테스트가 막는다).
   - 히어로 라벨과 푸터에는 연도를 쓰지 않는다(2026-12-16). 연도는 Career의 기간에만 나온다.
   - 사용자가 채울 빈칸과 이미지 위치는 `design/portfolio-content.md`에 모았다.
 - **프로젝트 카드 이미지:** 앞부분 설정 `cover`에 `/images/projects/<slug>/cover.jpg` 같은 경로를 넣으면 카드의 로마 숫자 대신 그 이미지가 보인다.
@@ -177,7 +177,7 @@ polar.sh에서 잰 흑백 팔레트(2026-12-20). 이 표 밖의 색은 쓰지 �
 - **영문:** 본문, 버튼, 이름(카드 제목, 과제 제목, 경력 기관명) 모두 Geist(굵기 300–500)다.
 - **제목은 Bodoni:** 처음 디자인의 Bodoni Moda 400을 쓴다. 2026-12-20 사용자 요청으로 히어로 제목("매거진스러운 이전 메인 타이틀 폰트 유지")에 먼저 되돌렸고, 같은 날 섹션 제목에도 넓혔다("섹션 제목에도 Bodoni 적용").
   - 기울임꼴은 히어로의 "Server Engineer"에만 쓰고, 나머지 제목은 바로 세운다(2026-12-21 사용자 요청: "기울임은 server engineer에만"). 그래서 기울임꼴과 바로 선 글꼴 두 벌을 불러온다.
-  - 쓰는 곳: 히어로 제목, 첫 화면 섹션 제목(About, Fields of Curiosity, Experience, Selected Work), 프로젝트 목록 제목, 케이스 스터디 제목과 그 안의 Context·Challenges·Outcome·Learnings.
+  - 쓰는 곳: 히어로 제목, 첫 화면 섹션 제목(About, Fields of Curiosity, Experience, Selected Work), 프로젝트 목록 제목, 케이스 스터디 제목과 그 안의 Context·Challenges.
   - 자간은 -0.02em이다. Bodoni는 x높이가 작아서 첫 화면 섹션 제목은 `clamp(40px, 3.9vw, 60px)`로 한 단계 키웠다.
   - Bodoni Moda에는 한글이 없어 한글만 Wanted Sans로 바뀌고, 기울임 제목에서는 브라우저가 Wanted Sans를 억지로 기울인다. 그래서 이 제목들에는 한글을 넣지 않는다(테스트가 막는다).
 - **라벨과 숫자:** Geist Mono 13px, 회색, 대소문자 그대로. polar.sh가 카드 번호를 적는 방식이다.
@@ -288,7 +288,7 @@ polar.sh에서 잰 흑백 팔레트(2026-12-20). 이 표 밖의 색은 쓰지 �
 
 - 제목이 글자별로 올라온다.
 - 정보 목록: Period, Role, Stack, Links.
-- 본문은 Context, Challenges, Outcome, Learnings 네 부분이다. 각 부분의 제목은 왼쪽 칸에, 내용은 오른쪽 칸에 둔다.
+- 본문은 Context, Challenges 두 부분이다. 각 부분의 제목은 왼쪽 칸에, 내용은 오른쪽 칸에 둔다.
 - Challenges는 과제마다 한 덩어리다. 회색 고정폭 번호(01, 02), 흰 과제 제목, 회색 고정폭 라벨 Problem·Approach·Result 아래 내용 순서다. 과제 사이는 가는 선으로 나눈다.
 - 하단에 목록과 홈으로 돌아가는 링크가 있다.
 
@@ -413,6 +413,10 @@ polar.sh에서 잰 흑백 팔레트(2026-12-20). 이 표 밖의 색은 쓰지 �
   - 버린 방법 1: Problem과 Approach를 그대로 두고 P1, P2 번호로 서로 가리키게 하기. 읽는 사람이 위아래를 오가야 한다.
   - 버린 방법 2: Problem 없이 한 일만 나열하기. 문제 해결 과정이 드러나지 않는다.
   - 문제가 적혀 있지 않던 해결(SaaS의 자동화, Spring의 쉬운 도입)에는 문제 문장을 짐작해 넣고 템플릿에 확인 요청을 남겼다. 모니터링은 사용자가 쓰다 만 문제 문장, Context의 디스크 이야기, Outcome의 timeout 이야기를 한 과제로 모았다.
+- **Outcome과 Learnings 삭제 (2026-12-21, 사용자 요청):** "challenges에서 충분히 표현될 것 같아서". 두 칸의 내용은 버리지 않고 과제로 옮겼다.
+  - SaaS의 VPC 공유 플랜은 과제 03이 됐다. 문제 문장("고객마다 VPC를 따로 두면…")은 짐작이라 템플릿에 확인 요청을 남겼다.
+  - 모니터링의 "네이버, 라인플러스 규모… 직접 운영하며 확인"은 과제의 Result로, Learnings의 시계열 DB 비교와 고르는 기준은 Approach로 옮겼다. "부족한 부분을 계속 보완하고 있습니다"는 기간의 Present와 겹쳐 뺐다.
+  - Spring의 Outcome, Learnings와 SaaS의 Learnings는 임시 문구뿐이라 그냥 지웠다.
 - **이력서 PDF 링크:** 파일 경로를 넣기 전까지 숨긴다. 면접관이 깨진 링크를 누르지 않게 하기 위해서다.
 - **포트폴리오는 늘 어두운 색.** polar.sh를 따랐다(2026-12-20). 처음에는 늘 밝은 색이었다.
 - **배포 시점:** 임시 문구 상태로는 `main`에 합치지 않는다. 합치는 순간 실제 사이트에 공개된다. 작업은 이 브랜치에 두고, 언제 합칠지는 사용자가 정한다.
