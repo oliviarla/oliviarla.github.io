@@ -80,3 +80,10 @@ html:has(.pf) body { background: var(--pf-bg); background-image: none; letter-sp
     z-index: 0;
   }
 }
+
+/* The drawn card diagrams have a light twin (frontmatter coverLight). Both imgs are in the page; CSS on
+   the html.dark class shows one, so the right picture is there from the first paint. `img` in the
+   selector outranks the cards' scoped `display: block`. */
+.pf img.pf-cover-light { display: none }
+html:not(.dark) .pf img.pf-cover-light { display: block }
+html:not(.dark) .pf img.pf-cover-dark { display: none }

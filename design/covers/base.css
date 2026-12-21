@@ -1,24 +1,83 @@
 /* Shared look for the card pictures: the card's #111 panel, a faint dot grid and polar.sh's greys.
-   Canvas 1600×1200 (4:3). The projects list crops it to 16:10, so keep content between y=100 and y=1100. */
+   Canvas 1600×1200 (4:3). The projects list crops it to 16:10, so keep content between y=100 and y=1100.
+   Colours are --c-* variables: :root holds the dark set (the card on the dark site), :root.light the
+   light set (render.mjs adds the class for cover-light.jpg). Light values stay inside the site's light
+   tokens: white and #f5f5f5 panels, #dddddd lines, #090909 ink. */
+:root {
+  --c-bg: #111111;
+  --c-grid: #232323;
+  --c-glow: rgba(255, 255, 255, 0.05);
+  --c-ink: #ffffff;
+  --c-sub: #858585;
+  --c-muted: #7b7b7b;
+  --c-soft: #d8d8d8;
+  --c-win: #161616;
+  --c-win-line: #2a2a2a;
+  --c-win-shadow: rgba(0, 0, 0, 0.9);
+  --c-bar-line: #222222;
+  --c-bar-dot: #3a3a3a;
+  --c-chip: #151515;
+  --c-chip-line: #333333;
+  --c-wire: #4a4a4a;
+  --c-wire-dot: #ffffff;
+  --c-rule: #242424;
+  --c-dash: #3a3a3a;
+  --c-box: rgba(255, 255, 255, 0.015);
+  --c-box-line: #2a2a2a;
+  --c-cell: #181818;
+  --c-cell-2: #1a1a1a;
+  --c-cell-line: #2e2e2e;
+  --c-cell-rule: #262626;
+  --c-pill: #ffffff;
+  --c-pill-ink: #090909;
+}
+:root.light {
+  --c-bg: #f5f5f5;
+  --c-grid: #e0e0e0;
+  --c-glow: rgba(255, 255, 255, 0.7);
+  --c-ink: #090909;
+  --c-sub: #6b6b6b;
+  --c-muted: #707070;
+  --c-soft: #575757;
+  --c-win: #ffffff;
+  --c-win-line: #dddddd;
+  --c-win-shadow: rgba(0, 0, 0, 0.14);
+  --c-bar-line: #e8e8e8;
+  --c-bar-dot: #dddddd;
+  --c-chip: #ffffff;
+  --c-chip-line: #dddddd;
+  --c-wire: #bdbdbd;
+  --c-wire-dot: #090909;
+  --c-rule: #e8e8e8;
+  --c-dash: #c4c4c4;
+  --c-box: rgba(255, 255, 255, 0.55);
+  --c-box-line: #dddddd;
+  --c-cell: #f5f5f5;
+  --c-cell-2: #ffffff;
+  --c-cell-line: #dddddd;
+  --c-cell-rule: #e8e8e8;
+  --c-pill: #090909;
+  --c-pill-ink: #ffffff;
+}
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html, body { width: 1600px; height: 1200px; overflow: hidden }
 body {
   position: relative;
   background:
-    radial-gradient(ellipse 60% 50% at 50% 48%, rgba(255, 255, 255, 0.05), transparent 70%),
-    radial-gradient(circle at 1px 1px, #232323 1.5px, transparent 0) 0 0 / 40px 40px,
-    #111111;
-  color: #fff;
+    radial-gradient(ellipse 60% 50% at 50% 48%, var(--c-glow), transparent 70%),
+    radial-gradient(circle at 1px 1px, var(--c-grid) 1.5px, transparent 0) 0 0 / 40px 40px,
+    var(--c-bg);
+  color: var(--c-ink);
   font-family: 'Geist', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 .mono { font-family: 'Geist Mono', monospace }
 .abs { position: absolute }
-.win { position: absolute; background: #161616; border: 2px solid #2a2a2a; border-radius: 22px; overflow: hidden; box-shadow: 0 60px 120px -40px rgba(0, 0, 0, 0.9) }
-.win__bar { height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 26px; border-bottom: 2px solid #222 }
-.win__bar i { width: 16px; height: 16px; border-radius: 50%; background: #3a3a3a }
-.chip { position: absolute; display: flex; align-items: center; gap: 16px; padding: 0 30px; height: 92px; border: 2px solid #333; border-radius: 999px; background: #151515; font-size: 36px }
-.chip small { font-family: 'Geist Mono', monospace; font-size: 28px; color: #858585 }
+.win { position: absolute; background: var(--c-win); border: 2px solid var(--c-win-line); border-radius: 22px; overflow: hidden; box-shadow: 0 60px 120px -40px var(--c-win-shadow) }
+.win__bar { height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 26px; border-bottom: 2px solid var(--c-bar-line) }
+.win__bar i { width: 16px; height: 16px; border-radius: 50%; background: var(--c-bar-dot) }
+.chip { position: absolute; display: flex; align-items: center; gap: 16px; padding: 0 30px; height: 92px; border: 2px solid var(--c-chip-line); border-radius: 999px; background: var(--c-chip); font-size: 36px }
+.chip small { font-family: 'Geist Mono', monospace; font-size: 28px; color: var(--c-sub) }
 svg.wires { position: absolute; inset: 0; overflow: visible }
-svg.wires path { fill: none; stroke: #4a4a4a; stroke-width: 3 }
-svg.wires circle { fill: #ffffff }
+svg.wires path { fill: none; stroke: var(--c-wire); stroke-width: 3 }
+svg.wires circle { fill: var(--c-wire-dot) }

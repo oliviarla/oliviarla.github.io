@@ -58,6 +58,7 @@
 - 카드 한 줄 요약: 사용자가 웹에서 직접 Arcus 캐시 클러스터를 만들고 관리하는 AWS 기반 SaaS입니다. 설계부터 구현까지 이끌고 있습니다.
 - 카드 이미지 (적용됨): `docs/public/images/projects/arcus-saas/cover.jpg`
   > 2026-12-20에 제가 만들어 넣은 그림입니다(원본: `design/covers/`). 직접 만든 이미지로 바꾸려면 같은 위치에 같은 이름으로 넣어 주세요.
+  > 라이트 모드에서는 같은 그림의 밝은 버전 `cover-light.jpg`가 보입니다(2026-12-21, frontmatter `coverLight`). 그림을 바꾸면 밝은 버전도 함께 바꾸거나, `coverLight` 줄을 지우면 두 모드 모두 `cover.jpg`가 보입니다.
 
 ### Context
 
@@ -136,6 +137,7 @@
 - 카드 한 줄 요약: Arcus를 Spring Session의 세션 저장소로 쓸 수 있게 해 주는 라이브러리입니다. 캐시가 데이터를 지워 생기는 세션 인덱스 불일치를 조회 시점에 바로잡도록 설계했습니다.
 - 카드 이미지 (적용됨): `docs/public/images/projects/spring-session-data-arcus/cover.jpg`
   > 2026-12-20에 제가 만들어 넣은 그림입니다(원본: `design/covers/`). 직접 만든 이미지로 바꾸려면 같은 위치에 같은 이름으로 넣어 주세요.
+  > 라이트 모드에서는 같은 그림의 밝은 버전 `cover-light.jpg`가 보입니다(2026-12-21, frontmatter `coverLight`). 그림을 바꾸면 밝은 버전도 함께 바꾸거나, `coverLight` 줄을 지우면 두 모드 모두 `cover.jpg`가 보입니다.
 
 ### Context
 

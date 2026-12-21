@@ -39,6 +39,20 @@ function walk(dir: string, ext: string, out: string[] = []): string[] {
   return out
 }
 
+/** Width × height from a JPEG's start-of-frame marker. */
+function jpegSize(b: Buffer): [number, number] {
+  for (let i = 2; i + 9 < b.length; ) {
+    if (b[i] !== 0xff) { i++; continue }
+    const m = b[i + 1]
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]
+    i += 2 + b.readUInt16BE(i + 2)
+  }
+  return [0, 0]
+}
+/** Card <img> tags whose class list starts with `cls`. */
+const cardImgs = (route: string, cls: string) => readPage(route).match(new RegExp(`<img[^>]*class="${cls}(?: [^"]*)?"[^>]*>`, 'g')) ?? []
+const srcOf = (tag: string) => tag.match(/src="([^"]+)"/)?.[1]
+
 /** All built CSS, minified. */
 function builtCss(): string {
   return walk(join(DIST, 'assets'), '.css').map((f) => readFileSync(f, 'utf8')).join('\n')
@@ -469,17 +483,8 @@ describe('projects', () => {
     for (const cls of ['pf-work__shot', 'pf-pl__shot']) expect(readPage('/') + readPage('/projects/')).not.toContain(cls)
   })
   it('gives every card a 1600×1200 picture of its own, made for the site (2026-12-20)', () => {
-    // Width × height from a JPEG's start-of-frame marker.
-    const jpegSize = (b: Buffer): [number, number] => {
-      for (let i = 2; i + 9 < b.length; ) {
-        if (b[i] !== 0xff) { i++; continue }
-        const m = b[i + 1]
-        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]
-        i += 2 + b.readUInt16BE(i + 2)
-      }
-      return [0, 0]
-    }
-    const covers = (route: string, cls: string) => (readPage(route).match(new RegExp(`<img[^>]*class="${cls}"[^>]*>`, 'g')) ?? []).map((t) => t.match(/src="([^"]+)"/)?.[1])
+    // The dark (default) picture of each card; a light twin, if any, is checked in the next test.
+    const covers = (route: string, cls: string) => cardImgs(route, cls).filter((t) => !t.includes('pf-cover-light')).map(srcOf)
     const home = ['arcus-saas', 'spring-session-data-arcus', 'monitoring-system'].map((s) => `/images/projects/${s}/cover.jpg`)
     expect(covers('/', 'pf-work__cover')).toEqual(home)
     expect(covers('/projects/', 'pf-pl__cover')).toEqual(home)
@@ -489,6 +494,27 @@ describe('projects', () => {
       expect(jpegSize(readFileSync(file)), src).toEqual([1600, 1200])
       expect(statSync(file).size, src).toBeLessThan(400 * 1024)
     }
+  })
+  it('swaps in light pictures for the two drawn diagrams in light mode (2026-12-21)', () => {
+    // Monitoring keeps its dark laptop: it is a real dashboard screen.
+    const lightSrc = ['arcus-saas', 'spring-session-data-arcus'].map((s) => `/images/projects/${s}/cover-light.jpg`)
+    for (const [route, cls] of [['/', 'pf-work__cover'], ['/projects/', 'pf-pl__cover']]) {
+      const imgs = cardImgs(route, cls)
+      expect(imgs.filter((t) => t.includes('pf-cover-light')).map(srcOf), route).toEqual(lightSrc)
+      expect(imgs.filter((t) => t.includes('pf-cover-dark')).map(srcOf), route).toEqual(lightSrc.map((s) => s.replace('-light', '')))
+      for (const t of imgs.filter((x) => x.includes('pf-cover-light'))) expect(t, route).toContain('loading="lazy"')
+    }
+    for (const src of lightSrc) {
+      const file = join(DIST, src)
+      expect(existsSync(file), src).toBe(true)
+      expect(jpegSize(readFileSync(file)), src).toEqual([1600, 1200])
+      expect(statSync(file).size, src).toBeLessThan(400 * 1024)
+    }
+    // img in the selectors outranks the cards' scoped display:block.
+    const css = builtCss()
+    expect(css).toMatch(/(?:^|[},])\.pf img\.pf-cover-light\{display:none\}/)
+    expect(css).toMatch(/html:not\(\.dark\) \.pf img\.pf-cover-light\{display:block\}/)
+    expect(css).toMatch(/html:not\(\.dark\) \.pf img\.pf-cover-dark\{display:none\}/)
   })
   it('numbers a card without a picture 01, 02… (a Roman "I" is a bare bar in Geist)', () => {
     const nums = (route: string, cls: string) => [...readPage(route).matchAll(new RegExp(`<span class="${cls}"[^>]*>([^<]*)</span>`, 'g'))].map((m) => m[1])

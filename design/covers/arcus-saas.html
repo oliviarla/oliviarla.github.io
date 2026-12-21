@@ -6,16 +6,16 @@
 .con__in { padding: 40px 44px }
 .con__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px }
 .con__head b { font-size: 52px; font-weight: 500; letter-spacing: -0.02em }
-.pill { background: #fff; color: #090909; font-size: 32px; font-weight: 500; padding: 18px 30px; border-radius: 999px }
-.row { display: flex; align-items: center; gap: 24px; height: 104px; border-top: 2px solid #242424; font-size: 36px }
-.row .dot { width: 18px; height: 18px; border-radius: 50%; background: #fff }
-.row .dot.off { background: transparent; border: 3px solid #858585 }
-.row span:last-child { margin-left: auto; font-size: 30px; color: #858585 }
-.vpc { left: 470px; top: 780px; width: 1020px; height: 300px; border: 3px dashed #3a3a3a; border-radius: 26px; padding: 26px 34px }
-.vpc > .mono { font-size: 30px; color: #858585 }
+.pill { background: var(--c-pill); color: var(--c-pill-ink); font-size: 32px; font-weight: 500; padding: 18px 30px; border-radius: 999px }
+.row { display: flex; align-items: center; gap: 24px; height: 104px; border-top: 2px solid var(--c-rule); font-size: 36px }
+.row .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--c-ink) }
+.row .dot.off { background: transparent; border: 3px solid var(--c-sub) }
+.row span:last-child { margin-left: auto; font-size: 30px; color: var(--c-sub) }
+.vpc { left: 470px; top: 780px; width: 1020px; height: 300px; border: 3px dashed var(--c-dash); border-radius: 26px; padding: 26px 34px }
+.vpc > .mono { font-size: 30px; color: var(--c-sub) }
 .nodes { display: flex; gap: 26px; margin-top: 22px }
-.node { flex: 1; height: 170px; background: #181818; border: 2px solid #2e2e2e; border-radius: 18px; padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between }
-.node .mono { font-size: 28px; color: #7b7b7b }
+.node { flex: 1; height: 170px; background: var(--c-cell); border: 2px solid var(--c-cell-line); border-radius: 18px; padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between }
+.node .mono { font-size: 28px; color: var(--c-muted) }
 .node b { font-size: 44px; font-weight: 500; letter-spacing: -0.01em }
 </style></head><body>
 <div class="win con">

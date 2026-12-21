@@ -15,7 +15,10 @@ defineProps<{ work: HomeContent['work']; projects: ProjectMeta[] }>()
       <div class="pf-work__grid">
         <a v-for="(p, i) in projects" :key="p.slug" class="pf-work__card" :href="p.href">
           <span class="pf-work__img">
-            <img v-if="p.cover" class="pf-work__cover" :src="p.cover" alt="" loading="lazy" />
+            <template v-if="p.cover">
+              <img :class="['pf-work__cover', { 'pf-cover-dark': p.coverLight }]" :src="p.cover" alt="" loading="lazy" />
+              <img v-if="p.coverLight" class="pf-work__cover pf-cover-light" :src="p.coverLight" alt="" loading="lazy" />
+            </template>
             <img v-else-if="p.screenshot" class="pf-work__shot" :src="p.screenshot.src" alt="" loading="lazy" />
             <span v-else class="pf-work__num" aria-hidden="true">{{ cardNumber(i + 1) }}</span>
           </span>

@@ -33,7 +33,10 @@ const numeral = (slug: string) => cardNumber(projects.findIndex((p) => p.slug ==
     <div class="pf-pl__grid">
       <article v-for="p in shown" :key="p.slug" class="pf-pl__card">
         <div class="pf-pl__img">
-          <img v-if="p.cover" class="pf-pl__cover" :src="p.cover" alt="" loading="lazy" />
+          <template v-if="p.cover">
+            <img :class="['pf-pl__cover', { 'pf-cover-dark': p.coverLight }]" :src="p.cover" alt="" loading="lazy" />
+            <img v-if="p.coverLight" class="pf-pl__cover pf-cover-light" :src="p.coverLight" alt="" loading="lazy" />
+          </template>
           <img v-else-if="p.screenshot" class="pf-pl__shot" :src="p.screenshot.src" alt="" loading="lazy" />
           <span v-else class="pf-pl__num" aria-hidden="true">{{ numeral(p.slug) }}</span>
         </div>

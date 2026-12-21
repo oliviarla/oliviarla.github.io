@@ -15,6 +15,7 @@ links:
   - { label: GitHub, href: "https://github.com/jam2in/spring-session-arcus" }
 order: 2
 cover: /images/projects/spring-session-data-arcus/cover.jpg # 1600×1200, made from design/covers/spring-session-data-arcus.html
+coverLight: /images/projects/spring-session-data-arcus/cover-light.jpg # the same diagram in light colours (render.mjs)
 ---
 
 ## Context

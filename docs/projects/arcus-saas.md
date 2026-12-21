@@ -14,6 +14,7 @@ summary: 사용자가 웹에서 직접 Arcus 캐시 클러스터를 만들고 �
 links: []
 order: 1
 cover: /images/projects/arcus-saas/cover.jpg # 1600×1200, made from design/covers/arcus-saas.html
+coverLight: /images/projects/arcus-saas/cover-light.jpg # the same diagram in light colours (render.mjs)
 ---
 
 ## Context

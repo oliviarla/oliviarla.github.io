@@ -11,6 +11,7 @@ export interface ProjectMeta {
   role: string; stack: string[]; summary: string; links: Link[]
   order: number
   cover?: string     // card photo under docs/public, e.g. /images/projects/<slug>/cover.jpg
+  coverLight?: string // its light-mode twin, e.g. /images/projects/<slug>/cover-light.jpg (drawn diagrams only)
   screenshot?: { src: string; alt: string } // product screen: framed on the cards, shown large on the case study
   href: string      // case-study URL from the loader, or frontmatter `link` for `_` files
   external: boolean // true for `_`-prefixed list-only files
@@ -46,6 +47,9 @@ export function toProjects(raw: ContentData[]): ProjectMeta[] {
     if (fm.cover !== undefined && !(typeof fm.cover === 'string' && fm.cover.startsWith('/'))) {
       throw new Error(`${url}: "cover" must be a site path such as /images/projects/<slug>/cover.jpg`)
     }
+    if (fm.coverLight !== undefined && !(typeof fm.coverLight === 'string' && fm.coverLight.startsWith('/'))) {
+      throw new Error(`${url}: "coverLight" must be a site path such as /images/projects/<slug>/cover-light.jpg`)
+    }
     const shot = fm.screenshot
     if (shot !== undefined && !(typeof shot?.src === 'string' && shot.src.startsWith('/') && typeof shot.alt === 'string' && shot.alt.trim() !== '')) {
       throw new Error(`${url}: "screenshot" needs src (a site path such as /images/projects/<slug>/dashboard.png) and alt`)
@@ -56,6 +60,7 @@ export function toProjects(raw: ContentData[]): ProjectMeta[] {
       role: fm.role, stack: fm.stack, summary: fm.summary, links: fm.links,
       order: Number(fm.order),
       ...(fm.cover ? { cover: fm.cover } : {}),
+      ...(fm.coverLight ? { coverLight: fm.coverLight } : {}),
       ...(shot ? { screenshot: { src: shot.src, alt: shot.alt } } : {}),
       href: external ? fm.link : url,
       external,

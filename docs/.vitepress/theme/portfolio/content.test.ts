@@ -67,6 +67,15 @@ it('passes an optional card cover through and rejects one that is not a site pat
   expect(without.cover).toBeUndefined()
   expect(() => toProjects([raw('/projects/x.html', { ...base, cover: 'images/x.jpg' })])).toThrow(/projects\/x\.html.*cover/)
 })
+it('passes an optional light cover through and rejects one that is not a site path', () => {
+  const [withLight, without] = toProjects([
+    raw('/projects/a.html', { ...base, cover: '/images/projects/a/cover.jpg', coverLight: '/images/projects/a/cover-light.jpg' }),
+    raw('/projects/b.html', { ...base, order: 2 }),
+  ])
+  expect(withLight.coverLight).toBe('/images/projects/a/cover-light.jpg')
+  expect(without.coverLight).toBeUndefined()
+  expect(() => toProjects([raw('/projects/x.html', { ...base, coverLight: 'images/x.jpg' })])).toThrow(/projects\/x\.html.*coverLight/)
+})
 it('passes an optional screenshot (src and alt) through and rejects an incomplete one', () => {
   const shot = { src: '/images/projects/a/dashboard.png', alt: 'A 대시보드' }
   expect(toProjects([raw('/projects/a.html', { ...base, screenshot: shot })])[0].screenshot).toEqual(shot)
