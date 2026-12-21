@@ -250,13 +250,29 @@ describe('home page', () => {
 })
 
 describe('projects', () => {
-  it('lists every project with filters', () => {
+  it('lists the three core projects, with a filter only for categories that have one', () => {
+    // Footprint was taken off the project list (user, 2026-12-21); with it went the only Side project.
     const h = readPage('/projects/'), t = visibleText(h)
-    for (const s of ['SaaS for Arcus Cache with AWS', 'Spring Session Data Arcus', 'Monitoring System', 'Footprint — 기술 문서 공간']) expect(t).toContain(s)
-    for (const s of ['주문 파이프라인', '캐시 클러스터 무중단', 'Netty 기반 커넥션']) expect(t).not.toContain(s)
-    expect(h.match(/aria-pressed="/g)).toHaveLength(5) // All, Server, Web Service, Infra, Side
-    expect(linkTo(h, '/docs/', 'Visit site')).toBe(true)
+    for (const s of ['SaaS for Arcus Cache with AWS', 'Spring Session Data Arcus', 'Monitoring System']) expect(t).toContain(s)
+    for (const s of ['주문 파이프라인', '캐시 클러스터 무중단', 'Netty 기반 커넥션', 'Footprint', '기술 문서 공간', 'Visit site']) expect(t).not.toContain(s)
+    expect(h.match(/class="pf-pl__card"/g)).toHaveLength(3)
+    expect(t).toContain('( Index ) Projects — 3')
+    expect([...h.matchAll(/<button[^>]*aria-pressed="[^"]*"[^>]*>([^<]*)<\/button>/g)].map((m) => m[1])).toEqual(['All', 'Server', 'Web Service', 'Infra'])
     expect(linkTo(h, '/projects/monitoring-system.html', 'Read case study')).toBe(true)
+    expect(existsSync(join(DIST, 'images/projects/footprint'))).toBe(false)
+    expect(existsSync('docs/projects/_footprint.md')).toBe(false)
+  })
+  it('describes the list as work projects told as context and challenges', () => {
+    const t = visibleText(readPage('/projects/'))
+    expect(t).toContain('실무에서 맡았던 프로젝트입니다')
+    expect(t).toContain('과제마다 문제, 접근, 결과를 정리했습니다')
+    expect(t).not.toMatch(/개인 작업|배운 점/)
+  })
+  it('links back home once at the end of a case study and of the list', () => {
+    // The case study's own row kept "← All projects"; the footer carries "← Back to home" (user, 2026-12-21).
+    const homeLinks = (html: string) => [...html.matchAll(/<a\b[^>]*\bhref="\/"[^>]*>([\s\S]*?)<\/a>/g)].filter((m) => visibleText(m[1]).includes('Back to home'))
+    for (const route of ['/projects/', ...CASE_STUDIES.map((s) => `/projects/${s}`)]) expect(homeLinks(readPage(route)), route).toHaveLength(1)
+    expect(linkTo(readPage('/projects/arcus-saas'), '/projects/', '← All projects')).toBe(true)
   })
   it('fits a card cover into the card box instead of letting the image set its height', () => {
     // An in-flow image would stretch a 16:10 list card to the photo's own ratio and break the row.
@@ -411,8 +427,8 @@ describe('projects', () => {
     const covers = (route: string, cls: string) => (readPage(route).match(new RegExp(`<img[^>]*class="${cls}"[^>]*>`, 'g')) ?? []).map((t) => t.match(/src="([^"]+)"/)?.[1])
     const home = ['arcus-saas', 'spring-session-data-arcus', 'monitoring-system'].map((s) => `/images/projects/${s}/cover.jpg`)
     expect(covers('/', 'pf-work__cover')).toEqual(home)
-    expect(covers('/projects/', 'pf-pl__cover')).toEqual([...home, '/images/projects/footprint/cover.jpg'])
-    for (const src of [...home, '/images/projects/footprint/cover.jpg']) {
+    expect(covers('/projects/', 'pf-pl__cover')).toEqual(home)
+    for (const src of home) {
       const file = join(DIST, src)
       expect(existsSync(file), src).toBe(true)
       expect(jpegSize(readFileSync(file)), src).toEqual([1600, 1200])

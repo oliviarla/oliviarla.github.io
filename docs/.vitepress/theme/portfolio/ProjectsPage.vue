@@ -9,7 +9,8 @@ const { frontmatter } = useData()
 for (const k of ['label', 'heading', 'intro']) {
   if (!frontmatter.value[k]) throw new Error(`docs/projects/index.md: missing frontmatter "${k}"`)
 }
-const filters: (ProjectCategory | 'All')[] = ['All', ...CATEGORIES]
+// Only categories that have a project get a filter, so no button leads to an empty list.
+const filters: (ProjectCategory | 'All')[] = ['All', ...CATEGORIES.filter((c) => projects.some((p) => p.category === c))]
 const active = ref<ProjectCategory | 'All'>('All')
 const shown = computed(() => filterProjects(projects, active.value))
 // Numbers follow the full list, so a card keeps its number when filtered.

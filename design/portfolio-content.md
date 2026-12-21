@@ -7,6 +7,8 @@
 >
 > 2026-12-20 (이어서): 프로젝트마다 문제와 해결이 여러 개라서, 케이스 스터디를 Context → Challenges → Outcome → Learnings로 바꿨습니다. Challenges 안에서 과제마다 Problem, Approach, Result를 짝지어 적습니다. 제가 짐작해 적은 문장에는 바로 아래에 표시를 남겼습니다.
 >
+> 2026-12-21: 프로젝트 목록에서 Footprint를 뺐습니다. 이제 핵심 프로젝트 3개만 있습니다.
+>
 > 2026-12-21: Outcome과 Learnings를 뺐습니다. 케이스 스터디는 이제 Context → Challenges 두 부분입니다. 두 칸에 있던 내용은 과제 안으로 옮겼습니다(SaaS의 VPC 공유 플랜은 과제 3, 모니터링의 운영 확인은 Result, 시계열 DB 비교는 Approach).
 
 ## 쓰는 법
@@ -29,7 +31,7 @@
 | 이력서 PDF           | `docs/public/resume.pdf`                       | —                   |
 
 
-- `<slug>`는 프로젝트마다 정해져 있습니다: `arcus-saas`, `spring-session-data-arcus`, `monitoring-system`, `footprint`.
+- `<slug>`는 프로젝트마다 정해져 있습니다: `arcus-saas`, `spring-session-data-arcus`, `monitoring-system`.
 - 파일 이름에는 영문 소문자, 숫자, 하이픈(`-`)만 씁니다. 예: `architecture.png`, `before-after.png`.
 - 사진은 JPG나 WebP로 장당 300KB 안팎이면 좋습니다. 저장소의 `docs/public`이 이미 125MB입니다.
 - 카드 이미지는 첫 화면에서 4:3 전체가 보입니다. 프로젝트 목록에서는 16:10으로 보여서 위아래가 조금씩 잘리므로, 중요한 내용은 가운데에 두세요. 카드 이미지가 없으면 01, 02 같은 번호가 보입니다.
@@ -242,17 +244,9 @@ Arcus 고객사인 네이버, 라인플러스의 수많은 캐시 프로세스�
 
 ---
 
-## 사이드 프로젝트. Footprint — 기술 문서 공간
+## 사이드 프로젝트 (선택)
 
-- 기간 (필수): YYYY/MM — Present
-  > 이 저장소의 첫 커밋은 2026/09/12인데 "initial migration"이라 그 전부터 운영했을 수 있습니다. 처음 시작한 때를 적어 주세요.
-- 역할: 기획 · 개발 · 운영
-- 스택: VitePress, Vue, GitHub Actions
-- 카드 한 줄 요약: VitePress와 GitHub Pages로 직접 만들고 운영하는 개인 기술 문서 사이트입니다. 문서 구조에 맞춰 사이드바를 자동으로 만들어 줍니다.
-- 카드 이미지 (적용됨): `docs/public/images/projects/footprint/cover.jpg`
-  > 2026-12-20에 문서 사이트 첫 화면(어두운 모드)을 브라우저 창에 넣어 만들었습니다(원본: `design/covers/`).
-
-> 다른 사이드 프로젝트는 나중에 더하신다고 해서 칸을 두지 않았습니다. 더할 때 이 블록을 복사해 쓰면 됩니다.
+> 2026-12-21 Footprint를 뺀 뒤로 사이드 프로젝트는 없습니다. 더하고 싶을 때 알려 주시면 칸을 만들겠습니다. 분류는 Side이고, 프로젝트가 생기면 목록에 Side 필터가 다시 나타납니다.
 
 ---
 

@@ -43,7 +43,6 @@ const meta = computed(() => {
       </div>
       <nav class="pf-cs__back" aria-label="프로젝트 이동">
         <a class="u" href="/projects/">← All projects</a>
-        <a class="u" href="/">← Back to home</a>
       </nav>
     </div>
   </article>

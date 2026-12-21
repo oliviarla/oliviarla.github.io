@@ -7,11 +7,11 @@ const base = { title: 'T', category: 'Server', period: 'P', role: 'R', stack: ['
 it('builds a sorted list, skips the index and maps _ files to their link', () => {
   const list = toProjects([
     raw('/projects/', { layout: 'portfolio' }),
-    raw('/projects/_footprint.html', { ...base, category: 'Side', order: 3, link: '/docs/' }),
+    raw('/projects/_side.html', { ...base, category: 'Side', order: 3, link: '/docs/' }),
     raw('/projects/b.html', { ...base, order: 2 }),
     raw('/projects/a.html', { ...base, order: 1 }),
   ])
-  expect(list.map((p) => p.slug)).toEqual(['a', 'b', 'footprint'])
+  expect(list.map((p) => p.slug)).toEqual(['a', 'b', 'side'])
   expect(list[0]).toMatchObject({ href: '/projects/a.html', external: false })
   expect(list[2]).toMatchObject({ href: '/docs/', external: true })
 })
