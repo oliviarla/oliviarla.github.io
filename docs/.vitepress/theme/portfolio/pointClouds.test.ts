@@ -1,8 +1,10 @@
 import { expect, it } from 'vitest'
-import { makeShape, POINT_COUNTS, projectPoints } from './pointClouds'
+
+const TAU = Math.PI * 2
+import { makeShape, NETWORK, POINT_COUNTS, projectPoints } from './pointClouds'
 
 it('makes the prototype point counts deterministically', () => {
-  for (const k of ['sphere', 'torus', 'wave', 'lattice', 'cylinder'] as const) {
+  for (const k of ['sphere', 'torus', 'wave', 'lattice', 'cylinder', 'network'] as const) {
     const a = makeShape(k), b = makeShape(k)
     expect(a.length).toBe(POINT_COUNTS[k] * 3)
     expect(Array.from(a)).toEqual(Array.from(b))
@@ -40,4 +42,48 @@ it('draws the DB cylinder as a lid over three sections split by rim lines, lid d
   // Taller than wide enough to read as a can, and inside the unit-ish radius the projection expects.
   expect(hi - lo).toBeGreaterThan(R * 1.8)
   for (const p of pts) expect(Math.hypot(p.r, p.y)).toBeLessThan(1)
+})
+it('draws Distributed Systems as servers and databases joined by lines (user, 2026-12-22)', () => {
+  const { nodes, edges } = NETWORK
+  // Five or six components, both kinds, every one wired to at least two others, all one network.
+  expect(nodes.length).toBeGreaterThanOrEqual(5); expect(nodes.length).toBeLessThanOrEqual(6)
+  for (const k of ['server', 'db'] as const) expect(nodes.filter((n) => n.kind === k).length, k).toBeGreaterThanOrEqual(2)
+  const deg = nodes.map((_, i) => edges.filter(([a, b]) => a === i || b === i).length)
+  for (const d of deg) expect(d).toBeGreaterThanOrEqual(2)
+  const seen = new Set([0]); for (let grew = true; grew;) { grew = false; for (const [a, b] of edges) if (seen.has(a) !== seen.has(b)) { seen.add(a); seen.add(b); grew = true } }
+  expect(seen.size).toBe(nodes.length)
+  // Every point is part of a component (a box or a can) or lies on one of the lines between two of them.
+  const inside = (n: (typeof nodes)[number], x: number, y: number, z: number) => {
+    const dx = x - n.x, dy = y - n.y, dz = z - n.z, e = 1e-4
+    if (Math.abs(dy) > n.hy + e) return false
+    return n.kind === 'server' ? Math.abs(dx) <= n.hx + e && Math.abs(dz) <= n.hz + e : Math.hypot(dx, dz) <= n.r + e
+  }
+  const onEdge = (x: number, y: number, z: number) => edges.findIndex(([a, b]) => {
+    const A = nodes[a], B = nodes[b], v = [B.x - A.x, B.y - A.y, B.z - A.z], w = [x - A.x, y - A.y, z - A.z]
+    const t = (v[0] * w[0] + v[1] * w[1] + v[2] * w[2]) / (v[0] ** 2 + v[1] ** 2 + v[2] ** 2)
+    return t > 0 && t < 1 && Math.hypot(w[0] - t * v[0], w[1] - t * v[1], w[2] - t * v[2]) < 1e-4
+  })
+  const a = makeShape('network'), perEdge = edges.map(() => 0), perNode = nodes.map(() => 0)
+  for (let i = 0; i < a.length; i += 3) {
+    const [x, y, z] = [a[i], a[i + 1], a[i + 2]]
+    const n = nodes.findIndex((nd) => inside(nd, x, y, z))
+    if (n >= 0) { perNode[n]++; continue }
+    const e = onEdge(x, y, z)
+    expect(e, `point ${i / 3} is on no component and no line`).toBeGreaterThanOrEqual(0)
+    perEdge[e]++
+    expect(Math.hypot(x, y, z)).toBeLessThan(1.1)
+  }
+  for (const c of perNode) expect(c).toBeGreaterThan(80) // enough dots to read as a box or a can
+  for (const c of perEdge) expect(c).toBeGreaterThanOrEqual(6) // every line is visible outside the components
+  for (let i = 0; i < a.length; i += 3) expect(Math.hypot(a[i], a[i + 1], a[i + 2])).toBeLessThan(1.1)
+  // From every angle of the turn, no two components sit on top of each other on screen.
+  const centers = Float32Array.from(nodes.flatMap((n) => [n.x, n.y, n.z])), out = new Float32Array(centers.length)
+  let closest = Infinity
+  for (let k = 0; k < 72; k++) {
+    projectPoints(centers, 'network', (k / 72) * (TAU / 0.27), out)
+    for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+      closest = Math.min(closest, Math.hypot(out[i * 3] - out[j * 3], out[i * 3 + 1] - out[j * 3 + 1]))
+    }
+  }
+  expect(closest).toBeGreaterThan(0.3) // about one component wide
 })
