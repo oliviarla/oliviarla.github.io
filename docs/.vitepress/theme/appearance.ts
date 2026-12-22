@@ -8,11 +8,14 @@ export const APPEARANCE_EVENT = 'mk-appearance-change'
 const THEME_COLOR_META = 'meta[name="theme-color"]'
 
 /** Runs in <head> before the first paint. Everything is in try/catch: blocked storage still means dark.
- *  config.head puts the theme-color meta just above it, so a light visitor's browser bar turns white at once. */
+ *  config.head puts the theme-color meta just above it, so a light visitor's browser bar turns white at once.
+ *  Pages ship with <html class="dark"> (config.transformHtml) so they are dark without JavaScript too;
+ *  this takes it off for a light visitor. */
 export const APPEARANCE_SCRIPT = `;(() => {
   var light = false
   try { light = localStorage.getItem('${APPEARANCE_KEY}') === 'light' } catch (e) {}
   if (light) {
+    document.documentElement.classList.remove('dark')
     var m = document.querySelector('${THEME_COLOR_META}')
     if (m) m.content = '${THEME_COLORS.light}'
   } else document.documentElement.classList.add('dark')

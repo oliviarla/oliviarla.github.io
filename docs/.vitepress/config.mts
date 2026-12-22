@@ -29,6 +29,9 @@ export default defineConfig({
   ],
   // Bodoni and the og tags are added to portfolio pages in portfolioHead.mts
   transformPageData: withPortfolioHead,
+  // Every page ships dark, so it matches the dark theme-color even without JavaScript;
+  // the mode script takes the class off for a light visitor before the first paint.
+  transformHtml: (html) => html.replace(/<html(?![^>]*\bclass=)/, '<html class="dark"'),
   markdown: {
     lineNumbers: true
   },

@@ -49,6 +49,15 @@ describe('the head script', () => {
       expect(d.classes.has('dark'), old).toBe(true)
     }
   })
+  it('takes off the dark class the page ships with for a light visitor (2026-12-22)', () => {
+    const d = fakeDoc()
+    d.classes.add('dark') // every built page has <html class="dark">
+    runScript(d.doc, fakeStorage({ [APPEARANCE_KEY]: 'light' }))
+    expect(d.classes.has('dark')).toBe(false)
+  })
+  it('never asks the device for its colour scheme (user, 2026-12-21: always starts dark)', () => {
+    expect(APPEARANCE_SCRIPT).not.toMatch(/matchMedia|prefers-color-scheme/)
+  })
   it('survives storage that throws', () => {
     const d = fakeDoc()
     expect(() => runScript(d.doc, fakeStorage({}, true))).not.toThrow()
