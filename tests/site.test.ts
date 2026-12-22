@@ -736,10 +736,14 @@ describe('monochrome palette after polar.sh (2026-12-20)', () => {
     expect(css).toMatch(/--pf-mono:\s*"?Geist Mono"?,/)
     expect(css).toMatch(/--pf-serif:\s*"?Bodoni Moda"?,/)
     const serif = [...css.matchAll(/([^{}]+)\{([^}]*var\(--pf-serif\)[^}]*)\}/g)]
+    // The header name joined them, upright (user, 2026-12-22).
     expect(serif.map((m) => m[1].replace(/\[data-v-\w+\]/g, '').trim()).sort()).toEqual(
-      ['.pf-case h2', '.pf-cs__title', '.pf-hero__title', '.pf-pl__title', '.pf-sh__title'])
+      ['.pf-case h2', '.pf-cs__title', '.pf-hdr__logo', '.pf-hero__title', '.pf-pl__title', '.pf-sh__title'])
     const italic = serif.filter((m) => m[2].includes('font-style:italic')).map((m) => m[1].replace(/\[data-v-\w+\]/g, '').trim())
     expect(italic).toEqual(['.pf-hero__title'])
+    // Bodoni is loaded at 400 only; a heavier weight would be faked by the browser.
+    const logo = serif.find((m) => m[1].includes('.pf-hdr__logo'))?.[2] ?? ''
+    expect(logo).toContain('font-weight:400')
     const label = css.match(/\.pf \.pf-label\{([^}]*)\}/)?.[1] ?? ''
     expect(label).toContain('var(--pf-mono)')
     expect(label).not.toContain('uppercase')
