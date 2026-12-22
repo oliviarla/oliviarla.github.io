@@ -2,8 +2,8 @@ import type { ContentData } from 'vitepress'
 
 export type ProjectCategory = 'Server' | 'Web Service' | 'Infra' | 'Side'
 export const CATEGORIES: readonly ProjectCategory[] = ['Server', 'Web Service', 'Infra', 'Side']
-export type ShapeKind = 'sphere' | 'torus' | 'wave' | 'lattice'
-const SHAPES: readonly ShapeKind[] = ['sphere', 'torus', 'wave', 'lattice']
+export type ShapeKind = 'sphere' | 'torus' | 'wave' | 'lattice' | 'cylinder'
+const SHAPES: readonly ShapeKind[] = ['sphere', 'torus', 'wave', 'lattice', 'cylinder']
 
 export interface Link { label: string; href: string }
 export interface ProjectMeta {

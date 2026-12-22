@@ -2,11 +2,16 @@
 import type { ShapeKind } from './content'
 
 export type { ShapeKind }
-export const POINT_COUNTS: Record<ShapeKind, number> = { sphere: 1100, torus: 1100, wave: 1156, lattice: 729 }
+// The database icon: a filled lid over a can split into three sections by dense rim lines, on a sparse wall.
+// The canvas y axis points down, so the lid sits at -y to be drawn on top.
+const CYL_LID = 200, CYL_RIM = 110, CYL_WALL = 460, CYL_R = 0.6, CYL_HALF = 0.65
+export const POINT_COUNTS: Record<ShapeKind, number> = { sphere: 1100, torus: 1100, wave: 1156, lattice: 729, cylinder: CYL_LID + 4 * CYL_RIM + CYL_WALL }
 
 const TAU = Math.PI * 2
 const GOLDEN = Math.PI * (3 - Math.sqrt(5))
 const CAM = 3.4
+// Downward camera tilt (rad). The wave and the DB lid need a steeper look to show their top faces.
+const TILT: Partial<Record<ShapeKind, number>> = { wave: 0.62, cylinder: 0.55 }
 const SPIN = 0.27 // rad/s (the prototype's 0.0045 rad per frame at 60fps)
 
 /** Deterministic pseudo-random in [0,1), the prototype's _rnd. */
@@ -30,6 +35,18 @@ export function makeShape(kind: ShapeKind): Float32Array {
       x = (R + r * Math.cos(v)) * Math.cos(u)
       z = (R + r * Math.cos(v)) * Math.sin(u)
       y = r * Math.sin(v)
+    } else if (kind === 'cylinder') {
+      const H = 2 * CYL_HALF
+      if (i < CYL_LID) {
+        const r = CYL_R * Math.sqrt((i + 0.5) / CYL_LID), th = i * GOLDEN
+        x = Math.cos(th) * r; z = Math.sin(th) * r; y = -CYL_HALF
+      } else if (i < CYL_LID + 4 * CYL_RIM) {
+        const j = i - CYL_LID, rim = Math.floor(j / CYL_RIM), th = (TAU * (j % CYL_RIM)) / CYL_RIM
+        x = Math.cos(th) * CYL_R; z = Math.sin(th) * CYL_R; y = -CYL_HALF + (rim * H) / 3
+      } else {
+        const k = i - CYL_LID - 4 * CYL_RIM, th = k * GOLDEN
+        x = Math.cos(th) * CYL_R; z = Math.sin(th) * CYL_R; y = -CYL_HALF + (H * (k + 0.5)) / CYL_WALL
+      }
     } else if (kind === 'wave') {
       const k = Math.ceil(Math.sqrt(n))
       x = (-1 + (2 * (i % k)) / (k - 1)) * 0.95
@@ -53,7 +70,7 @@ export function makeShape(kind: ShapeKind): Float32Array {
 export function projectPoints(base: Float32Array, kind: ShapeKind, t: number, out: Float32Array): void {
   const n = base.length / 3
   const ry = rnd(n, 7) * 6 + t * SPIN
-  const rx = kind === 'wave' ? 0.62 : 0.32
+  const rx = TILT[kind] ?? 0.32
   const cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx)
   for (let i = 0; i < n; i++) {
     const j = i * 3
