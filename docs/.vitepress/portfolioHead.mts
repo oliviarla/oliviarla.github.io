@@ -21,11 +21,16 @@ export const SITE_FONT_HEAD: HeadConfig[] = [
   ['link', { rel: 'stylesheet', href: KOREAN_FONT }]
 ]
 
-const OWNED_OG = new Set(['og:title', 'og:description', 'og:type'])
+/** og:image must be an absolute URL. */
+const SITE_URL = 'https://oliviarla.github.io'
+/** design/og/render.mjs draws the link-preview pictures at this size, the 1.91:1 that messengers show uncropped. */
+const OG_IMAGE_SIZE = { width: 1200, height: 630 }
+
+const OWNED_OG = new Set(['og:title', 'og:description', 'og:type', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt'])
 
 /** True for tags this hook adds or the site head owns, so a page cannot duplicate them and a second run replaces them. */
 function isOwned([tag, attrs]: HeadConfig): boolean {
-  if (tag === 'meta') return attrs.name === 'theme-color' || OWNED_OG.has(attrs.property ?? '')
+  if (tag === 'meta') return attrs.name === 'theme-color' || attrs.name === 'twitter:card' || OWNED_OG.has(attrs.property ?? '')
   if (tag === 'link') {
     const href = attrs.href ?? ''
     return /^https:\/\/fonts\.(googleapis|gstatic)\.com/.test(href) || href === JSDELIVR || href === KOREAN_FONT
@@ -45,6 +50,17 @@ export function withPortfolioHead(pageData: PageData): void {
       ['meta', { property: 'og:description', content: String(fm.description ?? '') }],
       ['meta', { property: 'og:type', content: 'website' }]
     )
+    // A page that names ogImage gets it as its link preview. Without one, messengers took the first big picture on the
+    // page: on the home page, the SaaS diagram (user, 2026-12-22).
+    if (typeof fm.ogImage === 'string' && fm.ogImage.startsWith('/')) {
+      head.push(
+        ['meta', { property: 'og:image', content: SITE_URL + fm.ogImage }],
+        ['meta', { property: 'og:image:width', content: String(OG_IMAGE_SIZE.width) }],
+        ['meta', { property: 'og:image:height', content: String(OG_IMAGE_SIZE.height) }],
+        ['meta', { property: 'og:image:alt', content: String(fm.title ?? '') }],
+        ['meta', { name: 'twitter:card', content: 'summary_large_image' }]
+      )
+    }
   }
   fm.head = head
 }

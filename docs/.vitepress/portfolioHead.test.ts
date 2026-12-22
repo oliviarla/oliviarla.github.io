@@ -15,6 +15,27 @@ it('gives portfolio pages Bodoni and og tags, and leaves theme-color and the sha
   expect(head).toContainEqual(['meta', { property: 'og:type', content: 'website' }])
 })
 
+it('gives a portfolio page that names ogImage a link-preview picture: absolute URL, its size and alt, and a large card', () => {
+  // Without og:image, messengers took the first big picture on the home page, the SaaS diagram (user, 2026-12-22).
+  const pd: any = { frontmatter: { layout: 'portfolio', title: 'Minkyeong Kim — Server Engineer', description: 'd', ogImage: '/images/og/home.jpg' } }
+  withPortfolioHead(pd)
+  const head = pd.frontmatter.head
+  expect(head).toContainEqual(['meta', { property: 'og:image', content: 'https://oliviarla.github.io/images/og/home.jpg' }])
+  expect(head).toContainEqual(['meta', { property: 'og:image:width', content: '1200' }])
+  expect(head).toContainEqual(['meta', { property: 'og:image:height', content: '630' }])
+  expect(head).toContainEqual(['meta', { property: 'og:image:alt', content: 'Minkyeong Kim — Server Engineer' }])
+  expect(head).toContainEqual(['meta', { name: 'twitter:card', content: 'summary_large_image' }])
+})
+
+it('gives no og:image to a portfolio page without ogImage, or to a docs page', () => {
+  const pd: any = { frontmatter: { layout: 'portfolio', title: 't', description: 'd' } }
+  withPortfolioHead(pd)
+  expect(JSON.stringify(pd.frontmatter.head)).not.toMatch(/og:image|twitter:card/)
+  const doc: any = { frontmatter: { ogImage: '/images/og/home.jpg' } }
+  withPortfolioHead(doc)
+  expect(doc.frontmatter.head).toEqual([])
+})
+
 it('adds nothing to docs pages: they get everything from the site head', () => {
   const pd: any = { frontmatter: {} }
   withPortfolioHead(pd)
@@ -38,7 +59,7 @@ it('gives every page one shared font head: Geist to 600, Geist Mono and Wanted S
 })
 
 it('is idempotent', () => {
-  const pd: any = { frontmatter: { layout: 'portfolio', title: 't', description: 'd' } }
+  const pd: any = { frontmatter: { layout: 'portfolio', title: 't', description: 'd', ogImage: '/images/og/home.jpg' } }
   withPortfolioHead(pd); const once = JSON.stringify(pd.frontmatter.head)
   withPortfolioHead(pd)
   expect(JSON.stringify(pd.frontmatter.head)).toBe(once)

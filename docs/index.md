@@ -4,6 +4,7 @@ page: home
 title: Minkyeong Kim — Server Engineer
 titleTemplate: false
 description: 분산 캐시 Arcus의 모니터링 시스템, 세션 라이브러리, SaaS를 만들어 온 서버 개발자 김민경의 포트폴리오
+ogImage: /images/og/home.jpg # link preview: the top of the home page, 1200×630 (design/og/render.mjs)
 search: false
 
 hero:

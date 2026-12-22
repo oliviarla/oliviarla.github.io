@@ -194,6 +194,21 @@ describe('one site-wide head, the same on every page (final review, 2026-12-22)'
     expect(readPage('/')).toMatch(/<link[^>]*rel="stylesheet"[^>]*href="https:\/\/fonts\.googleapis\.com\/css2\?family=Bodoni\+Moda/)
     expect(readPage('/backend/')).not.toContain('Bodoni')
   })
+  it('shows the top of the home page as the link preview of the home and projects pages (user, 2026-12-22)', () => {
+    // Before, messengers took the first big picture on the page, the SaaS diagram. Case studies keep their own pictures.
+    const og = (route: string) => readPage(route).match(/<meta property="og:image" content="([^"]+)"/)?.[1]
+    for (const route of ['/', '/projects/']) {
+      expect(og(route), route).toBe('https://oliviarla.github.io/images/og/home.jpg')
+      expect(readPage(route), route).toContain('<meta name="twitter:card" content="summary_large_image"')
+    }
+    for (const s of CASE_STUDIES) expect(og(`/projects/${s}`), s).toBeUndefined()
+    const file = join(DIST, 'images/og/home.jpg')
+    expect(existsSync(file)).toBe(true)
+    const jpg = readFileSync(file)
+    expect(jpegSize(jpg)).toEqual([1200, 630])
+    // WhatsApp drops previews over about 300 KB.
+    expect(jpg.length).toBeLessThan(300_000)
+  })
 })
 
 describe('a paw favicon on every page (2026-12-21)', () => {

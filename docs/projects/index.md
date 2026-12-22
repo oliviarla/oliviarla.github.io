@@ -4,6 +4,7 @@ page: projects
 title: Projects — Minkyeong Kim
 titleTemplate: false
 description: 서버 개발자 김민경이 실무에서 맡았던 프로젝트 목록
+ogImage: /images/og/home.jpg # link preview: the top of the home page, 1200×630 (design/og/render.mjs)
 search: false
 
 label: "( Index ) Projects"
