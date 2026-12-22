@@ -31,6 +31,42 @@ export const NETWORK: { nodes: NetNode[]; edges: [number, number][] } = {
 }
 const NET_POINTS = networkPoints()
 
+// Software Architecture: a thick hexagon slab with a bevelled face, after the user's reference picture (2026-12-22).
+// The face is in the x-y plane, front at -z; a rim and an inner bevel line on the front, a rim on the back, the six
+// corner edges, a line round the middle of the sides, and a sparse fill on the face. Turned 15° in its plane.
+export const HEXAGON = { r: 0.85, inner: 0.84, half: 0.13, turn: 0.26 }
+const HEX_POINTS = hexagonPoints()
+
+function hexagonPoints(): Float32Array {
+  const { r, inner, half, turn } = HEXAGON
+  const p: number[] = []
+  const corner = (R: number, k: number) => { const a = turn - Math.PI / 2 + (k * Math.PI) / 3; return [Math.cos(a) * R, Math.sin(a) * R] }
+  const outline = (R: number, z: number, step: number) => {
+    for (let k = 0; k < 6; k++) {
+      const [ax, ay] = corner(R, k), [bx, by] = corner(R, k + 1), n = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) / step))
+      for (let j = 0; j < n; j++) p.push(ax + ((bx - ax) * j) / n, ay + ((by - ay) * j) / n, z)
+    }
+  }
+  outline(r, -half, 0.03)
+  outline(r * inner, -half, 0.03)
+  outline(r, half, 0.03)
+  outline(r, 0, 0.06)
+  for (let k = 0; k < 6; k++) {
+    const [x, y] = corner(r, k), n = Math.round((2 * half) / 0.035)
+    for (let j = 1; j < n; j++) if (j * 2 !== n) p.push(x, y, -half + (2 * half * j) / n) // the middle dot is the side line's
+  }
+  // Sparse face fill: a sunflower inside the bevel line, kept clear of it.
+  const fill = r * inner * 0.94, apothem = fill * Math.cos(Math.PI / 6)
+  for (let i = 0; i < 270; i++) {
+    const rr = fill * Math.sqrt((i + 0.5) / 270), th = i * GOLDEN, x = Math.cos(th) * rr, y = Math.sin(th) * rr
+    const off = ((((Math.atan2(y, x) + Math.PI / 2 - turn) % (Math.PI / 3)) + Math.PI / 3) % (Math.PI / 3)) - Math.PI / 6
+    if (rr * Math.cos(off) <= apothem) p.push(x, y, -half)
+  }
+  return Float32Array.from(p)
+}
+// Where a shape faces when the page is held still (reduced motion); others start at a random turn.
+const PHASE: Partial<Record<ShapeKind, number>> = { hexagon: -0.85 }
+
 function networkPoints(): Float32Array {
   const p: number[] = []
   /** Dots from a to b every `step`, with or without the two end points. */
@@ -81,7 +117,7 @@ function networkPoints(): Float32Array {
 }
 
 export const POINT_COUNTS: Record<ShapeKind, number> = {
-  sphere: 1100, torus: 1100, wave: 1156, lattice: 729, cylinder: CYL_LID + 4 * CYL_RIM + CYL_WALL, network: NET_POINTS.length / 3,
+  sphere: 1100, torus: 1100, wave: 1156, lattice: 729, cylinder: CYL_LID + 4 * CYL_RIM + CYL_WALL, network: NET_POINTS.length / 3, hexagon: HEX_POINTS.length / 3,
 }
 const SPIN = 0.27 // rad/s (the prototype's 0.0045 rad per frame at 60fps)
 
@@ -94,6 +130,7 @@ function rnd(i: number, s: number): number {
 /** xyz triples for a shape, centered on the origin within a unit-ish radius. Same input, same output. */
 export function makeShape(kind: ShapeKind): Float32Array {
   if (kind === 'network') return NET_POINTS.slice()
+  if (kind === 'hexagon') return HEX_POINTS.slice()
   const n = POINT_COUNTS[kind]
   const a = new Float32Array(n * 3)
   for (let i = 0; i < n; i++) {
@@ -141,7 +178,7 @@ export function makeShape(kind: ShapeKind): Float32Array {
  */
 export function projectPoints(base: Float32Array, kind: ShapeKind, t: number, out: Float32Array): void {
   const n = base.length / 3
-  const ry = rnd(n, 7) * 6 + t * SPIN
+  const ry = (PHASE[kind] ?? rnd(n, 7) * 6) + t * SPIN
   const rx = TILT[kind] ?? 0.32
   const cY = Math.cos(ry), sY = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx)
   for (let i = 0; i < n; i++) {

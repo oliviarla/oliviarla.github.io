@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest'
 
 const TAU = Math.PI * 2
-import { makeShape, NETWORK, POINT_COUNTS, projectPoints } from './pointClouds'
+import { HEXAGON, makeShape, NETWORK, POINT_COUNTS, projectPoints } from './pointClouds'
 
 it('makes the prototype point counts deterministically', () => {
-  for (const k of ['sphere', 'torus', 'wave', 'lattice', 'cylinder', 'network'] as const) {
+  for (const k of ['sphere', 'torus', 'wave', 'lattice', 'cylinder', 'network', 'hexagon'] as const) {
     const a = makeShape(k), b = makeShape(k)
     expect(a.length).toBe(POINT_COUNTS[k] * 3)
     expect(Array.from(a)).toEqual(Array.from(b))
@@ -86,4 +86,28 @@ it('draws Distributed Systems as servers and databases joined by lines (user, 20
     }
   }
   expect(closest).toBeGreaterThan(0.3) // about one component wide
+})
+it('draws Software Architecture as a thick hexagon slab with a bevelled face (user, 2026-12-22)', () => {
+  const { r, inner, half, turn } = HEXAGON // circumradius, inner outline scale, half thickness, in-plane turn
+  const a = makeShape('hexagon'), pts = []
+  for (let i = 0; i < a.length; i += 3) pts.push([a[i], a[i + 1], a[i + 2]])
+  // Distance from the centre to a regular hexagon's edge in direction th (apothem / cos of the offset from the edge normal).
+  const edgeAt = (th: number, R: number) => { const off = ((((th - turn) % (Math.PI / 3)) + Math.PI / 3) % (Math.PI / 3)) - Math.PI / 6; return (R * Math.cos(Math.PI / 6)) / Math.cos(off) }
+  const onOutline = (p: number[], R: number) => Math.abs(Math.hypot(p[0], p[1]) - edgeAt(Math.atan2(p[1], p[0]) + Math.PI / 2, R)) < 1e-3
+  for (const p of pts) {
+    expect(Math.abs(p[2])).toBeLessThanOrEqual(half + 1e-4) // a slab
+    expect(Math.hypot(p[0], p[1])).toBeLessThanOrEqual(edgeAt(Math.atan2(p[1], p[0]) + Math.PI / 2, r) + 1e-3) // inside the hexagon
+  }
+  const front = pts.filter((p) => Math.abs(p[2] + half) < 1e-4), back = pts.filter((p) => Math.abs(p[2] - half) < 1e-4)
+  expect(front.filter((p) => onOutline(p, r)).length, 'front rim').toBeGreaterThan(100)
+  expect(front.filter((p) => onOutline(p, r * inner)).length, 'bevel line').toBeGreaterThan(80)
+  expect(back.filter((p) => onOutline(p, r)).length, 'back rim').toBeGreaterThan(100)
+  expect(front.filter((p) => Math.hypot(p[0], p[1]) < r * inner * 0.8).length, 'face fill').toBeGreaterThan(60)
+  // Held still (reduced motion), it shows a three-quarter view like the picture: neither flat on nor edge-on.
+  const out = new Float32Array(a.length)
+  projectPoints(a, 'hexagon', 0, out)
+  const xs = [], ys = []
+  for (let i = 0; i < out.length; i += 3) { xs.push(out[i]); ys.push(out[i + 1]) }
+  const ratio = (Math.max(...xs) - Math.min(...xs)) / (Math.max(...ys) - Math.min(...ys))
+  expect(ratio).toBeGreaterThan(0.5); expect(ratio).toBeLessThan(0.85)
 })
