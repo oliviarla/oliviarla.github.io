@@ -98,13 +98,14 @@
   --vp-custom-block-details-bg: var(--pf-panel);
   --vp-custom-block-details-code-bg: var(--pf-raise);
 
-  /* Code: Shiki keeps its syntax colours; panels, inline code and chrome are greys. */
+  /* Code: Shiki keeps its syntax colours; panels, inline code and chrome are greys. Labels on a panel use
+     --pf-sub: --pf-muted falls under 4.5:1 on the dark panel (tables, callouts and the directory too). */
   --vp-code-color: var(--pf-ink);
   --vp-code-bg: var(--pf-raise);
   --vp-code-block-bg: var(--pf-panel);
   --vp-code-block-divider-color: var(--pf-line);
-  --vp-code-lang-color: var(--pf-muted);
-  --vp-code-line-number-color: var(--pf-muted);
+  --vp-code-lang-color: var(--pf-sub);
+  --vp-code-line-number-color: var(--pf-sub);
   --vp-code-line-highlight-color: var(--pf-raise);
   --vp-code-copy-code-bg: var(--pf-panel);
   --vp-code-copy-code-border-color: var(--pf-line-strong);
@@ -112,7 +113,7 @@
   --vp-code-copy-code-hover-border-color: var(--pf-line-strong);
   --vp-code-copy-code-active-text: var(--pf-sub);
   --vp-code-tab-divider: var(--pf-line);
-  --vp-code-tab-text-color: var(--pf-muted);
+  --vp-code-tab-text-color: var(--pf-sub);
   --vp-code-tab-bg: var(--pf-panel);
   --vp-code-tab-hover-text-color: var(--pf-ink);
   --vp-code-tab-active-text-color: var(--pf-ink);
@@ -335,7 +336,7 @@
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.02em;
-  color: var(--pf-muted);
+  color: var(--pf-sub);
 }
 
 /* Containers: all the same grey panel; the mono title ("INFO", "TIP", "WARNING" …) names the kind. */
@@ -348,7 +349,7 @@
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.04em;
-  color: var(--pf-muted);
+  color: var(--pf-sub);
 }
 
 .vp-doc .custom-block a {
@@ -399,7 +400,7 @@
 }
 
 .vp-doc .doc-directory span {
-  color: var(--pf-muted);
+  color: var(--pf-sub);
   font-size: 12px;
   line-height: 1.55;
 }

@@ -147,6 +147,21 @@ describe('docs on the portfolio design (2026-12-21)', () => {
     expect(css).toMatch(/--vp-c-brand-1:\s*var\(--pf-ink\)/) // the minifier keeps the space in custom properties
     expect(css).toMatch(/--vp-font-family-base:\s*var\(--pf-sans\)/)
   })
+  it('draws labels on a panel grey in --pf-sub, the grey that keeps 4.5:1 there in both modes (2026-12-22)', () => {
+    // --pf-muted is 4.5:1 on the page but drops to about 4.46:1 on the dark panel and 4.2:1 on its hover grey.
+    const tokens = readFileSync('docs/.vitepress/theme/tokens.css', 'utf8')
+    const block = (sel: string) => tokens.match(new RegExp(`${sel}\\s*\\{([^}]*)\\}`))?.[1] ?? ''
+    const hex = (b: string, n: string) => b.match(new RegExp(`--pf-${n}:\\s*(#[0-9a-f]{6})`))?.[1] ?? ''
+    const lum = (h: string) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] }
+    const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
+    for (const mode of [':root', 'html\\.dark']) for (const bg of ['panel', 'raise']) {
+      expect(ratio(hex(block(mode), 'sub'), hex(block(mode), bg)), `${mode} sub on ${bg}`).toBeGreaterThanOrEqual(4.5)
+    }
+    const css = builtCss()
+    const rule = (sel: string) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, s]) => s.split(',').some((x) => x.trim() === sel)).map(([, , b]) => b).join(';')
+    for (const sel of ['.vp-doc th', '.vp-doc .custom-block .custom-block-title', '.vp-doc .doc-directory span']) expect(rule(sel), sel).toMatch(/(^|;)color:var\(--pf-sub\)/)
+    for (const v of ['line-number', 'lang', 'tab-text']) expect(css, v).toMatch(new RegExp(`--vp-code-${v}-color:\\s*var\\(--pf-sub\\)`))
+  })
   it('always underlines links in doc text and sets bold at 600', () => {
     const css = builtCss()
     const rule = (sel: string) => [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, s]) => s.split(',').some((x) => x.trim() === sel)).map(([, , b]) => b).join(';')
@@ -171,6 +186,9 @@ describe('one site-wide head, the same on every page (final review, 2026-12-22)'
     for (const [i, l] of links.entries()) expect(l, ROUTES[i]).toHaveLength(1)
     expect(new Set(links.flat()).size).toBe(1)
     for (const r of ROUTES) expect(readPage(r), r).toContain('WantedSansVariable.css')
+  })
+  it('ships every page dark, so a visitor without JavaScript gets the dark site its browser bar promises (2026-12-22)', () => {
+    for (const route of ROUTES) expect(readPage(route).match(/<html[^>]*>/)?.[0], route).toMatch(/\bclass="dark"/)
   })
   it('adds Bodoni as its own stylesheet on portfolio pages only', () => {
     expect(readPage('/')).toMatch(/<link[^>]*rel="stylesheet"[^>]*href="https:\/\/fonts\.googleapis\.com\/css2\?family=Bodoni\+Moda/)
